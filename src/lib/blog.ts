@@ -3718,6 +3718,297 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    // 2026-12-01 (R141): buying guide for the "custom apparel samples"
+    // keyword cluster. The /samples/, /pricing/, /quality-control/ and
+    // /production/ commercial pages already exist but had no supporting
+    // article; this post fills that gap and cross-links them. Eight
+    // buyer-question sections, four in-body figures with descriptive
+    // alt text and numbered captions, five FAQs, four external
+    // standards as citations and fifteen internal pages as isBasedOn.
+    slug: "how-to-order-custom-apparel-samples",
+    title: "How to Order Custom Apparel Samples: Costs, Timelines and Sign-Off",
+    excerpt:
+      "A factory-side guide to sampling for custom apparel: which sample tier to order, what a pre-production sample costs and when it is refunded, how to prepare artwork so the first sample is right, how to approve it, and how the approved sample protects your bulk order.",
+    category: "Product Guide",
+    date: "2026-12-08",
+    readTime: "12 min read",
+    author: "SublimApparel Team",
+    coverImage: "/blog/apparel-sample-buyers-guide-cover.jpg",
+    coverAlt:
+      "A garment technician in a grey polo shirt holding up a white printed t-shirt in a factory sampling room, with a fan of red, navy and grey fabric swatches, a sample order form and a black pen on the white table in front of her and a wide-format sublimation printer feeding out transfer paper on the right",
+    tags: [
+      "custom apparel samples",
+      "pre-production sample cost",
+      "free fabric swatch request",
+      "sublimation sample order",
+      "sample approval process apparel",
+      "custom shirt sample before bulk",
+      "apparel sample turnaround time",
+      "bulk order sample policy",
+      "garment sample quality check",
+      "B2B apparel sampling",
+    ],
+    metaTitle: "How to Order Custom Apparel Samples (2026 Guide)",
+    metaDescription:
+      "How to order custom apparel samples: three tiers, pre-production sample cost, when the fee is refunded, how to approve it, and how it protects your bulk order.",
+    intro: [
+      "A sample is the cheapest insurance in custom apparel manufacturing, and it is also the step most buyers try to skip. The logic feels obvious: you have approved a mock-up on screen, the artwork is signed off, the price is agreed, so why spend another week and another 25 to 60 dollars waiting for a physical garment to turn up? The answer is that a screen cannot show you the colour of the dye on your base fabric, the hand-feel of 160 GSM interlock against the 180 GSM micro-pique you thought you ordered, or the way a crest sits when the fabric is cut and sewn rather than printed flat. A sample shows you all three. Skipping it is the single most common cause of a bulk order being rejected at delivery, and the rejection always costs more than the sample would have.",
+      "This is the factory-side guide to ordering custom apparel samples, written from the sampling room rather than from a sales deck. It covers which of the three sample tiers actually answers your question, what each one costs and exactly when the money comes back, how to prepare artwork and specifications so the first sample is the sample you approve, how to review it properly rather than just looking at it, when it is safe to skip the step entirely, and how the approved sample becomes the contract that the bulk production is measured against. Our <a href='/samples/'>sample policy page</a> states the tiers and prices in short form, and the <a href='/pricing/'>pricing and MOQ page</a> shows where the sample fee sits against the per-piece price.",
+    ],
+    sections: [
+      {
+        heading: "Which Kind of Sample Do You Actually Need?",
+        paragraphs: [
+          "There are three tiers, and picking the wrong one is how buyers end up paying twice. A <strong>stock-colour blank</strong> is an unprinted garment in one of our stock colours. It answers one question only: how does this fabric feel and how does this cut fit. It is free, you pay 35 to 65 dollars for express shipping, and it ships in 5 to 7 days. If you are still deciding between interlock, brushed poly and a poly-spandex, this is the cheap and fast way to settle it. A <strong>pre-production sample</strong> carries your design, in your colours, on your specified fabric, at your specified GSM. It costs 25 to 60 dollars per piece plus shipping and takes 7 to 12 business days from artwork approval. A <strong>customized sample</strong> is the same idea but with two or three design variants to compare side by side, at 40 to 90 dollars per piece and 10 to 15 days.",
+          "So which one answers your actual question? If the question is what the fabric feels like in the hand and whether the size runs right, take a blank and stop there. If the question is whether the artwork will print cleanly and the colours will match, take a pre-production sample in the single variant you are most worried about. If the question is which of two or three colourways or placements to commit the bulk order to, take a multi-design comparison pack, because a single sample cannot answer a comparative question.",
+          "There is also a swatch option that sits before all three. We mail a free swatch card with four to six of the most common fabrics, polyester interlock, brushed poly, PBT stretch, cotton jersey and poly-spandex, together with colour chips and a GSM and specification sheet. It is aimed at the buyer who is presenting to a client or a committee and needs something physical to put in the folder, and most people keep it long after the order is placed.",
+          "<figure class='my-8 md:my-10'><img src='/order-folder-desk.webp' alt='A brown kraft paper folder on a wooden desk holding a printed SublimApparel sample order sheet with a colour swatch fan, a black pen and metal binder clips beside it, the sheet showing product, quantity, unit price and sample cost rows' title='The sample request sheet: fabric, quantity, artwork and shipping address in one form' width='720' height='480' loading='lazy' decoding='async' class='w-full h-auto border-2 border-black' /></figure>",
+          "<em class='block text-center text-xs text-[#6b6b6b] -mt-6 mb-8 md:-mt-8 md:mb-10'>Figure 1 — A sample request is a short, specific brief: fabric, GSM, design variant, quantity range and the shipping address the sample should go to. Everything on this sheet decides what comes back.</em>",
+        ],
+      },
+      {
+        heading: "What a Sample Costs and When You Get It Back",
+        paragraphs: [
+          "Stock-colour blanks are free, with 35 to 65 dollars of express shipping on top. Pre-production samples are 25 to 60 dollars per piece, and customized multi-design samples are 40 to 90 dollars per piece. Shipping is quoted separately because it depends on the destination rather than on the garment, and it is the same 35 to 65 dollar express band in most cases.",
+          "The part buyers usually do not know is that the sample fee comes back. A pre-production sample is refunded as credit when you place a bulk order of 100 pieces or more, and a multi-design comparison pack is refunded at 200 pieces or more. That reframes the fee entirely: it is not a cost of sampling, it is a deposit against the bulk order that happens to be spent first. On a 100-piece run at 12 dollars a shirt, a 40 dollar sample that comes back is roughly one shirt of value, which is the cheapest insurance in the entire transaction.",
+          "Two costs sit outside the sample fee and are worth knowing in advance. A <strong>custom fabric colour</strong> that is not in our stock range costs a 300 dollar dye-lot setup and adds two weeks to the lead time, and you should expect to approve a lab dip of that colour before the bulk fabric is cut. A <strong>dedicated Pantone sublimation ink</strong> costs 200 dollars of setup per colour, and in practice we usually CMYK-match instead, which is why the sample matters so much for colour-critical work. Everything else that shows up as an extra on a quote, personalization at 1.50 to 3 dollars a piece, custom hang tags at 0.05 to 0.12 and retail packaging at 0.30 to 0.80, is a bulk-order extra and not a sampling cost. The <a href='/blog/moq-explained-apparel-manufacturing/'>MOQ guide</a> explains why the per-piece cost steps down as the run grows.",
+          "We do not charge for the design work that comes before the sample. The initial layout, the colour rendering and the flat mock-up are free, and revisions to the mock-up are unlimited, so the sample fee is buying a physical garment rather than buying a design. If a factory quotes you for artwork preparation on top of the sample, that is a signal to compare notes.",
+        ],
+      },
+      {
+        heading: "How Long Does Sampling Take?",
+        paragraphs: [
+          "A stock-colour blank ships in 5 to 7 days. A pre-production sample takes 7 to 12 business days from artwork approval, and that clock includes the production of the garment, the photography of it and the courier. Door to door to most countries is 12 to 16 days from approval, because express shipping is 3 to 5 days on top of the production time. A multi-design comparison pack takes 10 to 15 days for the same reason.",
+          "The word that matters in that sentence is approval. The clock does not start when you send the file, it starts when the artwork is approved, so a sample that sits waiting for a decision costs you seven to twelve days of nothing. Approve the mock-up first, in writing, and the sample will be made from the same lot of fabric the bulk order will be cut from, which is exactly why the sample and the bulk are comparable.",
+          "Sampling also fits into the wider production calendar. Standard production is 12 to 18 business days from artwork approval and deposit receipt, rising to 18 to 25 business days for runs of 1,000 pieces or more, and the full door-to-door cycle from purchase order to delivery in a standard order is 35 to 50 days. Rush production at 7 to 10 business days is possible on orders under 500 pieces, with a 20 percent production surcharge, but we do not accept rush for new clients or first-time designs because we need a five-day pre-production sample to dial the colours in. That is not a sales policy, it is the only way to guarantee a rush order arrives with the right colour. The <a href='/production/'>production and lead times page</a> has the full day-by-day calendar, and the <a href='/event-timeline/'>event apparel timeline calculator</a> builds the same schedule backwards from your delivery date.",
+          "One more calendar fact belongs here. Chinese New Year typically closes the factory for around ten days in late January or February, we stop taking new orders about three weeks before and resume two weeks after, and any sample you need in that window has to be ordered well before the holiday rather than in it. The <a href='/blog/how-to-order-custom-team-jerseys/'>team jerseys buying guide</a> covers the same slot logic for a season-opener deadline, where production windows fill 60 to 90 days out.",
+        ],
+      },
+      {
+        heading: "How to Prepare Artwork So the First Sample Is Right",
+        paragraphs: [
+          "Most sample rejections are not printing failures, they are briefing failures. The factory printed exactly what the file said, and what the file said was the wrong thing. Send vector artwork for anything with text or a logo, AI, EPS, PDF or SVG, and raster artwork only at 300 DPI at the final print size rather than at the size of the mock-up you approved. Give us a Pantone reference for every spot colour and state the base fabric colour, because the base changes how the dye lays down and how bright the print reads against it. The <a href='/blog/how-to-prepare-artwork-files-for-sublimation/'>artwork preparation guide</a> covers bleed, mirrored elements and the detail rules that decide whether a file prints cleanly on the first pass.",
+          "Then specify the garment in numbers rather than in adjectives. Fabric and GSM, the cut and the size, the colour, the placement of the print, the trim, the label, the packaging. Fabric weight is tested to ASTM D3776 with a commercial tolerance of plus or minus five percent, so a 160 GSM cloth is acceptable anywhere from 152 to 168 GSM, and stating that number in the request is what stops a light, transparent jersey arriving. If you are writing the specification from scratch, the <a href='/blog/how-to-write-a-tech-pack-for-custom-apparel/'>tech pack guide</a> shows how to write those numbers so they cannot be misread.",
+          "Decide the approval criteria before the sample arrives, not after. Write down what you are checking and what passes: colour against the approved Pantone reference and not against your monitor, print placement within a tolerance you can measure, seam lines on the artwork proof, no cracking at the edges under a finger test, stitching even on the inside, and the size taken from a garment the buyer already owns rather than from a body measurement. The <a href='/us-size-guide/'>US size guide</a> lists garment measurements for exactly this reason, because a buyer comparing against a monitor or against a body measurement will approve a shirt that does not fit.",
+          "One brief point about all-over print that catches people out on their first sample: the fabric is printed before it is cut, so a pattern that looks continuous on a flat sheet can break at the side seam or the sleeve join. Mark every seam line on the artwork proof and have it confirmed before the press runs. The <a href='/blog/sublimation-printing-process-explained/'>sublimation printing process guide</a> explains the order of operations, and the <a href='/blog/what-is-sublimation-fabric/'>sublimation fabric guide</a> covers why the fabric choice constrains what the print can do.",
+          "<figure class='my-8 md:my-10'><img src='/designer-workstation.webp' alt='A designer seen from behind working at a large monitor showing a colourful floral artwork in a CMYK editing panel with a printed colour swatch card on the desk in front of the screen' title='Artwork is colour-matched in CMYK against a physical swatch before a sample is printed' width='800' height='800' loading='lazy' decoding='async' class='w-full h-auto border-2 border-black' /></figure>",
+          "<em class='block text-center text-xs text-[#6b6b6b] -mt-6 mb-8 md:-mt-8 md:mb-10'>Figure 2 — Colour is matched in CMYK against a physical swatch before the sample press runs, which is why a Pantone reference and a base fabric colour are both needed in the brief.</em>",
+        ],
+      },
+      {
+        heading: "How to Review a Sample Properly",
+        paragraphs: [
+          "A sample that arrives and gets looked at for ten seconds is a sample that has not been reviewed. We email photographs of the finished sample before it ships, so review the photos first and use them to decide whether the physical garment is worth your attention or whether you need to change something and have a second sample made. That is what the photos are for, and using them is what makes the 7 to 12 day cycle a feedback loop rather than a one-shot.",
+          "When the garment arrives, check it under daylight rather than under the office fluorescents, and check it against the approved mock-up and the physical swatch rather than against the screen. A fluorescent-lit room is the single most common reason a colour that reads correctly on the factory floor looks wrong in the buyer's office, and it is not a fault, it is a lighting condition. Look at the print placement on the actual body, not on the flat sheet, and feel the edge of the print with a fingernail: a sublimated print is part of the fabric and will not lift, and if it can be picked off, the artwork was not prepared for sublimation and the bulk run would fail the same way.",
+          "Check the inside. Turn the garment over and look at the stitching, the hem, the collar and the labels, because the outside of a garment hides most of its failures. Then weigh it against the spec sheet if you have one. Finally, write your approval down and say what you checked, in a message, before you approve the bulk run. A written approval of a named sample is what the factory measures the production against, and it is what protects you if something later goes wrong.",
+          "<figure class='my-8 md:my-10'><img src='/sample-studio.webp' alt='A grey mannequin wearing a short-sleeve t-shirt printed edge to edge with a bright multicolour paint-splash graphic, standing on a small plinth between two large softbox lights in a white photography studio with a camera on a tripod in the foreground' title='Sample photography: the finished garment is photographed before it is shipped so the buyer can review it remotely' width='800' height='800' loading='lazy' decoding='async' class='w-full h-auto border-2 border-black' /></figure>",
+          "<em class='block text-center text-xs text-[#6b6b6b] -mt-6 mb-8 md:-mt-8 md:mb-10'>Figure 3 — Every sample is photographed before it ships. Reviewing those images first turns the sample into a feedback loop rather than a 12-day wait.</em>",
+          "If the sample is wrong, say precisely how. Not that the colour is off, but that the navy reads one shade lighter than the reference and by roughly how much, or that the chest logo sits 4 mm above where the proof shows it. A precise rejection can be fixed in a second run, and a vague one cannot, because the factory cannot act on it.",
+        ],
+      },
+      {
+        heading: "When You Can Skip the Sample",
+        paragraphs: [
+          "Skipping the sample is the number one cause of bulk rejections, so it is not a decision to take lightly. But it is not always wrong either. If you have already placed five or more orders with us on the same fabric and the same design, we waive the sample step, because at that point the risk is genuinely low and the factory already holds the colour recipe. If you are ordering a simple repeat of a design you have produced before at the same specification, the sample adds a week of latency and almost no information.",
+          "There is one situation where sampling is close to mandatory, and it is the one the factory will insist on: a first order for a new client with a first-time design on a rush schedule. We do not run rush production for new clients or first-time designs precisely because a five-day pre-production sample is what makes the rush colour-safe. A 20 percent surcharge on a rushed order that arrives in the wrong colour is not a saving.",
+          "The middle case is worth spelling out, because it is the most common. If the risk is concentrated in one element, sample that element rather than the whole garment. A crest with a colour-critical sponsor mark, a new fabric at an unusual GSM, a full-body all-over print where the pattern breaks at the seams, or a garment with a complicated label and hang tag arrangement: these are the things to put in front of the sample. The rest of the order can proceed on the mock-up and the specification.",
+        ],
+      },
+      {
+        heading: "How the Approved Sample Protects Your Bulk Order",
+        paragraphs: [
+          "The approved sample is not a courtesy. It is the reference the production run is measured against. Every bulk piece is QC'd against that approved sample, and if more than three percent of the bulk order deviates from it in colour, size or finishing, we reproduce the affected pieces at our cost. In eighteen months of operation that has happened fewer than eight times, which is a number that only exists because the reference is agreed before the bulk run rather than negotiated after it.",
+          "The inspection regime behind that is standard rather than improvised. Bulk runs are checked to AQL 2.5 under ISO 2859-1, with critical defects at zero accepted, major defects at 1.0 AQL and minor defects at 2.5 AQL, and if a lot fails it goes to 100 percent inspection with the defects removed before packing. Colour is compared against the approved sample under D65 light, every fabric roll is inspected before cutting, and about eight to ten percent more fabric is used than the finished piece count to cover cuttable defects. The <a href='/quality-control/'>four-step quality control page</a> sets out each stage, and the <a href='/about/quality/'>factory quality page</a> covers the checks in detail.",
+          "You do not have to take our word for any of it. We welcome buyer-side inspections and can host your QC team at the Yiwu facility for a half-day or a full day, with inspection fees typically 200 to 400 dollars a day plus travel, and most clients use our in-house QC and visit only for first-time orders or large lots of 5,000 pieces and up. For orders over 5,000 pieces we recommend a third-party inspection as a final check, at roughly 300 to 500 dollars per man-day, and we work with QIMA, SGS and Bureau Veritas using our own checklist and the AQL 2.5 standard. If something is wrong after delivery, document it with photographs within seven days of receipt and we credit the value of the defective pieces on your next order.",
+          "<figure class='my-8 md:my-10'><img src='/qc-inspection.webp' alt='Four workers in an inspection room checking folded navy and white printed jerseys laid out in a row along a long white table, one filling in a written checklist while another carries a stack of folded garments' title='Bulk pieces are inspected against the approved sample before they are packed' width='800' height='800' loading='lazy' decoding='async' class='w-full h-auto border-2 border-black' /></figure>",
+          "<em class='block text-center text-xs text-[#6b6b6b] -mt-6 mb-8 md:-mt-8 md:mb-10'>Figure 4 — Every piece in the bulk run is checked against the approved sample under D65 light. That reference is why the three percent rework rule can be enforced at all.</em>",
+        ],
+      },
+      {
+        heading: "Where to Start",
+        paragraphs: [
+          "Four steps in order. Decide which question you actually need answered, because that determines whether you need a free swatch card, a free stock-colour blank or a paid pre-production sample. Send one specific brief: the artwork as vector files with a Pantone reference, the fabric and GSM in numbers, the size, the quantity range and the shipping address. Approve the mock-up in writing so the sample clock starts, then review the photographs the moment they arrive and the garment itself under daylight. Finally, approve the sample in writing and name what you checked, because that written approval becomes the reference the bulk production is judged against.",
+          "If you want the numbers without the narrative, our <a href='/samples/'>sample policy page</a> lists the three tiers with their prices and lead times, the <a href='/pricing/'>pricing and MOQ page</a> shows the per-piece tiers and everything that costs extra, and the <a href='/quality-control/'>quality control page</a> shows what happens to your order once the bulk run starts. For garment options, the <a href='/products/t-shirts/'>custom t-shirt page</a> and the <a href='/products/hoodies/'>custom hoodie page</a> list the cuts and fabrics we sample from. Send your design and quantity range through the <a href='/get-a-quote/'>quote form</a> and we will come back within 24 business hours with the tier recommendation and the per-piece price.",
+          "One last practical note. Samples ship by DHL or FedEx on express, and we will not send a sample without a confirmed shipping address, because a sample that arrives and cannot be opened tells nobody anything. Give us the address, the name of the person who will receive it, and the phone number the courier needs, and the sample will be worth the week it took.",
+        ],
+      },
+    ],
+    keyTakeaways: [
+      "There are three sample tiers: free stock-colour blanks that settle fabric and fit questions, pre-production samples in your design at 25 to 60 dollars a piece, and multi-design comparison packs at 40 to 90 dollars a piece, plus 35 to 65 dollars of express shipping.",
+      "The sample fee is refunded as credit on a bulk order of 100 pieces or more, and 200 pieces or more for a comparison pack, so it is a deposit against the bulk run rather than a cost of sampling.",
+      "A pre-production sample takes 7 to 12 business days from artwork approval and 12 to 16 days door to door, so approve the mock-up in writing before you order or you are paying for the clock to run on a decision.",
+      "Send vector artwork with a Pantone reference, state the base fabric colour, and specify fabric and GSM in numbers with the ASTM D3776 plus or minus five percent tolerance, because a sample cannot rescue a briefing that was vague.",
+      "Review the photographs of the sample before it ships, then the garment itself under daylight against the approved mock-up and the physical swatch rather than against a monitor, and write down what you checked.",
+      "Every bulk piece is checked against the approved sample under D65 light to AQL 2.5 under ISO 2859-1, and if more than three percent deviates in colour, size or finishing, the affected pieces are reproduced at our cost.",
+    ],
+    faqs: [
+      {
+        q: "Are samples really free?",
+        a: "Stock-colour blank samples with no printing and no design are free, and you only pay 35 to 65 dollars of express shipping depending on the destination. Pre-production samples with your design are 25 to 60 dollars per piece plus express shipping, and the sample cost is refunded as credit when you place a bulk order of 100 pieces or more. Multi-design comparison packs are 40 to 90 dollars per piece and are refunded at 200 pieces or more.",
+      },
+      {
+        q: "How long does a pre-production sample take?",
+        a: "7 to 12 business days from artwork approval, with photos of the finished sample emailed for review before it ships by DHL or FedEx. Total door to door to most countries is 12 to 16 days from approval. A stock-colour blank ships in 5 to 7 days and a multi-design comparison pack takes 10 to 15 days. The clock starts at artwork approval, not at the point you send the file.",
+      },
+      {
+        q: "What should I check on the sample?",
+        a: "Check the colour against the approved mock-up and the physical swatch, under daylight rather than under office lighting and never against a monitor. Check the print placement on the body rather than on a flat sheet, feel the edge of the print to confirm it is in the fabric and cannot be lifted, and turn the garment over to check the stitching, hem, collar and labels. Write your approval down and name what you checked, because that written approval is the reference the bulk run is measured against.",
+      },
+      {
+        q: "Can I skip the pre-production sample?",
+        a: "Only with good reason. Skipping it is the number one cause of bulk rejections. We waive the sample step when you have placed five or more orders with us on the same fabric and design, and for a simple repeat of a design you have produced before at the same specification. We do not run rush production for new clients or first-time designs, because a five-day pre-production sample is what makes the rush colour-safe.",
+      },
+      {
+        q: "What if the bulk order does not match the sample?",
+        a: "Every bulk piece is inspected against the approved pre-production sample. If more than three percent of the bulk order deviates from the sample in colour, size or finishing, we reproduce the affected pieces at our cost. Bulk runs are checked to AQL 2.5 under ISO 2859-1, with critical defects at zero accepted, major defects at 1.0 AQL and minor defects at 2.5 AQL, and colour is compared against the approved sample under D65 light.",
+      },
+    ],
+    citations: [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.iso.org/standard/1140.html",
+        name: "ISO 2859-1:1999 — Sampling procedures for inspection by attributes (AQL)",
+        url: "https://www.iso.org/standard/1140.html",
+        sameAs: "https://www.iso.org/standard/1140.html",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.astm.org/d3776_d3776m-20.html",
+        name:
+          "ASTM D3776/D3776M-20 — Standard Test Methods for Mass Per Unit Area (Weight) of Fabric",
+        url: "https://www.astm.org/d3776_d3776m-20.html",
+        sameAs: "https://www.astm.org/d3776_d3776m-20.html",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.oeko-tex.com/en/our-standards/oeko-tex-standard-100",
+        name: "OEKO-TEX Standard 100 — Certification for tested textiles",
+        url: "https://www.oeko-tex.com/en/our-standards/oeko-tex-standard-100",
+        sameAs: "https://www.oeko-tex.com/en/our-standards/oeko-tex-standard-100",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/",
+        name: "ICC Incoterms 2020",
+        url: "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/",
+        sameAs:
+          "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/",
+      },
+    ],
+    isBasedOn: [
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/samples/",
+        name: "Sample Policy: Free & Pre-Production Samples — SublimApparel",
+        url: "https://sublimapparel.com/samples/",
+        sameAs: "https://sublimapparel.com/samples/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/pricing/",
+        name: "Pricing & MOQ: How Quotes Are Built — SublimApparel",
+        url: "https://sublimapparel.com/pricing/",
+        sameAs: "https://sublimapparel.com/pricing/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/production/",
+        name: "Production & Lead Times: Calendar, Rush, Holidays — SublimApparel",
+        url: "https://sublimapparel.com/production/",
+        sameAs: "https://sublimapparel.com/production/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/quality-control/",
+        name: "4-Step Quality Control | AQL 2.5 Inspection Process — SublimApparel",
+        url: "https://sublimapparel.com/quality-control/",
+        sameAs: "https://sublimapparel.com/quality-control/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/about/quality/",
+        name: "Factory Quality Control — SublimApparel",
+        url: "https://sublimapparel.com/about/quality/",
+        sameAs: "https://sublimapparel.com/about/quality/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/us-size-guide/",
+        name: "US Size Guide for Custom Apparel | Specs & Templates — SublimApparel",
+        url: "https://sublimapparel.com/us-size-guide/",
+        sameAs: "https://sublimapparel.com/us-size-guide/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/fabric/",
+        name: "Fabric & Print Process Guide — 24 Fabrics, 6 Methods — SublimApparel",
+        url: "https://sublimapparel.com/fabric/",
+        sameAs: "https://sublimapparel.com/fabric/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/blog/moq-explained-apparel-manufacturing/",
+        name: "Why MOQ Matters (and Why Our 50-Piece Minimum Is Real) — SublimApparel",
+        url: "https://sublimapparel.com/blog/moq-explained-apparel-manufacturing/",
+        sameAs:
+          "https://sublimapparel.com/blog/moq-explained-apparel-manufacturing/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/blog/how-to-prepare-artwork-files-for-sublimation/",
+        name: "How to Prepare Artwork Files for Sublimation Printing — SublimApparel",
+        url: "https://sublimapparel.com/blog/how-to-prepare-artwork-files-for-sublimation/",
+        sameAs:
+          "https://sublimapparel.com/blog/how-to-prepare-artwork-files-for-sublimation/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/blog/how-to-write-a-tech-pack-for-custom-apparel/",
+        name: "How to Write a Tech Pack for Custom Apparel — SublimApparel",
+        url: "https://sublimapparel.com/blog/how-to-write-a-tech-pack-for-custom-apparel/",
+        sameAs:
+          "https://sublimapparel.com/blog/how-to-write-a-tech-pack-for-custom-apparel/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/blog/sublimation-printing-process-explained/",
+        name: "Sublimation Printing Process Explained — SublimApparel",
+        url: "https://sublimapparel.com/blog/sublimation-printing-process-explained/",
+        sameAs:
+          "https://sublimapparel.com/blog/sublimation-printing-process-explained/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/blog/what-is-sublimation-fabric/",
+        name: "What Is Sublimation Fabric? A Factory Guide to How It Works — SublimApparel",
+        url: "https://sublimapparel.com/blog/what-is-sublimation-fabric/",
+        sameAs: "https://sublimapparel.com/blog/what-is-sublimation-fabric/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/blog/how-to-order-custom-team-jerseys/",
+        name: "How to Order Custom Team Jerseys for Clubs, Leagues and Academies — SublimApparel",
+        url: "https://sublimapparel.com/blog/how-to-order-custom-team-jerseys/",
+        sameAs:
+          "https://sublimapparel.com/blog/how-to-order-custom-team-jerseys/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/event-timeline/",
+        name: "Event Apparel Timeline Calculator | Order Custom Shirts — SublimApparel",
+        url: "https://sublimapparel.com/event-timeline/",
+        sameAs: "https://sublimapparel.com/event-timeline/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/get-a-quote/",
+        name: "Get a Quote — DDP Pricing in 12 Hours, No Setup Fee — SublimApparel",
+        url: "https://sublimapparel.com/get-a-quote/",
+        sameAs: "https://sublimapparel.com/get-a-quote/",
+      },
+    ],
+  },
 ];
 
 export const getPostBySlug = (slug: string): BlogPost | undefined =>
