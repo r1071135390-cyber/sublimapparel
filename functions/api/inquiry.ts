@@ -164,6 +164,8 @@ export async function onRequestPost(context: {
         stored: false,
         email_sent: false,
         detail: mail.error ?? stored.error,
+        email_error: mail.error ?? "notification unavailable",
+        storage_error: stored.error ?? "row not stored",
       },
       503,
     );
