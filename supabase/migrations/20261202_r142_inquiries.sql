@@ -15,8 +15,15 @@
 --     'newsletter' — homepage newsletter signup
 --
 -- Idempotent: safe to re-run.
-
-BEGIN;
+--
+-- No BEGIN/COMMIT wrapper on purpose. In the Supabase SQL Editor a single
+-- failing statement inside a transaction rolls the whole thing back, so a
+-- typo in the RLS section would silently leave the table uncreated. Each
+-- statement below auto-commits on its own and every one of them is
+-- idempotent, so a partial run can simply be re-run.
+--
+-- The project this site talks to is viyqjlfdguhycbvqbrny — make sure the
+-- SQL Editor is opened on THAT project.
 
 -- ============================================================================
 -- 1. inquiries table
@@ -103,4 +110,7 @@ CREATE POLICY inquiries_service_all ON inquiries
 -- ============================================================================
 SELECT COUNT(*) AS inquiry_count FROM inquiries;
 
-COMMIT;
+-- PostgREST caches the schema. Without this notification the API keeps
+-- answering PGRST205 ("Could not find the table 'public.inquiries' in the
+-- schema cache") right after the table was created.
+NOTIFY pgrst, 'reload schema';
