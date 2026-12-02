@@ -146,7 +146,13 @@ export async function onRequestPost(context: {
     ].join(""),
   });
 
+  // 503, not 502 — Cloudflare replaces the body of a 502 response that
+  // comes from a Pages Function with its own bare "error code: 502" text,
+  // which throws away the explanation the browser needs. 503 keeps it.
   if (!stored.id && !mail.ok) {
+    console.error(
+      `[chat-message] delivery failed — storage: ${stored.error ?? "ok"}; mail: ${mail.error ?? "ok"}`,
+    );
     return jsonResponse(
       {
         ok: false,
@@ -155,7 +161,7 @@ export async function onRequestPost(context: {
         email_sent: false,
         detail: mail.error ?? stored.error,
       },
-      502,
+      503,
     );
   }
 

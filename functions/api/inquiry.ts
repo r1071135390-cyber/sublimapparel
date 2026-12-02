@@ -147,7 +147,16 @@ export async function onRequestPost(context: {
 
   // Nothing reached the business: tell the client so it can offer the
   // mailto: fallback instead of pretending the inquiry went through.
+  //
+  // The status is 503, NOT 502. Cloudflare replaces the body of a 502
+  // response that comes from a Pages Function with its own bare
+  // "error code: 502" text (verified in production), which threw away the
+  // explanation the browser needs to show the mailto: fallback. A 503
+  // response keeps its body.
   if (!stored.id && !mail.ok) {
+    console.error(
+      `[inquiry] delivery failed — storage: ${stored.error ?? "ok"}; mail: ${mail.error ?? "ok"}`,
+    );
     return jsonResponse(
       {
         ok: false,
@@ -156,7 +165,7 @@ export async function onRequestPost(context: {
         email_sent: false,
         detail: mail.error ?? stored.error,
       },
-      502,
+      503,
     );
   }
 
