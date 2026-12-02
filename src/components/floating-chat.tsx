@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { submitChatMessage } from "@/lib/inquiry-client";
 
 type TopicKey = "quote" | "sample" | "bulk" | "other";
 
@@ -94,29 +95,19 @@ export function FloatingChat() {
     if (state === "submitting") return;
     setState("submitting");
     setErrorText("");
-    try {
-      const res = await fetch("/api/chat-message", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          topic,
-          message,
-          pageUrl: typeof window !== "undefined" ? window.location.href : "",
-        }),
-      });
-      const data = (await res.json()) as { ok: boolean; reply?: string; error?: string };
-      if (!res.ok || !data.ok) {
-        setState("error");
-        setErrorText(data?.error ?? "Failed to send. Please try again.");
-        return;
-      }
-      setState("success");
-    } catch (err) {
+    const result = await submitChatMessage({
+      name,
+      email,
+      topic,
+      message,
+      pageUrl: typeof window !== "undefined" ? window.location.href : "",
+    });
+    if (!result.ok) {
       setState("error");
-      setErrorText("Network error. Please check your connection and retry.");
+      setErrorText(result.error);
+      return;
     }
+    setState("success");
   };
 
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(

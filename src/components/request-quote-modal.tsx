@@ -21,6 +21,7 @@ import {
   type SizeRow,
 } from "@/components/size-quantity-picker";
 import { useRequestQuote } from "@/components/request-quote-context";
+import { buildMailto, CONTACT_EMAIL, submitInquiry } from "@/lib/inquiry-client";
 
 const MAX_FILES = 5;
 const MAX_SIZE_MB = 25;
@@ -54,6 +55,8 @@ export function RequestQuoteModal() {
   const [submitting, setSubmitting] = React.useState(false);
   const [submitted, setSubmitted] = React.useState(false);
   const [errorMsg, setErrorMsg] = React.useState("");
+  /** mailto: link offered when the server could not accept the request */
+  const [fallbackMailto, setFallbackMailto] = React.useState("");
   const inputRef = React.useRef<HTMLInputElement>(null);
 
   // Full form state (mirrors the contact form)
@@ -103,6 +106,7 @@ export function RequestQuoteModal() {
     if (!state.open) {
       setSubmitted(false);
       setErrorMsg("");
+      setFallbackMailto("");
     }
   }, [state.open]);
 
@@ -178,6 +182,7 @@ export function RequestQuoteModal() {
     e.preventDefault();
     setSubmitting(true);
     setErrorMsg("");
+    setFallbackMailto("");
 
     if (!form.name || !form.email) {
       setSubmitting(false);
@@ -228,23 +233,39 @@ export function RequestQuoteModal() {
     ].filter(Boolean) as string[];
 
     const subject = `Inquiry: ${form.product} — ${form.quantity || "TBD"} pcs — ${form.name}`;
-    // 2026-09-15 (R66): the customer-facing mailto points ONLY at
-    // info@sublimapparel.com — chris@ is intentionally NOT in the
-    // mailto recipient list. Per user request: "客户在网站看到的邮件
-    // 地址是info". chris@ still receives every inquiry because:
-    //   1. the customer's email client sends the message addressed to
-    //      info@sublimapparel.com
-    //   2. QQ Exmail has an inbox rule on info@ that auto-forwards a
-    //      copy to chris@sublimapparel.com (server-side, transparent to
-    //      the customer)
-    //   3. chris@ must NEVER be exposed in customer-visible UI because
-    //      chris is the internal escalation contact, not a customer
-    //      contact
-    const mailto = `mailto:info@sublimapparel.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 
-    await new Promise((r) => setTimeout(r, 300));
-    window.location.href = mailto;
+    // R142: delivered server-side (stored + emailed). The mailto: link is
+    // only a fallback for when the server refuses the request.
+    const result = await submitInquiry({
+      kind: "quote",
+      name: form.name,
+      email: form.email,
+      company: form.company,
+      phone: form.phone,
+      product: form.product,
+      quantity: form.quantity,
+      process: form.process,
+      fabric: form.fabric,
+      designStatus: form.designStatus,
+      sizeBreakdown: sizeBreakdownText,
+      shipCountry: form.shipCountry,
+      shipZip: form.shipZip,
+      deadline: form.deadline,
+      message: form.message,
+      artworkFiles: files.map((f) => f.name),
+      sourcePath: state.source.path,
+      sourceLabel: state.source.label,
+      pageUrl: typeof window !== "undefined" ? window.location.href : "",
+    });
+
     setSubmitting(false);
+
+    if (!result.ok) {
+      setErrorMsg(result.error);
+      setFallbackMailto(buildMailto(subject, lines));
+      return;
+    }
+
     setSubmitted(true);
   };
 
@@ -273,11 +294,11 @@ export function RequestQuoteModal() {
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#ff4d00] text-black">
               <Send className="h-8 w-8" />
             </div>
-            <h3 className="mb-2 text-2xl font-black">Your email client opened.</h3>
+            <h3 className="mb-2 text-2xl font-black">Request received.</h3>
             <p className="mb-6 text-sm text-[#3a3a3a]">
-              Please click &quot;Send&quot; in your email app to send the request to{" "}
-              <span className="font-bold text-[#0a0a0a]">info@sublimapparel.com</span>.
-              We will reply within 1 business day.
+              We&apos;ve got your quote request and will reply within 1 business day.
+              If you attached artwork, send it over WhatsApp or reply to our email so
+              we can start the free mockup.
             </p>
             <Button
               onClick={closeQuote}
@@ -600,13 +621,25 @@ export function RequestQuoteModal() {
             {errorMsg && (
               <div className="mt-4 border-2 border-[#ff4d00] bg-[#ff4d00]/10 p-2 text-xs font-bold text-[#0a0a0a]">
                 ✗ {errorMsg}
+                {fallbackMailto && (
+                  <div className="mt-1 font-semibold">
+                    <a href={fallbackMailto} className="underline">
+                      Open your email client with the request pre-filled
+                    </a>{" "}
+                    and press Send, or email{" "}
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
+                      {CONTACT_EMAIL}
+                    </a>
+                    .
+                  </div>
+                )}
               </div>
             )}
 
             {/* Submit row */}
             <div className="mt-6 flex flex-col items-stretch gap-3 md:flex-row md:items-center md:justify-between">
               <div className="text-[10px] text-[#6B6B6B] md:max-w-md">
-                By clicking send, your email client opens with the form pre-filled. We will reply within 1 business day from info@sublimapparel.com.
+                By clicking send your request goes straight to our sales inbox. We will reply within 1 business day from info@sublimapparel.com.
               </div>
               <div className="flex gap-2">
                 <Button
@@ -623,7 +656,7 @@ export function RequestQuoteModal() {
                 >
                   {submitting ? (
                     <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Opening...
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...
                     </>
                   ) : (
                     <>

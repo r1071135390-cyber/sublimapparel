@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Sparkles, Calendar, Package, MessageCircle, ChevronRight, Activity, Mail } from "lucide-react";
 import { useRequestQuote } from "@/components/request-quote-context";
 import { RequestSampleButton } from "@/components/request-sample-button";
+import { CONTACT_EMAIL, submitInquiry } from "@/lib/inquiry-client";
 import type { IndustryCase } from "@/lib/cases";
 
 /**
@@ -257,21 +258,31 @@ function VideoShowcase() {
 }
 
 /**
- * Newsletter – mailto-based signup
+ * Newsletter – signup posted to /api/inquiry
  */
 function Newsletter() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState("");
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
-    const subject = encodeURIComponent("Newsletter subscription request");
-    const body = encodeURIComponent(
-      `Hi SublimApparel,\n\nPlease add this email to the B2B newsletter:\n\n${email}\n\nThanks!`
-    );
-    window.location.href = `mailto:info@sublimapparel.com?subject=${subject}&body=${body}`;
+    if (!email || busy) return;
+    setBusy(true);
+    setFailed("");
+    const result = await submitInquiry({
+      kind: "newsletter",
+      email,
+      pageUrl: typeof window !== "undefined" ? window.location.href : "",
+    });
+    setBusy(false);
+    if (!result.ok) {
+      setFailed(result.error);
+      return;
+    }
     setSubmitted(true);
+    setEmail("");
     setTimeout(() => setSubmitted(false), 5000);
   };
 
@@ -296,11 +307,21 @@ function Newsletter() {
           />
           <button
             type="submit"
-            className="px-6 py-3 rounded-md bg-[#ff4d00] hover:bg-[#ff5d1a] text-black font-semibold text-sm whitespace-nowrap"
+            disabled={busy}
+            className="px-6 py-3 rounded-md bg-[#ff4d00] hover:bg-[#ff5d1a] text-black font-semibold text-sm whitespace-nowrap disabled:opacity-70"
           >
-            {submitted ? "Check your email" : "Subscribe"}
+            {submitted ? "Subscribed" : busy ? "Subscribing..." : "Subscribe"}
           </button>
         </form>
+        {failed && (
+          <p className="text-[11px] text-[#ff8a5c] mt-2">
+            {failed} You can also email us directly at{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
+              {CONTACT_EMAIL}
+            </a>
+            .
+          </p>
+        )}
         <p className="text-[10px] text-white/80 mt-3">
           We&apos;ll send a confirmation email to verify your address.
         </p>

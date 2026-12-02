@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Plus, Minus, X } from "lucide-react";
 import { DatePickerEn } from "@/components/date-picker-en";
+import { buildMailto, CONTACT_EMAIL, submitInquiry } from "@/lib/inquiry-client";
 
 const MAX_FILES = 5;
 const MAX_SIZE_MB = 25;
@@ -69,6 +70,10 @@ export function Contact() {
   const [files, setFiles] = useState<Attached[]>([]);
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  /** true when the notification email actually left the server */
+  const [emailOk, setEmailOk] = useState(false);
+  /** mailto: link offered when the server could not accept the inquiry */
+  const [fallbackMailto, setFallbackMailto] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
   // 2026-09-13 (R62): min delivery date is now per-component state so
@@ -172,6 +177,8 @@ export function Contact() {
     e.preventDefault();
     setStatus("sending");
     setErrorMsg("");
+    setFallbackMailto("");
+    setEmailOk(false);
 
     // Validate required fields
     if (!form.name || !form.email) {
@@ -185,53 +192,71 @@ export function Contact() {
       return;
     }
 
-    try {
-      // Build a structured email body from form data.
-      // mailto: opens the customer's email client with a new message addressed to us.
-      // The customer can review, attach artwork manually, and hit Send.
-      const lines = [
-        `Hi SublimApparel team,`,
-        ``,
-        `I'd like to request a quote for the following project:`,
-        ``,
-        `Name: ${form.name}`,
-        `Email: ${form.email}`,
-        `Company: ${form.company || "—"}`,
-        ``,
-        `Product: ${form.product}`,
-        `Quantity: ${form.quantity || "—"}`,
-        `Print method: ${form.process}`,
-        `Fabric: ${form.fabric}`,
-        `Design status: ${form.designStatus}`,
-        `Size breakdown: ${sizeBreakdownText || "—"}`,
-        ``,
-        `Ship to:`,
-        `  Country: ${form.shipCountry || "—"}`,
-        `  ZIP / postal code: ${form.shipZip || "—"}`,
-        ``,
-        `Required delivery: ${form.deadline}`,
-        ``,
-        `Project details:`,
-        form.message || "(please add details)",
-        ``,
-        `Artwork files: ${files.length} file(s) ready to attach (${files.map(f => f.name).join(", ") || "none"})`,
-        ``,
-        `Best regards,`,
-        `${form.name}`,
-      ];
+    // Human-readable copy — reused for the mailto: fallback when the
+    // server cannot accept the submission.
+    const lines = [
+      `Hi SublimApparel team,`,
+      ``,
+      `I'd like to request a quote for the following project:`,
+      ``,
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      `Company: ${form.company || "—"}`,
+      ``,
+      `Product: ${form.product}`,
+      `Quantity: ${form.quantity || "—"}`,
+      `Print method: ${form.process}`,
+      `Fabric: ${form.fabric}`,
+      `Design status: ${form.designStatus}`,
+      `Size breakdown: ${sizeBreakdownText || "—"}`,
+      ``,
+      `Ship to:`,
+      `  Country: ${form.shipCountry || "—"}`,
+      `  ZIP / postal code: ${form.shipZip || "—"}`,
+      ``,
+      `Required delivery: ${form.deadline}`,
+      ``,
+      `Project details:`,
+      form.message || "(please add details)",
+      ``,
+      `Artwork files: ${files.length} file(s) ready to attach (${files.map(f => f.name).join(", ") || "none"})`,
+      ``,
+      `Best regards,`,
+      `${form.name}`,
+    ];
+    const subject = `Inquiry: ${form.product} — ${form.quantity || "TBD"} pcs — ${form.name}`;
 
-      const subject = `Inquiry: ${form.product} — ${form.quantity || "TBD"} pcs — ${form.name}`;
-      const mailto = `mailto:info@sublimapparel.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    // R142: the inquiry is delivered server-side (stored + emailed).
+    // The mailto: link is only a fallback for when the server refuses.
+    const result = await submitInquiry({
+      kind: "quote",
+      name: form.name,
+      email: form.email,
+      company: form.company,
+      product: form.product,
+      quantity: form.quantity,
+      process: form.process,
+      fabric: form.fabric,
+      designStatus: form.designStatus,
+      sizeBreakdown: sizeBreakdownText,
+      shipCountry: form.shipCountry,
+      shipZip: form.shipZip,
+      deadline: form.deadline,
+      message: form.message,
+      artworkFiles: files.map((f) => f.name),
+      pageUrl: typeof window !== "undefined" ? window.location.href : "",
+    });
 
-      // Open the user's email client
-      window.location.href = mailto;
-
-      setStatus("ok");
-      // Don't clear the form — the user might want to retry or screenshot
-    } catch (err) {
+    if (!result.ok) {
       setStatus("err");
-      setErrorMsg(err instanceof Error ? err.message : "Something went wrong");
+      setErrorMsg(result.error);
+      setFallbackMailto(buildMailto(subject, lines));
+      return;
     }
+
+    setEmailOk(result.emailSent);
+    setStatus("ok");
+    // Don't clear the form — the user might want to retry or screenshot
   };
 
   return (
@@ -622,18 +647,39 @@ export function Contact() {
 
               {status === "ok" && (
                 <div className="mt-4 border-2 border-[#00c2ff] bg-[#00c2ff]/10 p-3 text-sm font-bold text-black">
-                  ✓ Your email client should have opened with the inquiry pre-filled.
-                  Attach your artwork files and hit send — we&apos;ll reply within 24 hours.
-                  If nothing opened, please email us directly at{" "}
-                  <a href="mailto:info@sublimapparel.com" className="underline">
-                    info@sublimapparel.com
-                  </a>
-                  .
+                  {emailOk ? (
+                    <>
+                      ✓ Inquiry received — we&apos;ll reply within 24 hours.
+                      Your artwork files are not uploaded automatically; reply to this
+                      email or send them over WhatsApp so we can start the mockup.
+                    </>
+                  ) : (
+                    <>
+                      ✓ Inquiry saved. Our email notification is not configured on the
+                      server yet, so please also send it to{" "}
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
+                        {CONTACT_EMAIL}
+                      </a>{" "}
+                      so we don&apos;t miss it.
+                    </>
+                  )}
                 </div>
               )}
               {status === "err" && (
                 <div className="mt-4 border-2 border-[#ff4d00] bg-[#ff4d00]/10 p-3 text-sm font-bold text-black">
                   ✗ {errorMsg || "Something went wrong. Please try again."}
+                  {fallbackMailto && (
+                    <div className="mt-2 font-semibold">
+                      <a href={fallbackMailto} className="underline">
+                        Open your email client with the inquiry pre-filled
+                      </a>{" "}
+                      and press Send, or email{" "}
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
+                        {CONTACT_EMAIL}
+                      </a>
+                      .
+                    </div>
+                  )}
                 </div>
               )}
             </form>
