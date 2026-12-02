@@ -89,10 +89,11 @@ export async function onRequestGet(context: {
     const specText = await specRes.text();
     let names: string[] = [];
     let rpcNames: string[] = [];
+    const columns: Record<string, string[]> = {};
     try {
       const spec = JSON.parse(specText) as {
         paths?: Record<string, unknown>;
-        definitions?: Record<string, unknown>;
+        definitions?: Record<string, { properties?: Record<string, unknown> }>;
       };
       names = Object.keys(spec.paths ?? {})
         .map((p) => p.replace(/^\//, ""))
@@ -102,6 +103,10 @@ export async function onRequestGet(context: {
         .filter((d) => d.startsWith("rpc_"))
         .map((d) => d.slice(4))
         .sort();
+      for (const [name, def] of Object.entries(spec.definitions ?? {})) {
+        if (name.startsWith("rpc_")) continue;
+        columns[name] = Object.keys(def.properties ?? {});
+      }
     } catch {
       names = [`unparsed:${specText.slice(0, 200)}`];
     }
@@ -110,6 +115,7 @@ export async function onRequestGet(context: {
         spec_status: specRes.status,
         tables: names,
         rpcs: rpcNames,
+        columns,
       }),
       {
         status: 200,
