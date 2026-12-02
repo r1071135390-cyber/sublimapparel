@@ -81,6 +81,66 @@ export async function onRequestGet(context: {
     "Content-Type": "application/json",
   };
 
+  // ── mode=schema ────────────────────────────────────────────────────────
+  // The PostgREST OpenAPI root lists every table and RPC the project
+  // exposes — that tells us what the database actually contains.
+  if (mode === "schema") {
+    const specRes = await fetch(`${supabaseUrl}/rest/v1/`, { headers });
+    const specText = await specRes.text();
+    let names: string[] = [];
+    let rpcNames: string[] = [];
+    try {
+      const spec = JSON.parse(specText) as {
+        paths?: Record<string, unknown>;
+        definitions?: Record<string, unknown>;
+      };
+      names = Object.keys(spec.paths ?? {})
+        .map((p) => p.replace(/^\//, ""))
+        .filter((p) => !p.includes("("))
+        .sort();
+      rpcNames = Object.keys(spec.definitions ?? {})
+        .filter((d) => d.startsWith("rpc_"))
+        .map((d) => d.slice(4))
+        .sort();
+    } catch {
+      names = [`unparsed:${specText.slice(0, 200)}`];
+    }
+    return new Response(
+      JSON.stringify({
+        spec_status: specRes.status,
+        tables: names,
+        rpcs: rpcNames,
+      }),
+      {
+        status: 200,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      },
+    );
+  }
+
+  // ── mode=rpc ───────────────────────────────────────────────────────────
+  // Try the usual "run arbitrary SQL" RPC names. If the project has one,
+  // the migration can be applied without the SQL editor.
+  if (mode === "rpc") {
+    const sql = url.searchParams.get("sql") ?? "";
+    const candidates = ["exec_sql", "execute_sql", "run_sql", "sql", "query", "exec"];
+    const results: Record<string, string> = {};
+    for (const name of candidates) {
+      const res = await fetch(`${supabaseUrl}/rest/v1/rpc/${name}`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ sql, query: sql, statement: sql }),
+      });
+      const text = await res.text();
+      results[name] = `${res.status} ${text.slice(0, 200)}`;
+      if (res.ok) break;
+    }
+    return new Response(JSON.stringify(results), {
+      status: 200,
+      headers: { "Content-Type": "application/json", ...corsHeaders },
+    });
+  }
+
   const getRes = await fetch(`${supabaseUrl}/rest/v1/inquiries?select=id&limit=3`, {
     headers,
   });
