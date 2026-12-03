@@ -13,6 +13,8 @@
 // site that has not run that migration yet must still deliver the
 // inquiry by email rather than dropping it.
 
+import { normalizeSupabaseUrl } from "../api/_utils";
+
 export const inquiryCorsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -71,6 +73,40 @@ export interface InquiryRow {
 export interface StoreResult {
   id: string | null;
   error: string | null;
+}
+
+/**
+ * The Supabase project the inquiry log is written to.
+ *
+ * The site keeps its operational data (proforma invoices, bank accounts,
+ * customers, payments) in the project behind COZE_SUPABASE_URL. The
+ * inquiry log does not have to live there: INQUIRY_SUPABASE_URL /
+ * INQUIRY_SUPABASE_SERVICE_ROLE_KEY point it at a different project
+ * instead. When the override is not fully configured the operational
+ * project is used, so an existing deployment keeps working unchanged.
+ */
+export interface InquiryDbEnv {
+  COZE_SUPABASE_URL?: string;
+  COZE_SUPABASE_SERVICE_ROLE_KEY?: string;
+  INQUIRY_SUPABASE_URL?: string;
+  INQUIRY_SUPABASE_SERVICE_ROLE_KEY?: string;
+}
+
+export interface InquiryDb {
+  url: string;
+  key: string;
+}
+
+export function resolveInquiryDb(env: InquiryDbEnv): InquiryDb {
+  const overrideUrl = normalizeSupabaseUrl(env.INQUIRY_SUPABASE_URL);
+  const overrideKey = (env.INQUIRY_SUPABASE_SERVICE_ROLE_KEY ?? "").trim();
+  if (overrideUrl && overrideKey) {
+    return { url: overrideUrl, key: overrideKey };
+  }
+  return {
+    url: normalizeSupabaseUrl(env.COZE_SUPABASE_URL),
+    key: (env.COZE_SUPABASE_SERVICE_ROLE_KEY ?? "").trim(),
+  };
 }
 
 /**

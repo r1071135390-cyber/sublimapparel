@@ -12,7 +12,6 @@
 // The payload contract is kept identical to that dead Route Handler so
 // the front-end did not have to change shape.
 
-import { normalizeSupabaseUrl } from "./_utils";
 import {
   clamp,
   insertInquiry,
@@ -20,6 +19,7 @@ import {
   isValidEmail,
   jsonResponse,
   optional,
+  resolveInquiryDb,
   type InquiryRow,
 } from "../lib/inquiry-lib";
 import {
@@ -32,6 +32,9 @@ import {
 interface Env extends MailEnv {
   COZE_SUPABASE_URL: string;
   COZE_SUPABASE_SERVICE_ROLE_KEY: string;
+  /** Optional: write the inquiry log to a different Supabase project. */
+  INQUIRY_SUPABASE_URL?: string;
+  INQUIRY_SUPABASE_SERVICE_ROLE_KEY?: string;
 }
 
 interface ChatMessageBody {
@@ -112,12 +115,8 @@ export async function onRequestPost(context: {
     user_agent: optional(clamp(request.headers.get("user-agent"), 240)),
   };
 
-  const supabaseUrl = normalizeSupabaseUrl(env.COZE_SUPABASE_URL);
-  const stored = await insertInquiry(
-    supabaseUrl,
-    env.COZE_SUPABASE_SERVICE_ROLE_KEY,
-    row,
-  );
+  const db = resolveInquiryDb(env);
+  const stored = await insertInquiry(db.url, db.key, row);
 
   const topicLabel = TOPIC_LABELS[topic] ?? topic;
   const mail = await sendMail(env, {

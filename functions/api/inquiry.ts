@@ -13,7 +13,6 @@
 // customer to see a success message; both failing returns an error so
 // the front-end can fall back to a mailto: link.
 
-import { normalizeSupabaseUrl } from "./_utils";
 import {
   clamp,
   insertInquiry,
@@ -21,6 +20,7 @@ import {
   isValidEmail,
   jsonResponse,
   optional,
+  resolveInquiryDb,
   type InquiryRow,
 } from "../lib/inquiry-lib";
 import {
@@ -33,6 +33,9 @@ import {
 interface Env extends MailEnv {
   COZE_SUPABASE_URL: string;
   COZE_SUPABASE_SERVICE_ROLE_KEY: string;
+  /** Optional: write the inquiry log to a different Supabase project. */
+  INQUIRY_SUPABASE_URL?: string;
+  INQUIRY_SUPABASE_SERVICE_ROLE_KEY?: string;
 }
 
 interface InquiryBody {
@@ -124,12 +127,8 @@ export async function onRequestPost(context: {
     user_agent: optional(clamp(request.headers.get("user-agent"), 240)),
   };
 
-  const supabaseUrl = normalizeSupabaseUrl(env.COZE_SUPABASE_URL);
-  const stored = await insertInquiry(
-    supabaseUrl,
-    env.COZE_SUPABASE_SERVICE_ROLE_KEY,
-    row,
-  );
+  const db = resolveInquiryDb(env);
+  const stored = await insertInquiry(db.url, db.key, row);
 
   const mailTo = resolveMailTo(env);
   const subject =
