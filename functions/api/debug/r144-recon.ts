@@ -54,13 +54,20 @@ export async function onRequestGet(context: {
     .map((p) => p.slice(1))
     .filter((n) => n.length > 0 && !n.includes("?"));
 
+  // The count request must NOT carry the OpenAPI Accept header: with it
+  // PostgREST answers with the schema document instead of rows, and the
+  // `content-range` header that carries the total never appears.
+  const rowHeaders = {
+    apikey: key,
+    Authorization: `Bearer ${key}`,
+  };
   const counts: Record<string, number | null> = {};
   for (const table of tables) {
     const res = await fetch(`${base}/rest/v1/${table}?select=*&limit=1`, {
-      headers: { ...headers, Prefer: "count=exact" },
+      headers: { ...rowHeaders, Prefer: "count=exact" },
     });
     const range = res.headers.get("content-range") ?? "";
-    const match = /\/(\d+)$/.exec(range);
+    const match = /\/(\d+)\s*$/.exec(range);
     counts[table] = match ? Number(match[1]) : null;
   }
 
