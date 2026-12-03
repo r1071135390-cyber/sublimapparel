@@ -22,7 +22,8 @@
 -- statement below auto-commits on its own and every one of them is
 -- idempotent, so a partial run can simply be re-run.
 --
--- The project this site talks to is viyqjlfdguhycbvqbrny — make sure the
+-- The project this site talks to is oioirgmwohibqeoobgla (R145 moved the
+-- whole site database there from viyqjlfdguhycbvqbrny) — make sure the
 -- SQL Editor is opened on THAT project.
 
 -- ============================================================================

@@ -8,8 +8,15 @@
 -- The site has been talking to the Supabase project viyqjlfdguhycbvqbrny
 -- since day one. That project is not owned by us, so the whole site
 -- database is being moved into the owner's own project. This script
--- recreates that database inside the new project so the data copy
--- (functions/api/debug/r144-migrate.ts) has somewhere to land.
+-- recreates that database inside the new project so the data copy has
+-- somewhere to land.
+--
+-- Status: APPLIED and LIVE as of 2026-12-03. The copy ran, the row
+-- counts and every cell were verified identical against the source, and
+-- the Cloudflare Pages deployment now points COZE_SUPABASE_URL /
+-- COZE_SUPABASE_SERVICE_ROLE_KEY at oioirgmwohibqeoobgla. The old
+-- project was left untouched and still holds the original data as a
+-- rollback source.
 --
 -- The column list below was dumped from the LIVE source project
 -- (GET /rest/v1/ OpenAPI schema, captured 2026-12-03) — not guessed
@@ -263,10 +270,22 @@ CREATE TABLE IF NOT EXISTS customers (
   last_used_at    TIMESTAMPTZ,
   created_by      BIGINT,
   created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CONSTRAINT customers_name_email_unique
-    UNIQUE (LOWER(customer_name), COALESCE(LOWER(email), ''))
+  updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Case-insensitive lookup key on (name + email).
+--
+-- This is an INDEX, not a table constraint: Postgres does not accept
+-- expressions inside a table-level UNIQUE constraint, only inside a
+-- UNIQUE INDEX. (The source project's own migration file wrote it as a
+-- constraint and therefore never created it.)
+--
+-- Deliberately NOT unique: the source data is copied in verbatim, and
+-- two customers that share a name and an empty e-mail would make a
+-- unique index fail to build. Nothing at runtime relies on the
+-- uniqueness — /api/admin/customers/* only reads the table.
+CREATE INDEX IF NOT EXISTS idx_customers_name_email_lower
+  ON customers (LOWER(customer_name), COALESCE(LOWER(email), ''));
 
 CREATE INDEX IF NOT EXISTS idx_customers_name_lower
   ON customers (LOWER(customer_name));
