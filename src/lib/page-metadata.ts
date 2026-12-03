@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clampDescription } from "./seo-utils";
 
 const ROOT = {
   title: "SublimApparel — Custom Sublimation Apparel Manufacturer",
@@ -50,7 +51,12 @@ export function buildPageMetadata(input: Input = {}): Metadata {
     // Use { absolute: ... } to skip root title template ("%s | SublimApparel")
     // This way <title> is exactly the truncated string (≤60 chars), meeting Google's SERP limit.
     title: { absolute: truncated(title, 60) },
-    description: truncated(description, 160),
+    // 2026-12-03 (R146): the old cap was 160, which is exactly Google's
+    // pixel cutoff — so any description between 156 and 160 characters was
+    // cut mid-phrase in the SERP. The budget is now 155 and the cut lands
+    // on a sentence or word boundary instead of a hard character slice,
+    // which removes the trailing "…" on most pages.
+    description: clampDescription(description, 155),
     keywords: input.keywords || ROOT.keywords,
     openGraph: {
       title: truncated(ogTitle, 60),

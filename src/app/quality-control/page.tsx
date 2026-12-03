@@ -23,6 +23,7 @@ import { JsonLd } from "@/components/json-ld";
 // line 435. Re-add the import next to the other component imports
 // so the build resolves the identifier.
 import { UnifiedContactCta } from "@/components/unified-contact-cta";
+import { MoneyPathLinks } from "@/components/money-path-links";
 // 2026-09-14 (R64 build fix, round 5): R48 added the 4-stage
 // inspection HowTo JSON-LD node to /quality-control/ via
 // `buildHowToNode({...})` on line 169, but the import line was
@@ -488,6 +489,9 @@ export default function QualityControlPage() {
           </div>
         </div>
       </section>
+
+      {/* 2026-12-03 (R146): cross-links to the sibling conversion pages. */}
+      <MoneyPathLinks current="/quality-control/" />
 
       {/* 2026-09-13 (R61): unified 3-channel CTA. Sits between the
           FAQ section and the full <Contact /> form so QC-checklist

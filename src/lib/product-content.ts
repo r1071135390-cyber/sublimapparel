@@ -6,6 +6,7 @@
 // has unique copy, no two products share the exact same output.
 
 import type { Product, ProductFabric } from "./products-data";
+import { buildProductDescription } from "./seo-utils";
 
 // ---- Name parser -----------------------------------------------------------
 
@@ -282,9 +283,19 @@ export function buildSeoContent(product: Product): SeoContent {
   // matches the product (the `category` field is sometimes a grouping tag,
   // not the actual garment type — e.g. the Womens Rectangle Scarf is
   // tagged as "Hoodie" in source data).
-  const productNoun = product.name.replace(/^Custom\s+(All-Over\s+Print\s+)?/i, "").trim();
+  //
+  // 2026-12-03 (R146): the old sentence ran 170–190 characters, so Google
+  // cut the snippet mid-phrase and the MOQ / DDP proof points were the part
+  // that got dropped. buildProductDescription() picks the longest candidate
+  // that still fits the 155-character SERP budget, and keeps the buyer-intent
+  // terms (fabric, MOQ, DDP) at the end where they survive truncation.
   const metaDescription = sentenceCase(
-    `${productNoun}. Full-coverage sublimation or all-over digital print on cotton, cut & sewn in our Yiwu factory. ${product.fabrics.length} fabric options, MOQ ${product.moq} pcs, DDP shipping to ${product.scenarios.length >= 8 ? "50+ countries" : "your door"}.`,
+    buildProductDescription({
+      name: product.name,
+      fabricCount: product.fabrics.length,
+      moq: product.moq,
+      destination: product.scenarios.length >= 8 ? "50+ countries" : "your door",
+    }),
   );
 
   // -------- TAGLINE -------------------------------------------------------

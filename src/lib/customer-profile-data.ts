@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clampDescription } from "./seo-utils";
 
 export interface CustomerProfileItem {
   name: string;
@@ -89,9 +90,14 @@ export function buildMetadata(data: CustomerProfileData): Metadata {
   const truncatedTitle = (data.metaTitle || "").length > 60
     ? (data.metaTitle || "").slice(0, 59) + "…"
     : data.metaTitle;
+  // 2026-12-03 (R146): cap the description at 155 chars the same way
+  // every other page does. Without this, editing a profile's
+  // metaDescription in data could silently push it past Google's
+  // snippet truncation point.
+  const truncatedDescription = clampDescription(data.metaDescription, 155);
   return {
     title: { absolute: truncatedTitle },
-    description: data.metaDescription,
+    description: truncatedDescription,
     keywords: data.keywords,
     alternates: { canonical: data.slug },
     openGraph: {

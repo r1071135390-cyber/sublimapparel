@@ -1,4 +1,4 @@
-﻿import type { Metadata, Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { UtilityBar } from "@/components/utility-bar";
@@ -16,8 +16,13 @@ export const metadata: Metadata = {
     default: "SublimApparel — Custom Print. Any Material. Any Product.",
     template: "%s | SublimApparel",
   },
+  // 2026-12-03 (R146): 157 -> 154 chars. Google's snippet truncates
+  // around 155-160 characters, so anything longer gets cut mid-sentence
+  // in the SERP. Every other meta description on the site is capped at
+  // 155 by clampDescription() / buildPageMetadata(); the root needed the
+  // same treatment.
   description:
-    "Sublimation on polyester, All-over digital print 100% cotton. MOQ 50, DDP to your door in 100+ countries, US warehouse in Fontana CA. Yiwu factory est. 2018.",
+    "Sublimation on polyester, All-over digital print 100% cotton. MOQ 50, DDP to your door in 100+ countries, US warehouse in Fontana CA. Yiwu factory since 2018.",
   keywords: [
     "custom sublimation apparel",
     "sublimation printing factory",

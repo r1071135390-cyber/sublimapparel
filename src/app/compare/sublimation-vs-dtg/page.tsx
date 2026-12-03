@@ -1,7 +1,5 @@
 import { JsonLd } from "@/components/json-ld";
 import type { Metadata } from "next";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
 import { RequestQuoteLink } from "@/components/request-quote-link";
 import { buildBreadcrumbJsonLd, buildFaqPageNode, buildComparisonJsonLd } from "@/lib/breadcrumb";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -243,7 +241,6 @@ const comparisonRows: Array<{ label: string; sub: string; dtg: string; sublimati
 export default function SublimationVsDtgPage() {
   return (
     <>
-      <Navbar />
       <main className="min-h-screen bg-white text-black">
         {/* 2026-09-18 (R73 GEO): Direct Answer block for AI crawlers.
             Sits at the very top of <main> so Perplexity / ChatGPT Search /
@@ -437,7 +434,6 @@ export default function SublimationVsDtgPage() {
         sourceLabel="Sublimation vs DTG comparison"
         className="border-t-4 border-black"
       />
-      <Footer />
       {/* 2026-09-12 (R35): consolidated to single @graph block */}
       <JsonLd data={pageGraph} />
     </>

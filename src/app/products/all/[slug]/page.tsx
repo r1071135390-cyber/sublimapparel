@@ -32,6 +32,7 @@ import { ProductGallery } from "@/components/product-gallery";
 import { KeywordCloud } from "@/components/keyword-cloud";
 import { getProductImages } from "@/lib/product-images";
 import { buildSeoContent, isJersey } from "@/lib/product-content";
+import { buildProductTitle } from "@/lib/seo-utils";
 import { solutionLink, industryLink } from "@/lib/tag-utils";
 import { PageGeoAnswerBlock } from "@/components/geo-answer-block";
 
@@ -49,8 +50,14 @@ export async function generateMetadata({
   if (!product) return { title: "Product not found" };
 
   const seo = buildSeoContent(product);
+  // 2026-12-03 (R146): the old title was `${product.name} — Custom All-Over
+  // Print | MOQ ${moq}` — but every product name ALREADY starts with "Custom
+  // All-Over Print ", so the suffix duplicated the keyword and pushed 121
+  // pages past 100 characters. buildProductTitle() strips the duplication,
+  // keeps the money keyword, and fits the 60-character SERP budget.
+  const title = buildProductTitle(product.name);
   return {
-    title: `${product.name} — Custom All-Over Print | MOQ ${product.moq}`,
+    title: { absolute: title },
     description: seo.metaDescription,
     keywords: [
       product.name,
@@ -65,7 +72,7 @@ export async function generateMetadata({
     ],
     alternates: { canonical: `./` },
     openGraph: {
-      title: `${product.name} — Custom All-Over Print`,
+      title,
       description: seo.metaDescription,
       url: `/products/all/${product.slug}/`,
       type: "website",

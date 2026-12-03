@@ -4,6 +4,7 @@ import { ArrowRight, Trophy, Shirt, Briefcase, Calendar, Ruler, MessageCircle, M
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { JsonLd } from "@/components/json-ld";
 import { UnifiedContactCta } from "@/components/unified-contact-cta";
+import { industries as caseIndustries } from "@/lib/cases";
 
 const SITE_URL = "https://sublimapparel.com";
 const industriesUrl = `${SITE_URL}/industries/`;
@@ -242,6 +243,16 @@ const industriesGraph = {
 };
 
 export default function IndustriesIndexPage() {
+  // 2026-12-03 (R146): map each /industries/ profile slug to the case
+  // studies written for that vertical. The R146 audit measured this hub
+  // at 638 words with no outbound links into the written case detail
+  // pages — every tile pointed at the industry profile and nothing else.
+  // Pairing each profile with its case studies makes the hub a real
+  // doorway into the deepest content on the site.
+  const caseMap = new Map(
+    caseIndustries.map((ci) => [ci.relatedIndustrySlug ?? ci.slug, ci] as const)
+  );
+
   return (
     <>
       <JsonLd data={industriesGraph} />
@@ -279,28 +290,61 @@ export default function IndustriesIndexPage() {
       <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {INDUSTRIES.map(({ href, badge, description, Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                className="group flex flex-col rounded-lg border border-border bg-card p-6 transition-all hover:border-primary hover:shadow-md"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-primary">
-                  <Icon className="h-5 w-5" />
+            {INDUSTRIES.map(({ href, badge, description, Icon }) => {
+              const profileSlug = href.replace("/industries/", "").replace(/\/$/, "");
+              const ci = caseMap.get(profileSlug);
+              const writtenCases = ci?.cases ?? [];
+              return (
+                // 2026-12-03 (R146): the card is a <div>, not a <Link>, so the
+                // nested case-study links are valid HTML (no <a> inside <a>).
+                // The heading link carries an ::after overlay that stretches
+                // the click target across the whole card.
+                <div
+                  key={href}
+                  className="group relative flex flex-col rounded-lg border border-border bg-card p-6 transition-all hover:border-primary hover:shadow-md"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-primary">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">
+                    {badge}
+                  </p>
+                  <h2 className="mt-2 text-lg font-semibold leading-snug text-foreground group-hover:text-primary">
+                    <Link
+                      href={href}
+                      className="after:absolute after:inset-0 after:content-['']"
+                    >
+                      {badge} Manufacturer
+                    </Link>
+                  </h2>
+                  <p className="mt-2 text-sm text-muted-foreground">{description}</p>
+                  {ci && writtenCases.length > 0 && (
+                    <div className="relative z-10 mt-4">
+                      <p className="mb-1.5 text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                        Case studies
+                      </p>
+                      <ul className="space-y-1">
+                        {writtenCases.map((wc) => (
+                          <li key={wc.id}>
+                            <Link
+                              href={`/cases/${ci.slug}/${wc.id}/`}
+                              className="group/case inline-flex items-start gap-1 text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
+                            >
+                              {wc.title}
+                              <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 transition-transform group-hover/case:translate-x-0.5" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                    Learn more
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
                 </div>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">
-                  {badge}
-                </p>
-                <h2 className="mt-2 text-lg font-semibold leading-snug text-foreground group-hover:text-primary">
-                  {badge} Manufacturer
-                </h2>
-                <p className="mt-2 text-sm text-muted-foreground">{description}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
-                  Learn more
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

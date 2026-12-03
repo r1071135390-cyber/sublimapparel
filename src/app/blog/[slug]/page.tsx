@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Calendar, Clock, User, Star, Quote } from "lucide-react";
 import { blogPosts, getPostBySlug, getRelatedPosts } from "@/lib/blog";
+import { clampDescription } from "@/lib/seo-utils";
 import { JsonLd } from "@/components/json-ld";
 import { buildBlogPostGraph } from "@/lib/breadcrumb";
 import {
@@ -29,8 +30,12 @@ export function generateMetadata({
     const post = getPostBySlug(slug);
     if (!post) return { title: "Post not found" };
     return {
-      title: post.metaTitle,
-      description: post.metaDescription,
+      // 2026-12-03 (R146): post.metaTitle already carries the
+      // "| SublimApparel" suffix and is capped at 60 chars, so it must
+      // bypass the root template (layout.tsx "%s | SublimApparel")
+      // or the rendered title becomes "... | SublimApparel | SublimApparel".
+      title: { absolute: post.metaTitle },
+      description: clampDescription(post.metaDescription, 155),
       keywords: post.tags,
       alternates: { canonical: `/blog/${post.slug}/` },
       openGraph: {

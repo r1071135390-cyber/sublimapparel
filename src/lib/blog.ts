@@ -87,9 +87,9 @@ export const blogPosts: BlogPost[] = [
     coverAlt:"Custom sublimated t-shirt with edge-to-edge all-over print",
     featured: true,
     tags: ["sublimation","printing techniques","polyester","all-over print"],
-    metaTitle: "What Is Sublimation Printing? Complete 2025 Guide",
+    metaTitle: "What Is Sublimation Printing? 2026 Guide | SublimApparel",
     metaDescription:
-"Sublimation printing explained: how it works, what fabrics to use, cost vs durability, and why it's the best method for all-over print apparel. MOQ 50 pcs, DDP worldwide.",
+"Sublimation printing explained: how it works, what fabrics to use, cost vs durability, and why it suits all-over print apparel. MOQ 50 pcs, DDP worldwide.",
     intro: [
 "If you've ever bought a polyester jersey, a cycling kit, or an esports uniform with vivid edge-to-edge artwork that didn't peel after 50 washes, you were looking at sublimation printing. It is the gold-standard method for full-coverage apparel — and the only decoration technique that can print edge to edge with no print area limits.",
 "This guide explains exactly what sublimation printing is, how it works, when to use it (and when not to), and what it costs. We have been running industrial sublimation lines in our Yiwu factory for over a decade — everything below is from production experience, not textbook theory.",
@@ -215,9 +215,9 @@ export const blogPosts: BlogPost[] = [
     coverImage:"/techniques/DTGprinting03.webp",
     coverAlt:"DTG printed t-shirt on studio surface",
     tags: ["DTG","DTF","printing techniques","comparison"],
-    metaTitle: "DTG vs DTF Printing 2025: Which Should You Choose?",
+    metaTitle: "DTG vs DTF Printing 2026: Which Is Better? | SublimApparel",
     metaDescription:
-"DTG vs DTF printing — fabric compatibility, color vibrancy, durability, cost, MOQ compared. Real production data from a Yiwu apparel factory. Free quote.",
+"DTG vs DTF printing compared: fabric compatibility, color vibrancy, durability, cost and MOQ. Real production data from a Yiwu apparel factory.",
     intro: [
 "DTG (Direct to Garment) and DTF (Direct to Film) are the two most common digital decoration methods for short-run custom apparel. They look similar from the outside — both produce full-color, photographic-detail prints with no screens. But the underlying process, fabric compatibility, durability, and cost are very different.",
 "This guide breaks down the real-world differences between DTG and DTF, based on our production experience running both methods on the same factory floor. We will tell you when each one wins — and when neither is the right choice.",
@@ -350,9 +350,9 @@ export const blogPosts: BlogPost[] = [
     coverImage:"/delivery-door.webp",
     coverAlt:"Package delivered to customer door with UPS delivery",
     tags: ["DDP","shipping","logistics","import duties"],
-    metaTitle: "DDP Shipping Explained 2025: Door-to-Door B2B Guide",
+    metaTitle: "DDP Shipping Explained 2026: B2B Guide | SublimApparel",
     metaDescription:
-"What is DDP shipping? How it works, who pays duties, and why it is the only safe way to import from China. Cost comparison vs FOB. Free quote from Yiwu factory.",
+"What is DDP shipping? How it works, who pays duties, and why it is the only safe way to import from China. Cost vs FOB. Free quote from Yiwu factory.",
     intro: [
 "If you have ever imported from China and been hit with an unexpected customs bill two weeks after delivery — you understand why DDP exists. DDP (Delivered Duty Paid) is the only shipping term that guarantees the price you are quoted is the price you pay. No surprise fees, no last-mile headaches.",
 "This guide explains how DDP works, what it includes, what it costs, and when you should insist on it. We have been running DDP to the US, UK, EU, and Australia for over a decade from our Yiwu factory.",
@@ -479,9 +479,9 @@ export const blogPosts: BlogPost[] = [
     coverImage:"/factory-floor.webp",
     coverAlt:"Row of sublimation printers in our Yiwu factory",
     tags: ["factory tour","Yiwu","manufacturing","behind the scenes"],
-    metaTitle: "Inside Our Yiwu Apparel Factory: 2,000m² Tour 2025",
+    metaTitle: "Inside Our Yiwu Factory: 2,000m² Tour | SublimApparel",
     metaDescription:
-"Full tour of our 2,000 m² Yiwu sublimation apparel factory. See our printers, embroidery lines, QC process, and 200+ skilled workers. Photos, video, and what to expect.",
+"Tour our 2,000 m² Yiwu sublimation apparel factory: printers, embroidery lines, QC process and 200+ skilled workers. Photos, video and what to expect.",
     intro: [
 "Most B2B apparel websites show a stock photo of a 'factory' and call it a day. We are going to do the opposite — give you a real, detailed walkthrough of our 2,000 m² production facility in Yiwu, China. From the fabric warehouse to the loading dock, here is what happens on our floor every day.",
 "Yiwu is the small-commodity capital of the world, located 1.5 hours south of Hangzhou on the high-speed rail. Our factory sits in the Yiwu Industrial Park, with 200+ skilled workers across printing, embroidery, cutting, sewing, and quality control.",
@@ -607,9 +607,9 @@ export const blogPosts: BlogPost[] = [
     coverImage:"/esports-jersey-prodigy.webp",
     coverAlt:"Custom esports jersey with all-over sublimation print",
     tags: ["esports","fabric guide","polyester","jersey design"],
-    metaTitle: "Best Fabric for Esports Jerseys 2025: Pro Team Guide",
+    metaTitle: "Best Fabric for Esports Jerseys 2026 | SublimApparel",
     metaDescription:
-"What fabric should you use for an esports jersey? Polyester vs blends, GSM, moisture-wicking, and what pro teams actually wear. Guide from a Yiwu sublimation factory.",
+"What fabric for an esports jersey? Polyester vs blends, GSM, moisture-wicking, and what pro teams actually wear. Guide from a Yiwu sublimation factory.",
     intro: [
 "Esports jerseys are not just team merch — they are performance apparel. Players sit in climate-controlled studios for 8-12 hours straight, often under hot stage lights. The wrong fabric choice leads to discomfort, sweat stains, and a jersey that looks tired after one wash.",
 "This guide explains what fabric esports teams and tournament organizers should use, what GSM (grams per square meter) works best, and what to avoid. We have made jerseys for 100+ esports teams and tournaments — everything below is based on what actually performs.",
@@ -735,9 +735,9 @@ export const blogPosts: BlogPost[] = [
     coverImage:"/printer-closeup-v2.webp",
     coverAlt:"Sublimation printer close-up showing color detail",
     tags: ["MOQ","minimum order","apparel manufacturing","pricing"],
-    metaTitle: "MOQ Explained: Real Minimums for Custom Apparel 2025",
+    metaTitle: "MOQ Explained: Custom Apparel Minimums 2026 | SublimApparel",
     metaDescription:
-"What is MOQ in apparel manufacturing? Why 50 pieces is genuinely small, how to keep costs down at low quantities, and what other factories won't tell you. Free quote.",
+"What is MOQ in apparel manufacturing? Why 50 pieces is genuinely small, how to keep costs down at low quantities, and what other factories won't tell you.",
     intro: [
 "MOQ (Minimum Order Quantity) is the smallest order a factory will run for a custom design. If you have ever shopped for custom apparel and been told 'our MOQ is 500 pieces' — that is the factory protecting itself from the setup cost of small runs. Our 50-piece MOQ is genuinely small for the industry. Here is why MOQ exists and how to make the most of low-volume orders.",
     ],
@@ -846,9 +846,9 @@ export const blogPosts: BlogPost[] = [
     coverImage:"/golf-polo-navy.webp",
     coverAlt:"Custom cycling jersey in studio",
     tags: ["cycling","jersey fabric","performance","polyester"],
-    metaTitle: "Cycling Jersey Fabric Guide 2025: Pro Team Standards",
+    metaTitle: "Cycling Jersey Fabric Guide 2026 | SublimApparel",
     metaDescription:
-"What fabric do pro cycling teams use? GSM, weave, moisture management, UV protection — full guide from a Yiwu sublimation factory. Free sample pack on request.",
+"What fabric do pro cycling teams use? GSM, weave, moisture management, UV protection — full guide from a Yiwu factory. Free sample pack on request.",
     intro: [
 "A cycling jersey is not a t-shirt with a zip. It is technical apparel engineered for 4-8 hours of sustained effort, sweat, sun exposure, and aerodynamic drag. The wrong fabric choice will leave the rider uncomfortable, sweaty, and chafed. Here is what the pros use, and how to spec the right fabric for your custom cycling jersey.",
     ],
@@ -962,9 +962,9 @@ export const blogPosts: BlogPost[] = [
     coverImage:"/techniques/Embroidery07.webp",
     coverAlt:"Custom embroidered polo shirt logo",
     tags: ["screen printing","embroidery","decoration","logos"],
-    metaTitle: "Screen Printing vs Embroidery 2025: Which Is Right?",
+    metaTitle: "Screen Printing vs Embroidery 2026 | SublimApparel",
     metaDescription:
-"Screen printing or embroidery? Compare cost, durability, fabric compatibility, MOQ, and best use cases. Real pricing data from a Yiwu factory. Free quote.",
+"Screen printing or embroidery? Compare cost, durability, fabric compatibility, MOQ and best use cases. Real pricing data from a Yiwu factory.",
     intro: [
 "Screen printing and embroidery are the two most common decoration methods for custom apparel. Together, they cover 80% of all logo-decorated apparel in the world. They look different, cost different, and last different — and choosing the right one for your project can save you money and get you a better result.",
     ],
@@ -1083,9 +1083,9 @@ export const blogPosts: BlogPost[] = [
     coverImage:"/designer-workstation.webp",
     coverAlt:"Designer workstation with vector artwork and sublimation fabric swatches",
     tags: ["artwork preparation","vector file","sublimation","file formats","design tips","pre-production"],
-    metaTitle: "How to Prepare Artwork Files for Sublimation Printing (2025 Guide)",
+    metaTitle: "How to Prepare Artwork Files for Sublimation | SublimApparel",
     metaDescription:
-"Step-by-step guide to preparing AI, EPS, PDF, and PSD files for sublimation printing. DPI, color mode, embedding, bleed, and the 5 most common mistakes that delay production. Free template.",
+"Step-by-step guide to preparing AI, EPS, PDF and PSD files for sublimation printing: DPI, color mode, bleed, and the 5 mistakes that delay production.",
     intro: [
 "Sublimation printing rewards clean, well-built artwork and punishes sloppy files. Because the ink dyes the polyester fibers, every pixel of your file ends up on the fabric — there is no ink layer to hide behind, no thread to mask with, no plate to engrave differently. What you send is what you get.",
 "This guide walks you through the exact artwork specifications we ask every B2B client to follow. It is the same checklist our pre-press team uses when we review incoming files, and following it will cut your first-sample approval time in half.",
@@ -1229,9 +1229,9 @@ export const blogPosts: BlogPost[] = [
     coverImage: "/blog/sublimation-printer-factory.jpeg",
     coverAlt: "Industrial wide-format sublimation printer applying heat transfer to white polyester fabric on a Yiwu factory production line, CMYK ink cartridges visible",
     tags: ["sublimation fabric", "polyester", "dye sublimation", "fabric guide", "all-over print"],
-    metaTitle: "What Is Sublimation Fabric? 2025 Factory Guide (Polyester, Blends, Knits)",
+    metaTitle: "What Is Sublimation Fabric? 2026 Guide | SublimApparel",
     metaDescription:
-"Sublimation fabric is polyester that bonds with dye-sublimation ink at the molecular level. Learn why polyester is required, what blends work, and how to pick the right knit for all-over print apparel.",
+"Sublimation fabric is polyester that bonds with dye-sublimation ink at the molecular level. Why polyester is needed, what blends work, how to pick a knit.",
     intro: [
 "If you have ever opened a sublimation catalog or landed on a factory's fabric page, you have seen the term sublimation fabric used a lot. It sounds like a specific textile — but it is actually a behavior that certain fabrics have, not a single material.",
 "In plain English: sublimation fabric is any fabric that bonds with dye-sublimation ink under heat and pressure. In practice, that means polyester and polyester-rich blends. Cotton does not qualify. This guide explains what sublimation fabric actually is, why polyester is non-negotiable, and how to pick the right knit, weight, and stretch for your project.",
@@ -1381,12 +1381,12 @@ export const blogPosts: BlogPost[] = [
     // mid-word in search snippets. Replaced with the plan title
     // "Polyester vs Cotton for Sublimation: Which Fabric Is Better?"
     // (60 chars exactly — no truncation, no mid-word cut).
-    metaTitle: "Polyester vs Cotton for Sublimation: Which Fabric Is Better?",
+    metaTitle: "Polyester vs Cotton for Sublimation Printing | SublimApparel",
     // 2026-11-17 (R137): meta description was 165 chars and got truncated
     // with an ellipsis. Now 159 chars, US spelling ("color") to stay
     // consistent with the rest of the site.
     metaDescription:
-      "Polyester vs cotton for sublimation printing: polyester wins on color and durability, cotton wins on comfort. Compare cost, feel, wash-fastness, print quality.",
+      "Polyester vs cotton for sublimation: polyester wins on color and durability, cotton on comfort. Compare cost, feel, wash-fastness and print quality.",
     intro: [
 "This is the most common question we get from new B2B clients: can we sublimate on cotton? The short answer is no. The longer answer is: here is what cotton does instead, here is what polyester does, and here is what to order when your design brief says 100% cotton but you really want an all-over print.",
 "We run both polyester and cotton apparel in our Yiwu factory every week. This comparison is from production data, not marketing copy — including the actual wash-test results from our QC lab.",
@@ -1594,9 +1594,9 @@ export const blogPosts: BlogPost[] = [
       "group t-shirt design",
       "event merchandise",
     ],
-    metaTitle: "How to Design Custom Event T-Shirts Guests Keep (2026 Guide)",
+    metaTitle: "Custom Event T-Shirts Guests Actually Keep | SublimApparel",
     metaDescription:
-      "Custom event t-shirts that guests actually wear after the event — fabric, color, print placement, sizing, and pricing. From a Yiwu factory that has produced event apparel for camps, weddings, fundraisers, and races.",
+      "Custom event t-shirts guests actually wear after the event — fabric, color, print placement, sizing and pricing. From a Yiwu factory with real orders.",
     intro: [
       "If you have ever organized a corporate retreat, summer camp, wedding party, or 5K race, you know the post-event t-shirt graveyard: a stack of tees that lived on a hotel floor for one weekend, then went straight into a drawer, then into a landfill. We have made custom shirts for every kind of event you can name, and the ones that survive the wash cycle — the ones guests wear again six months later — share the same handful of design choices. This guide is the playbook we share with every event coordinator who asks, \"How do we make shirts people actually keep?\"",
       "It is also the playbook we use when we brief our own design team on <a href='/event-apparel/'>custom event apparel</a> orders: from <a href='/summer-camp-shirts/'>summer camp shirts</a> to <a href='/corporate-event-apparel/'>corporate retreat apparel</a> to <a href='/race-shirts/'>race shirts</a> and <a href='/marathon-shirts/'>marathon finisher shirts</a>. The principles are the same. The execution is what separates a keepsake from a coaster.",
@@ -1862,9 +1862,9 @@ export const blogPosts: BlogPost[] = [
       "esports jersey quote",
     ],
     metaTitle:
-      "Custom Esports Jerseys 2026: B2B Buyer's Guide (Fabric, MOQ, Print, DDP)",
+      "Custom Esports Jerseys: 2026 B2B Guide | SublimApparel",
     metaDescription:
-      "Custom esports jerseys in 2026: polyester interlock 160-180 GSM, MOQ 50 pcs per design, sublimation print with 50+ wash guarantee, AQL 2.5 inspection, DDP shipping to 60+ countries. Full B2B buyer guide from a Yiwu factory.",
+      "Custom esports jerseys 2026: polyester interlock 160-180 GSM, MOQ 50 pcs per design, sublimation print, 50+ wash guarantee, AQL 2.5 QC, DDP shipping.",
     intro: [
       "If you are an esports team manager, tournament organizer, league operations lead, or streetwear brand building an esports capsule, this is the guide we wish someone had sent you before your first order. We have been producing custom esports jerseys since 2017 — back when <em>League of Legends</em> franchising was a rumor and before any of our esports customers had ever used the phrase <em>brand kit</em> — and we have made every mistake in the book so you do not have to. Every section below is from production data, sample logs, customer email threads, and the post-tournament feedback forms organizers have sent us over the last nine seasons.",
       "Esports apparel is not regular sportswear. The fabric has to survive 4-6 wash cycles a week (regular sportswear sees 1-2). The print has to look correct under hot stage lighting and on a 240Hz stream (regular sportswear only has to look good in person). The <a href='/fabric/polyester/'>polyester interlock</a> has to feel soft enough that players wear it for 9-hour practice days, not just 90-minute games. And the sponsor logos have to land exactly where the league's brand kit specifies — within 2 mm of position — because that sponsor paid six figures for the patch. None of this is on the spec sheet your team sends you; this guide puts it on the spec sheet.",
@@ -2246,9 +2246,9 @@ export const blogPosts: BlogPost[] = [
       "sublimation line setup",
     ],
     metaTitle:
-      "Sublimation Printing Process Explained: 6 Steps (2026 Factory Guide)",
+      "Sublimation Printing Process: 6 Steps | SublimApparel",
     metaDescription:
-      "Sublimation printing process step by step: artwork prep, transfer paper, heat press temperature (200°C / 35 sec), fabric, sewing, QC wash test. Real numbers from a Yiwu sublimation line — MOQ 50 pcs, DDP worldwide.",
+      "Sublimation printing process step by step: artwork prep, transfer paper, heat press 200°C / 35 sec, fabric, sewing, QC wash test. MOQ 50 pcs, DDP.",
     intro: [
       "If you have been sourcing sublimated apparel and every supplier promises the same thing — \"vibrant color, soft hand-feel, no fade\" — you probably want to know what actually happens on the production line between your artwork file and the finished garment in the carton. This guide walks through the six physical steps that turn a Photoshop file into a sublimated t-shirt, jersey, or hoodie: artwork preparation, transfer paper printing, fabric cutting, heat press lamination, sewing, and quality control. Every number below is from our own sublimation line in Yiwu — temperature, dwell time, GSM, ink coverage, wash-test cycles.",
       "It is the deeper companion to our <a href='/blog/what-is-sublimation-printing/'>overview post on what sublimation printing is</a> and the technical hub at <a href='/technique/sublimation/'>our sublimation technique page</a>. If you are evaluating a supplier and want to know whether their process actually matches industry standards, the sections below give you the questions to ask and the answers to expect.",
@@ -2453,9 +2453,9 @@ export const blogPosts: BlogPost[] = [
       "ddp shipping",
     ],
     metaTitle:
-      "How to Find a Reliable Apparel Manufacturer in China (2026 Guide)",
+      "Reliable Apparel Manufacturers in China | SublimApparel",
     metaDescription:
-      "How to find a reliable custom apparel manufacturer in China in 2026: 7 red flags to avoid, 5 factory vs trading company checks, MOQ realities, AQL 2.5 QC, DDP shipping, and a sample RFQ email.",
+      "How to find a reliable apparel manufacturer in China in 2026: 7 red flags, 5 factory vs trading company checks, MOQ realities, AQL 2.5 QC, DDP.",
     intro: [
       "There are more than 50,000 apparel factories operating in China today, and almost all of them will claim they can make whatever you send them. The hard part is not finding a factory — the hard part is finding one that will ship what you actually paid for, on the date they promised, without quality drifting halfway through your order.",
       "We run a 2,000 m² sublimation and embroidery factory in Yiwu, Zhejiang, so this guide is not theoretical. It is the same checklist we use when we evaluate new fabric, trim, and cutting suppliers ourselves — plus every mistake we have watched brand buyers make when they come to China for the first time. If you only read one sourcing article before your next RFQ, read this one.",
@@ -2653,9 +2653,9 @@ export const blogPosts: BlogPost[] = [
       "quality control",
     ],
     metaTitle:
-      "Custom Sublimated Hoodies: 2026 B2B Buyer's Guide (Fabric, MOQ, Cost)",
+      "Custom Sublimated Hoodies: 2026 B2B Guide | SublimApparel",
     metaDescription:
-      "Factory guide to custom sublimated hoodies in 2026: fleece weights explained (280–400 gsm), all-over print panel construction, realistic MOQ and per-piece pricing, 4 QC checkpoints, and DDP lead times.",
+      "Factory guide to custom sublimated hoodies in 2026: fleece weights (280-400 gsm), all-over print panel construction, real MOQ, pricing, 4 QC checkpoints.",
     intro: [
       "Custom hoodies have quietly become the highest-margin category in custom apparel. Esports orgs want them as merch drops, breweries and coffee shops want them as staff uniforms that customers actually buy, and corporate programs want them as retention gifts that do not end up in a drawer. The problem: a hoodie is a far more complex garment than a T-shirt, and far more ways to get it wrong.",
       "We run a 2,000 m² sublimation and cut-and-sew factory in Yiwu, and hoodies are one of our top three categories by order volume. This guide is the checklist we walk every new hoodie client through — fleece weights, panel construction, print method trade-offs, honest 2026 pricing, and the QC checkpoints that separate a hoodie that sells for three years from one that pills and twists after ten washes.",
@@ -2848,7 +2848,7 @@ export const blogPosts: BlogPost[] = [
       "quality control",
       "product development",
     ],
-    metaTitle: "How to Write a Tech Pack for Custom Apparel (2026 Guide)",
+    metaTitle: "How to Write a Tech Pack for Custom Apparel | SublimApparel",
     metaDescription:
       "A factory guide to writing a tech pack for custom apparel: the 9 required sections, sizing tolerance, GSM specs, print placement and QC criteria.",
     intro: [
@@ -3145,7 +3145,7 @@ export const blogPosts: BlogPost[] = [
       "race event apparel",
       "DDP shipping apparel",
     ],
-    metaTitle: "How to Order Custom Marathon Shirts (2026)",
+    metaTitle: "How to Order Custom Marathon Shirts | SublimApparel",
     metaDescription:
       "How to order custom marathon shirts for a 5K or half marathon: MOQ, fabric, artwork prep, sizing, lead time and DDP shipping from a Yiwu factory.",
     intro: [
@@ -3430,9 +3430,9 @@ export const blogPosts: BlogPost[] = [
       "club kit supplier",
       "DDP shipping jerseys",
     ],
-    metaTitle: "How to Order Custom Team Jerseys (2026 Buyer Guide)",
+    metaTitle: "How to Order Custom Team Jerseys | SublimApparel",
     metaDescription:
-      "How to order custom team jerseys for clubs and leagues: MOQ, fabric and cut, crests and sponsor logos, names and numbers, samples, lead times and DDP delivery.",
+      "How to order custom team jerseys for clubs and leagues: MOQ, fabric and cut, crests, sponsor logos, names and numbers, samples, lead times, DDP.",
     intro: [
       "Team kit is one of the few apparel orders where the buyer, the designer and the deadline are usually three different people. The manager signs the purchase order, the club crest comes from a committee that meets on a Tuesday, and the first fixture is a date that does not move. The order still has to arrive as one set of matching garments, with the right name and number on the right shirt, before that date. Every mistake in that chain shows up on a Saturday morning in front of a crowd.",
       "This is the factory-side guide to ordering custom team jerseys for clubs, leagues and academies, written from the cutting and sewing floor rather than from a sales deck. It covers how many jerseys to order and how the minimums work, which fabric and cut to choose for your sport, how to hand over crests and sponsor logos that print cleanly, how to submit a roster so every player gets the right name and number, when to take a physical sample, how long production really takes against a season-opener deadline, and how to get the cartons to a clubhouse, a league office or a tournament hotel without doing the customs paperwork yourself. If you want the specifications without the theory, our <a href='/teams-sports-apparel/'>team sports apparel production page</a> has them, and the <a href='/products/jerseys/'>custom team jerseys page</a> lists every cut we build.",
@@ -3749,9 +3749,9 @@ export const blogPosts: BlogPost[] = [
       "garment sample quality check",
       "B2B apparel sampling",
     ],
-    metaTitle: "How to Order Custom Apparel Samples (2026 Guide)",
+    metaTitle: "How to Order Custom Apparel Samples | SublimApparel",
     metaDescription:
-      "How to order custom apparel samples: three tiers, pre-production sample cost, when the fee is refunded, how to approve it, and how it protects your bulk order.",
+      "How to order custom apparel samples: three tiers, sample cost, when the fee is refunded, how to approve it, and how it protects your bulk order.",
     intro: [
       "A sample is the cheapest insurance in custom apparel manufacturing, and it is also the step most buyers try to skip. The logic feels obvious: you have approved a mock-up on screen, the artwork is signed off, the price is agreed, so why spend another week and another 25 to 60 dollars waiting for a physical garment to turn up? The answer is that a screen cannot show you the colour of the dye on your base fabric, the hand-feel of 160 GSM interlock against the 180 GSM micro-pique you thought you ordered, or the way a crest sits when the fabric is cut and sewn rather than printed flat. A sample shows you all three. Skipping it is the single most common cause of a bulk order being rejected at delivery, and the rejection always costs more than the sample would have.",
       "This is the factory-side guide to ordering custom apparel samples, written from the sampling room rather than from a sales deck. It covers which of the three sample tiers actually answers your question, what each one costs and exactly when the money comes back, how to prepare artwork and specifications so the first sample is the sample you approve, how to review it properly rather than just looking at it, when it is safe to skip the step entirely, and how the approved sample becomes the contract that the bulk production is measured against. Our <a href='/samples/'>sample policy page</a> states the tiers and prices in short form, and the <a href='/pricing/'>pricing and MOQ page</a> shows where the sample fee sits against the per-piece price.",

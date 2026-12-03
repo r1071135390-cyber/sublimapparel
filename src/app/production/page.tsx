@@ -1,10 +1,9 @@
 import { JsonLd } from "@/components/json-ld";
 import type { Metadata } from "next";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
 import { RequestQuoteLink } from "@/components/request-quote-link";
 import { buildBreadcrumbJsonLd, buildHowToNode } from "@/lib/breadcrumb";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { MoneyPathLinks } from "@/components/money-path-links";
 
 // 2026-09-11 push (Round 4): switch from raw `Metadata` to `buildPageMetadata` so the
 // title uses `.absolute` and bypasses the layout's "%s | SublimApparel" template —
@@ -256,7 +255,6 @@ const steps = [
 export default function ProductionPage() {
   return (
     <>
-      <Navbar />
       <main className="min-h-screen bg-white text-black">
         <section className="border-b-4 border-black bg-[#f5f5f5] py-20">
           <div className="mx-auto max-w-5xl px-6">
@@ -405,8 +403,10 @@ export default function ProductionPage() {
             </div>
           </div>
         </section>
+
+        {/* 2026-12-03 (R146): cross-links to the sibling conversion pages. */}
+        <MoneyPathLinks current="/production/" />
       </main>
-      <Footer />
       {/* 2026-09-12 (R46): single @graph — BreadcrumbList + WebPage + FAQPage. */}
       <JsonLd data={productionGraph} />
     </>

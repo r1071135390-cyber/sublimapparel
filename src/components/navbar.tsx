@@ -139,6 +139,16 @@ const resources = [
     label: "Yiwu Factory WhatsApp",
     desc: "Chat directly with our Yiwu factory floor",
   },
+  // 2026-12-03 (R146): /shop/ had ZERO inbound internal links across the
+  // whole site (verified by crawling all 338 sitemap URLs) — the page was
+  // effectively orphaned for crawl budget even though it is a live
+  // Stripe-checkout page. Adding it to the Tools dropdown gives every
+  // page on the site a text link into it.
+  {
+    href: "/shop/",
+    label: "Shop Stock Apparel",
+    desc: "Buy stock sublimated tees and swatch packs online",
+  },
 ];
 
 export function Navbar() {

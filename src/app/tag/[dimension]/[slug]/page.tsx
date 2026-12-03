@@ -59,7 +59,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const seo = seoForTag(dim, label);
   const path = `/tag/${dim}/${slug}`;
   return {
-    title: seo.title,
+    // 2026-12-03 (R146): seo.title already carries the explicit
+    // " | SublimApparel" suffix (see seo-utils.ts), so `absolute` is
+    // required — otherwise the layout template appends a second one.
+    title: { absolute: seo.title },
     description: seo.description,
     keywords: seo.keywords,
     alternates: { canonical: path },

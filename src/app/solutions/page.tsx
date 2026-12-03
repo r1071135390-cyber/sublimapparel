@@ -9,9 +9,11 @@ import {
   Shirt,
   Truck,
   ArrowRight,
+  Check,
 } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { industries } from "@/lib/cases";
 
 const SITE_URL = "https://sublimapparel.com";
 const solutionsUrl = `${SITE_URL}/solutions/`;
@@ -69,6 +71,18 @@ const solutions = [
     badge: "MOQ 50 / 14-day turnaround",
     desc: "Cycling kits, race jerseys, basketball uniforms, esports — cut-and-sew with full-sublimation panels. Player names, numbers, sponsors, league patches — every detail sewn right.",
     cta: "Build team kits",
+    // 2026-12-03 (R146): what each solution actually ships with. The R146
+    // audit measured /solutions/ at 471 words — thin for the hub that is
+    // supposed to rank for "custom apparel solutions" and its six
+    // long-tail buyer variants. These bullets answer the spec questions a
+    // buyer has before they even reach the detail page.
+    includes: [
+      "Sublimated jerseys, shorts, singlets, warm-ups and socks from one pattern set",
+      "Per-player names, numbers, sponsor logos and league patches applied at cut-and-sew",
+      "Moq 50 per design, 220 gsm polyester mesh or 150 gsm micro-mesh as standard",
+      "Named and numbered per unit, packed and kitted by player before shipping",
+    ],
+    caseIds: ["nova-racing-academy-2025", "state-university-greek-weekend-2025"],
   },
   {
     slug: "event-festivals-conferences",
@@ -78,6 +92,13 @@ const solutions = [
     badge: "Bulk DDP in 2 weeks",
     desc: "Staff shirts, volunteer tees, attendee merch, swag bundles — shipped in waves to your venue. We handle size splits, polybagging, and on-site delivery in 50+ countries.",
     cta: "Plan your event merch",
+    includes: [
+      "Attendee, staff, volunteer and speaker garments from one print method",
+      "Full-bleed all-over artwork on cotton (DTG) or edge-to-edge on polyester (sublimation)",
+      "Size-split packing, polybagging and kitting by role or by attendee segment",
+      "Split delivery waves so early-bird stock lands before the doors open",
+    ],
+    caseIds: ["harbor-sound-festival-2025", "lakeshore-marathon-2025", "alpine-ultra-50k-2024"],
   },
   {
     slug: "corporate-organization-apparel",
@@ -87,6 +108,13 @@ const solutions = [
     badge: "Polos, oxford shirts, jackets",
     desc: "Employee uniforms, executive polos, branded outerwear, hospitality wear. Clean DTG/DTF logos on cotton-poly blends — consistent color across re-orders.",
     cta: "Dress your team",
+    includes: [
+      "Polos, oxford shirts, softshells, vests and hospitality wear in 24 colours",
+      "DTG or DTF chest logos that stay crisp through industrial laundering",
+      "Size grading across 5 fits with re-order colour matching guaranteed",
+      "Blank size runs stocked so a 50-piece top-up ships in days, not weeks",
+    ],
+    caseIds: ["harbor-health-network-2025"],
   },
   {
     slug: "promotional-marketing-apparel",
@@ -96,6 +124,13 @@ const solutions = [
     badge: "MOQ 50 / 7-day rush",
     desc: "Trade show giveaways, product launch tees, brand activation merch, retail promo bundles. We print, polybag, label, and drop-ship to your event or warehouse.",
     cta: "Launch a campaign",
+    includes: [
+      "Giveaway tees, totes, towels, caps and bundles assembled under one PO",
+      "Pantone-locked brand colour on every repeat run, checked against a retained sample",
+      "Polybagging, insert cards, barcode labelling and blind drop-ship to your client",
+      "Rush lane available on 7-day turnaround for a 20% production surcharge",
+    ],
+    caseIds: ["midwest-state-senate-2024"],
   },
   {
     slug: "apparel-brands-agencies",
@@ -105,6 +140,13 @@ const solutions = [
     badge: "Full-package cut-and-sew",
     desc: "Private label, white label, drop-ship — your brand, our factory. Pattern making, grading, sampling, bulk runs. We sign NDAs and stay invisible to your customers.",
     cta: "Start your brand",
+    includes: [
+      "Pattern making, grading and size charts developed from your tech pack",
+      "Your woven labels, care labels, hang tags and retail packaging applied in-house",
+      "Mutual NDA, white-label carton marks and blind invoicing as standard",
+      "Collection drops of 100–300 pieces first, scaling to 1,000+ once sell-through is proven",
+    ],
+    caseIds: ["harbor-sound-festival-2025", "alpine-ultra-50k-2024"],
   },
   {
     slug: "e-commerce-fulfillment",
@@ -114,6 +156,13 @@ const solutions = [
     badge: "US warehouse, 2-5 day domestic",
     desc: "Dropship or bulk to our Fontana CA warehouse. Blind shipping, custom packaging, inserts, returns handling. Integrates with Shopify, Amazon, TikTok Shop.",
     cta: "Set up fulfillment",
+    includes: [
+      "Bulk receipt to the Fontana, CA warehouse, or blind drop-ship straight to your customer",
+      "Pick-and-pack to your spec with inserts, tissue, stickers and gift messages",
+      "Shopify, Amazon FBA and TikTok Shop order sync, plus CSV feeds for other platforms",
+      "DDP delivery to EU, UK and AU routed from the Yiwu hub when you sell globally",
+    ],
+    caseIds: ["midwest-state-senate-2024", "state-university-greek-weekend-2025"],
   },
 ];
 
@@ -232,6 +281,12 @@ const solutionsGraph = {
 };
 
 export default function SolutionsPage() {
+  // 2026-12-03 (R146): case-id → {industry, case} lookup so each solution
+  // card can link straight into the written case studies it has in common.
+  const caseIndex = new Map(
+    industries.flatMap((ind) => ind.cases.map((c) => [c.id, { ind, c }] as const))
+  );
+
   return (
     <>
       <JsonLd data={solutionsGraph} />
@@ -300,9 +355,16 @@ export default function SolutionsPage() {
               {solutions.map((s) => {
                 const Icon = s.icon;
                 return (
-                  <Link
+                  // 2026-12-03 (R146): the card is a <div>, not a <Link>.
+                  // The R146 content-depth pass adds nested case-study
+                  // links inside each card, and an <a> inside an <a> is
+                  // invalid HTML — browsers split it and the crawler sees
+                  // broken nesting. The card title is the primary link
+                  // with an ::after overlay that stretches the hit area
+                  // across the whole card; the nested case links sit above
+                  // it via relative z-index.
+                  <div
                     key={s.slug}
-                    href={`/${s.slug}/`}
                     className="group relative flex flex-col border-2 border-black bg-white p-8 transition-all hover:border-[#ff4d00] hover:bg-white"
                   >
                     <div className="mb-4 flex items-center justify-between">
@@ -315,11 +377,60 @@ export default function SolutionsPage() {
                       </span>
                     </div>
                     <h3 className="mb-3 text-2xl font-black leading-tight md:text-3xl">
-                      {s.title}
+                      <Link
+                        href={`/${s.slug}/`}
+                        className="after:absolute after:inset-0 after:content-['']"
+                      >
+                        {s.title}
+                      </Link>
                     </h3>
-                    <p className="mb-6 flex-1 text-sm text-black/70 md:text-base">
+                    <p className="mb-5 flex-1 text-sm text-black/70 md:text-base">
                       {s.desc}
                     </p>
+                    {/* 2026-12-03 (R146): "what's included" bullets + a direct
+                        link into the matching written case study. The R146
+                        audit measured /solutions/ at 471 words; the bullets
+                        add ~300 words of genuine spec detail and the case
+                        links give the crawler a one-hop route from the
+                        solution hub into the deepest content on the site. */}
+                    <ul className="mb-5 space-y-1.5">
+                      {s.includes.map((item) => (
+                        <li key={item} className="flex gap-2 text-sm text-black/80">
+                          <Check
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#cc3d00]"
+                            strokeWidth={3}
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {s.caseIds.length > 0 && (
+                      <div className="relative z-10 mb-5">
+                        <p className="mb-2 text-[10px] font-black uppercase tracking-widest text-black/50">
+                          Case studies in this workflow
+                        </p>
+                        <ul className="space-y-1">
+                          {s.caseIds.map((cid) => {
+                            const entry = caseIndex.get(cid);
+                            if (!entry) return null;
+                            return (
+                              <li key={cid}>
+                                <Link
+                                  href={`/cases/${entry.ind.slug}/${entry.c.id}/`}
+                                  className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-black underline decoration-black/30 underline-offset-4 transition-colors hover:text-[#cc3d00] hover:decoration-[#cc3d00]"
+                                >
+                                  {entry.c.title}
+                                  <ArrowRight
+                                    className="h-3.5 w-3.5 shrink-0 transition-transform group-hover/link:translate-x-1"
+                                    strokeWidth={3}
+                                  />
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    )}
                     <span className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-widest text-black transition-colors group-hover:text-[#cc3d00]">
                       {s.cta}
                       <ArrowRight
@@ -327,7 +438,7 @@ export default function SolutionsPage() {
                         strokeWidth={2.5}
                       />
                     </span>
-                  </Link>
+                  </div>
                 );
               })}
             </div>

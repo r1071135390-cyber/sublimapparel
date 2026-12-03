@@ -29,6 +29,7 @@ import { tagArchiveLink } from "@/lib/tag-utils";
 import { getProductImages } from "@/lib/product-images";
 import { JsonLd } from "@/components/json-ld";
 import { buildBreadcrumbJsonLd, buildFaqPageNode } from "@/lib/breadcrumb";
+import { buildCaseCategoryTitle, buildCaseCategoryDescription } from "@/lib/seo-utils";
 import {
   filterReviewsForIndustry,
   hasAggregateableReviews,
@@ -61,22 +62,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const ind = getIndustryBySlug(slug);
   if (!ind) return { title: "Case Studies " };
+  // 2026-12-03 (R146): the old title was a plain string ending in
+  // "— SublimApparel", so the root layout appended a second brand suffix
+  // and 12 pages rendered "… — SublimApparel | SublimApparel". Three of
+  // them also exceeded the 60-character SERP budget. buildCaseCategoryTitle()
+  // writes the brand suffix explicitly and fits the budget.
+  const title = buildCaseCategoryTitle(ind.title);
+  const description = buildCaseCategoryDescription(ind.blurb);
   return {
-    title: `${ind.title} Case Studies — SublimApparel`,
-    description: ind.blurb,
+    title: { absolute: title },
+    description,
     keywords: ["case studies", ind.title.toLowerCase(), "sublimation apparel", "custom clothing"],
     alternates: { canonical: `/cases/${slug}/` },
     openGraph: {
-      title: `${ind.title} Case Studies — SublimApparel`,
-      description: ind.blurb,
+      title,
+      description,
       type: "website",
       url: `/cases/${slug}/`,
       images: ["/og/og-home.webp"],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${ind.title} Case Studies — SublimApparel`,
-      description: ind.blurb,
+      title,
+      description,
     },
     robots: { index: true, follow: true },
   };
@@ -113,7 +121,7 @@ export default async function CaseCategoryPage({ params }: Props) {
     "@id": `https://sublimapparel.com${slugCanonical}#webpage`,
     url: `https://sublimapparel.com${slugCanonical}`,
     name: `${ind.title} Case Studies — SublimApparel`,
-    description: ind.blurb,
+    description: buildCaseCategoryDescription(ind.blurb),
     inLanguage: "en",
     isPartOf: { "@id": "https://sublimapparel.com/#website" },
     about: { "@id": "https://sublimapparel.com/#organization" },

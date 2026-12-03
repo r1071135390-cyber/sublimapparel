@@ -12,6 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { techniques, getTechniqueBySlug, getRelatedTechniques } from "@/lib/techniques";
+import { clampDescription } from "@/lib/seo-utils";
 import { InquiryCTA } from "@/components/inquiry-cta";
 import { JsonLd } from "@/components/json-ld";
 import { buildHowToNode } from "@/lib/breadcrumb";
@@ -31,8 +32,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const t = getTechniqueBySlug(slug);
   if (!t) return {};
   return {
-    title: t.metaTitle,
-    description: t.metaDescription,
+    // 2026-12-03 (R146): t.metaTitle already carries the
+    // "| SublimApparel" suffix and is capped at 60 chars, so it must
+    // bypass the root template (layout.tsx "%s | SublimApparel")
+    // or the rendered title becomes "... | SublimApparel | SublimApparel".
+    title: { absolute: t.metaTitle },
+    description: clampDescription(t.metaDescription, 155),
     keywords: t.keywords,
     alternates: {
       canonical: `https://sublimapparel.com/technique/${t.slug}/`,

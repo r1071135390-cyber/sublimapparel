@@ -87,6 +87,11 @@ const linkGroups = [
       { label: "Express quote (30 min)", href: "/get-a-quote-express" },
       { label: "Order a custom sample", href: "/samples" },
       { label: "Pay bulk order deposit", href: "/bulk-deposit" },
+      // 2026-12-03 (R146): /shop/ had ZERO inbound internal links sitewide
+      // (verified by crawling all 338 sitemap URLs). It is a live
+      // Stripe-checkout page, so it needs the link equity that every
+      // other money page already gets from the footer.
+      { label: "Shop stock apparel online", href: "/shop" },
     ],
   },
   // 2026-09-11 (Round 12): /shipping, /shipping/ddp, /shipping/global, and

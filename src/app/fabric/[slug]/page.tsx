@@ -5,9 +5,8 @@ import { notFound } from "next/navigation";
 import { Star, Quote } from "lucide-react";
 import { fabricTypes, fabricBySlug } from "@/lib/fabric-data";
 import { buildFabricKeywords } from "@/lib/fabric-keywords";
+import { buildFabricTitle, buildFabricDescription } from "@/lib/seo-utils";
 import { JsonLd } from "@/components/json-ld";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
 import { buildFabricDetailGraph } from "@/lib/breadcrumb";
 import {
   filterReviewsForFabric,
@@ -34,13 +33,22 @@ export async function generateMetadata(
   // closes the "69% of pages have zero buyer-vertical coverage" gap
   // that GSC diagnosis report 20 flagged as the #1 cause of poor
   // search performance on the 64 fabric detail pages.
+  //
+  // 2026-12-03 (R146): `title: fabric.h1` was `undefined` for the 24
+  // fabrics that live in fabric-extra.ts (they carry `title`, not `h1`),
+  // so those pages shipped NO <title> tag at all — and the layout
+  // template then appended a second brand suffix to the 40 that did
+  // resolve. buildFabricTitle() falls back title -> name, splits on the
+  // em dash, and fits the 60-character SERP budget.
+  const title = buildFabricTitle(fabric);
+  const description = buildFabricDescription(fabric.metaDescription);
   return {
-    title: fabric.h1,
-    description: fabric.metaDescription,
+    title: { absolute: title },
+    description,
     keywords: buildFabricKeywords(fabric),
     openGraph: {
-      title: fabric.h1,
-      description: fabric.metaDescription,
+      title,
+      description,
       type: "article",    images: ["/og/og-home.webp"],
 
     },
@@ -182,7 +190,6 @@ export default async function FabricDetailPage(
 
   return (
     <>
-      <Navbar />
       <JsonLd data={fabricGraph} />
 
       <main className="min-h-screen bg-white">
@@ -582,7 +589,6 @@ export default async function FabricDetailPage(
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

@@ -1,10 +1,9 @@
 import { JsonLd } from "@/components/json-ld";
 import type { Metadata } from "next";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
 import { buildSamplesHubGraph } from "@/lib/breadcrumb";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { UnifiedContactCta } from "@/components/unified-contact-cta";
+import { MoneyPathLinks } from "@/components/money-path-links";
 
 // 2026-09-11 push (Round 4): same fix as /production/ — switch to buildPageMetadata
 // so the title doesn't pick up a duplicate "| SublimApparel" suffix from the
@@ -186,7 +185,6 @@ export default function SamplesPage() {
   const samplesGraph = buildSamplesHubGraph({ faq: faqItems });
   return (
     <>
-      <Navbar />
       <JsonLd data={samplesGraph} />
       <main className="min-h-screen bg-white text-black">
         <section className="border-b-4 border-black bg-[#f5f5f5] py-20">
@@ -304,6 +302,11 @@ export default function SamplesPage() {
           </div>
         </section>
 
+        {/* 2026-12-03 (R146): cross-links to the sibling conversion pages.
+            /samples/ previously had only 2 outbound internal links, which
+            left the rest of the money path effectively orphaned for crawl
+            budget. */}
+        <MoneyPathLinks current="/samples/" />
       </main>
       {/* 2026-09-13 (R60): unified 3-channel CTA. Replaces the legacy
           "Ready to request a sample?" single-CTA block. The new component
@@ -315,7 +318,6 @@ export default function SamplesPage() {
         sourceLabel="Samples page"
         className="border-t-4 border-black"
       />
-      <Footer />
       {/* 2026-09-11 cleanup: the old raw <script> FAQPage + duplicate
           breadcrumb JsonLd were left over from before the
           consolidation on line 130. Removing them. */}

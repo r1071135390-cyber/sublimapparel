@@ -105,6 +105,12 @@ const iconMap: Record<string, typeof CalendarDays> = {
 };
 
 export default function CasesPage() {
+  // 2026-12-03 (R146): flatten every case study across all 12 verticals so
+  // the index can link straight into the written case detail pages.
+  const featuredCases = industries.flatMap((ind) =>
+    ind.cases.map((c) => ({ ind, c }))
+  );
+
   // 2026-09-11 push (Round 6): add FAQPage JSON-LD on /cases/ to capture
   // PAA placements for the buyer-intent queries that already associate
   // with case-study pages — "what kind of apparel projects can a Yiwu
@@ -288,32 +294,115 @@ export default function CasesPage() {
             </div>
           </div>
 
+          {/* 2026-12-03 (R146): each industry tile now carries the
+              industry blurb and a live case count, so /cases/ is a real
+              content index rather than 12 bare links. The R146 audit
+              measured this page at 366 words — thin for a hub that is the
+              doorway to all 12 verticals. The blurb text is the same
+              copy the /industries/ profile pages use, so the two hubs
+              stay consistent and the crawler gets a topical sentence
+              per tile instead of a title-only anchor. */}
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {industries.map((ind) => {
               const Icon = iconMap[ind.icon] ?? Camera;
+              const caseCount = ind.cases.length;
               return (
                 <Link
                   key={ind.slug}
                   href={`/cases/${ind.slug}`}
-                  className="group flex items-center justify-between border-2 border-black bg-white p-5 transition-all hover:-translate-x-1 hover:-translate-y-1 hover:bg-[#ff4d00] hover:text-black hover:shadow-[6px_6px_0_0_#000]"
+                  className="group flex flex-col border-2 border-black bg-white p-5 transition-all hover:-translate-x-1 hover:-translate-y-1 hover:bg-[#ff4d00] hover:text-black hover:shadow-[6px_6px_0_0_#000]"
                 >
-                  <div className="flex items-center gap-3">
-                    <Icon size={24} strokeWidth={2.5} />
-                    <span className="text-base font-black uppercase leading-tight">
-                      {ind.title}
-                    </span>
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <Icon size={24} strokeWidth={2.5} className="shrink-0" />
+                      <span className="text-base font-black uppercase leading-tight">
+                        {ind.title}
+                      </span>
+                    </div>
+                    <ArrowRight
+                      size={20}
+                      strokeWidth={3}
+                      className="flex-shrink-0 transition-transform group-hover:translate-x-1"
+                    />
                   </div>
-                  <ArrowRight
-                    size={20}
-                    strokeWidth={3}
-                    className="flex-shrink-0 transition-transform group-hover:translate-x-1"
-                  />
+                  <p className="mb-4 flex-1 text-sm leading-relaxed">
+                    {ind.blurb}
+                  </p>
+                  <span className="text-[10px] font-black uppercase tracking-widest">
+                    {caseCount > 0
+                      ? `${caseCount} case stud${caseCount === 1 ? "y" : "ies"}`
+                      : "View the brief"}
+                  </span>
                 </Link>
               );
             })}
           </div>
         </div>
       </section>
+
+      {/* 2026-12-03 (R146): featured case studies — direct links from the
+          index into the 7 written case detail pages. Before R146 the only
+          path from /cases/ to a case detail was through an intermediate
+          /cases/[slug]/ hop, and the index itself never mentioned a single
+          specific project by name. Naming them here puts the keywords that
+          actually have search volume ("race jerseys", "festival merch",
+          "school apparel") on the hub page and gives the crawler a one-hop
+          route to the deepest content on the site. */}
+      {featuredCases.length > 0 && (
+        <section className="border-b-2 border-black bg-white">
+          <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+            <div className="mb-10 flex items-end justify-between border-b-2 border-black pb-4">
+              <div>
+                <div className="mb-1 text-[10px] font-black uppercase tracking-widest text-[#cc3d00]">
+                  Written up in full
+                </div>
+                <h2 className="text-2xl font-black uppercase leading-none tracking-tight md:text-3xl">
+                  Featured case studies
+                </h2>
+              </div>
+              <div className="hidden text-xs font-black uppercase tracking-widest text-black/60 md:block">
+                {featuredCases.length} projects
+              </div>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2">
+              {featuredCases.map(({ ind, c }) => (
+                <Link
+                  key={c.id}
+                  href={`/cases/${ind.slug}/${c.id}/`}
+                  className="group flex flex-col border-2 border-black bg-white p-5 transition-all hover:-translate-x-1 hover:-translate-y-1 hover:bg-[#ff4d00] hover:text-black hover:shadow-[6px_6px_0_0_#000]"
+                >
+                  <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-black uppercase tracking-widest">
+                    <span className="text-[#cc3d00] group-hover:text-black">
+                      {ind.title}
+                    </span>
+                    <span className="text-black/50 group-hover:text-black/70">
+                      {c.year}
+                    </span>
+                    <span className="text-black/50 group-hover:text-black/70">
+                      {c.client}
+                    </span>
+                  </div>
+                  <h3 className="mb-3 text-lg font-black uppercase leading-tight tracking-tight">
+                    {c.title}
+                  </h3>
+                  <p className="mb-4 flex-1 text-sm leading-relaxed">
+                    {c.summary}
+                  </p>
+                  <span className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-widest">
+                    Read the full case
+                    <ArrowRight
+                      size={16}
+                      strokeWidth={3}
+                      className="transition-transform group-hover:translate-x-1"
+                    />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 2026-09-11 push (Round 7): internal cross-link band on /cases/.
           Mirrors the /industries/ update. Previously the only outbound

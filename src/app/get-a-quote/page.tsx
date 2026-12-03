@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Contact } from "@/components/contact";
 import { JsonLd } from "@/components/json-ld";
 import { buildGetAQuoteGraph } from "@/lib/breadcrumb";
+import { MoneyPathLinks } from "@/components/money-path-links";
 import { Check, Clock, FileText, MessageCircle, ArrowRight, Zap } from "lucide-react";
 
 export const metadata = buildPageMetadata({
@@ -404,6 +405,9 @@ export default function GetAQuotePage() {
       <div id="inquiry" className="scroll-mt-20">
         <Contact />
       </div>
+
+      {/* 2026-12-03 (R146): cross-links to the sibling conversion pages. */}
+      <MoneyPathLinks current="/get-a-quote/" />
     </main>
     </>
   );

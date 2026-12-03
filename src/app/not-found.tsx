@@ -15,9 +15,12 @@ import { ArrowRight, Search, FileQuestion, Home, Mail } from "lucide-react";
 //   5. Emit WebPage + BreadcrumbList JSON-LD so the page is parseable
 //      if Google does crawl it (defensive: prevents "soft 404" penalty)
 export const metadata: Metadata = {
-  title: "Page Not Found (404) — SublimApparel",
+  // 2026-12-03 (R146): `absolute` prevents the root layout template from
+  // appending a second " | SublimApparel" to a title that already carries
+  // the brand.
+  title: { absolute: "Page Not Found (404) — SublimApparel" },
   description:
-    "The page you were looking for has moved or no longer exists. Browse our custom sublimation apparel catalog, fabric library, or contact our Yiwu factory directly.",
+    "The page you were looking for has moved. Browse our custom sublimation apparel catalog, fabric library, or contact our Yiwu factory directly.",
   robots: {
     index: false,
     follow: true,

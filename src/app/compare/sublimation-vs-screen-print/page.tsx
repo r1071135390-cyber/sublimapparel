@@ -1,7 +1,5 @@
 import { JsonLd } from "@/components/json-ld";
 import type { Metadata } from "next";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
 import { RequestQuoteLink } from "@/components/request-quote-link";
 import { buildBreadcrumbJsonLd, buildFaqPageNode } from "@/lib/breadcrumb";
 import { buildComparisonJsonLd } from "@/lib/breadcrumb";
@@ -307,7 +305,6 @@ const related = [
 export default function SublimationVsScreenPrintPage() {
   return (
     <>
-      <Navbar />
       <JsonLd data={pageGraph} />
 
       <main className="min-h-screen bg-white text-[#0a0a0a]">
@@ -517,7 +514,6 @@ export default function SublimationVsScreenPrintPage() {
         onDark
         className="border-t-4 border-black"
       />
-      <Footer />
     </>
   );
 }

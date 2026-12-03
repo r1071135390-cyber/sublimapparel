@@ -224,15 +224,32 @@ export default function TagIndexPage() {
               </div>
               <div className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                 {tags.map(({ slug, value }) => {
-                  const labelText = ALL_TAGS[dim][value]?.label ?? value;
+                  const info = ALL_TAGS[dim][value];
+                  const labelText = info?.label ?? value;
+                  // 2026-12-03 (R146): every tile now carries a one-line
+                  // summary. The R146 audit measured /tag/ at 218 words —
+                  // the thinnest hub on the site despite it linking to 80+
+                  // tag pages. A bare label-only anchor grid gives the
+                  // crawler nothing to index; the per-tag summary tells it
+                  // what each archive page is actually about.
+                  const blurb = info?.description
+                    ? info.description.split(". ")[0].replace(/\.$/, "") + "."
+                    : null;
                   return (
                     <Link
                       key={`${dim}-${slug}`}
                       href={`/tag/${dim}/${slug}/`}
-                      className="group flex items-center justify-between rounded-md border border-border bg-card px-4 py-3 text-sm font-medium text-foreground transition-all hover:border-primary hover:text-primary"
+                      className="group flex flex-col rounded-md border border-border bg-card px-4 py-3 text-sm font-medium text-foreground transition-all hover:border-primary hover:text-primary"
                     >
-                      <span>{labelText}</span>
-                      <ArrowRight className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                      <span className="flex items-start justify-between gap-2">
+                        <span>{labelText}</span>
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                      </span>
+                      {blurb && (
+                        <span className="mt-1.5 block text-xs font-normal leading-relaxed text-muted-foreground">
+                          {blurb}
+                        </span>
+                      )}
                     </Link>
                   );
                 })}
@@ -244,6 +261,75 @@ export default function TagIndexPage() {
           );
         })}
       </div>
+
+      {/* 2026-12-03 (R146): outbound cross-link band. Before R146 /tag/
+          linked out to nothing except the 80+ tag pages it indexes — every
+          one of which sits in the same /tag/ hierarchy. Adding the four
+          top-level hubs gives the crawler a route out of the tag cluster
+          into the pages that actually convert, and gives a buyer who
+          landed on a tag archive a clear next step. */}
+      <section className="border-t border-border bg-muted/30 py-16 md:py-20">
+        <div className="mx-auto max-w-6xl px-6">
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+            Keep exploring
+          </p>
+          <h2 className="mt-3 text-3xl font-bold leading-tight md:text-4xl">
+            Browse by what you need next
+          </h2>
+          <p className="mt-3 max-w-3xl text-base text-muted-foreground">
+            Tags are the fastest way to narrow the catalog by garment, sport,
+            or use case. If you already know what you need, these four hubs
+            get you there in one click.
+          </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                href: "/products/",
+                eyebrow: "Catalog",
+                title: "All 119 products",
+                desc: "The full garment catalog across 14 categories, filterable by sport, scenario, and garment type.",
+              },
+              {
+                href: "/fabric/",
+                eyebrow: "Fabric",
+                title: "64 fabric profiles",
+                desc: "Every fabric we run — gsm, composition, stretch, print method, and the jobs it suits best.",
+              },
+              {
+                href: "/cases/",
+                eyebrow: "Case studies",
+                title: "7 written case studies",
+                desc: "Real briefs with the technical challenge, the decision we made, and the outcome numbers.",
+              },
+              {
+                href: "/get-a-quote/",
+                eyebrow: "Quote",
+                title: "Get a landed price",
+                desc: "Send your spec and get a duty-paid DDP price within one business day.",
+              },
+            ].map((c) => (
+              <Link
+                key={c.href}
+                href={c.href}
+                className="group flex flex-col rounded-lg border border-border bg-card p-6 transition-all hover:border-primary hover:shadow-md"
+              >
+                <p className="text-[10px] font-black uppercase tracking-widest text-primary">
+                  {c.eyebrow}
+                </p>
+                <h3 className="mt-2 text-lg font-semibold text-foreground group-hover:text-primary">
+                  {c.title}
+                </h3>
+                <p className="mt-2 flex-1 text-sm text-muted-foreground">
+                  {c.desc}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                  Open <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

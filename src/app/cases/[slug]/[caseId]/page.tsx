@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CalendarDays, Package, MapPin, Star, Quote } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, Package, MapPin, Star, Quote, TriangleAlert, Lightbulb, TrendingUp } from "lucide-react";
 import { industries, getIndustryBySlug } from "@/lib/cases";
 import { RequestQuoteLink } from "@/components/request-quote-link";
 import { products } from "@/lib/products-data";
@@ -14,6 +14,7 @@ import {
   toSchemaReview,
 } from "@/lib/reviews";
 import { buildHowToNode } from "@/lib/breadcrumb";
+import { clampDescription } from "@/lib/seo-utils";
 
 /**
  * 2026-09-12 (R50): extract the delivery region from a case study
@@ -68,7 +69,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : c.title;
   return {
     title: { absolute: `${rawTitle}${SUFFIX}` },
-    description: c.summary.slice(0, 160),
+    // 2026-12-03 (R146): the old slice(0, 160) cut mid-sentence at exactly
+    // Google's pixel cutoff. clampDescription ends on a word boundary and
+    // keeps it inside the 155-character budget.
+    description: clampDescription(c.summary, 155),
     keywords: [
       "case study",
       "sublimation case study",
@@ -436,6 +440,95 @@ export default async function CaseDetailPage({ params }: Props) {
           )}
         </div>
       </section>
+
+      {/* 2026-12-03 (R146): expanded case narrative — what was technically
+          hard, what we decided and why, and the outcome numbers. The R146
+          content-depth audit measured every case detail page at 214-418
+          words, well under the ~600-word thin-content floor. These three
+          blocks are what a B2B buyer actually screens for when comparing
+          factories, and they add ~450-600 words of genuinely specific
+          content per case. Each block renders only when the case study
+          supplies it, so adding a case without this data stays safe. */}
+      {(c.challenges?.length ?? 0) > 0 && (
+        <section className="border-b-2 border-black bg-white">
+          <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+            <div className="mb-10 flex items-center gap-3">
+              <TriangleAlert size={26} className="shrink-0 text-[#cc3d00]" />
+              <h2 className="text-2xl font-black uppercase leading-none tracking-tight md:text-3xl">
+                What made this order difficult
+              </h2>
+            </div>
+            <ul className="space-y-6">
+              {c.challenges?.map((item, i) => (
+                <li key={i} className="flex gap-4 border-l-4 border-[#cc3d00] pl-5">
+                  <span className="shrink-0 pt-1 text-xs font-black tabular-nums text-black/50">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p className="text-base leading-relaxed text-[#0a0a0a] md:text-lg">
+                    {item}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {(c.decisions?.length ?? 0) > 0 && (
+        <section className="border-b-2 border-black bg-[#faf9f6]">
+          <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+            <div className="mb-10 flex items-center gap-3">
+              <Lightbulb size={26} className="shrink-0 text-[#cc3d00]" />
+              <h2 className="text-2xl font-black uppercase leading-none tracking-tight md:text-3xl">
+                What we decided, and why
+              </h2>
+            </div>
+            <ul className="grid gap-5 md:grid-cols-2">
+              {c.decisions?.map((item, i) => (
+                <li
+                  key={i}
+                  className="border-2 border-black bg-white p-5 md:p-6"
+                >
+                  <p className="mb-3 text-[10px] font-black uppercase tracking-[0.2em] text-black/50">
+                    Decision {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <p className="text-base leading-relaxed text-[#0a0a0a]">
+                    {item}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {(c.results?.length ?? 0) > 0 && (
+        <section className="border-b-2 border-black bg-white">
+          <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+            <div className="mb-10 flex items-center gap-3">
+              <TrendingUp size={26} className="shrink-0 text-[#cc3d00]" />
+              <h2 className="text-2xl font-black uppercase leading-none tracking-tight md:text-3xl">
+                The result
+              </h2>
+            </div>
+            <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {c.results?.map((r, i) => (
+                <div
+                  key={i}
+                  className="border-2 border-black bg-white p-5 md:p-6"
+                >
+                  <dt className="mb-2 text-[10px] font-black uppercase tracking-[0.2em] text-black/60">
+                    {r.label}
+                  </dt>
+                  <dd className="text-lg font-black leading-snug text-black md:text-xl">
+                    {r.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
 
       {/* Buyer feedback — per-case study review surface.
           2026-09-11 (R29): mirrors the /about/ "Trusted by buyers" block

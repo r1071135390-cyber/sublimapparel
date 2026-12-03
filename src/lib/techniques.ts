@@ -32,9 +32,9 @@ export const techniques: Technique[] = [
     slug:"sublimation",
     name:"Sublimation Printing",
     shortName:"Sublimation",
-    metaTitle: "Sublimation Printing | All-Over Print Apparel",
+    metaTitle: "Sublimation Printing | All-Over Print | SublimApparel",
     metaDescription:
-"Dye-sublimation printing for all-over polyester apparel. Edge-to-edge print, no peeling, vibrant Pantone-matched colors. MOQ 50 pcs, DDP worldwide. Free quote.",
+"Dye-sublimation printing for all-over polyester apparel. Edge-to-edge print, no peeling, Pantone-matched colors. MOQ 50 pcs, DDP worldwide.",
     keywords: ["sublimation printing","all over sublimation","custom sublimated apparel","dye sublimation t-shirts"],
     heroImage:"/techniques/Sublimationprinting02.webp",
     heroAlt:"Custom sublimated t-shirt with edge-to-edge all-over print",
@@ -88,7 +88,7 @@ export const techniques: Technique[] = [
     slug:"screen-printing",
     name:"Screen Printing",
     shortName:"Screen Print",
-    metaTitle: "Custom Screen Printing | Plastisol & Water-Based Inks",
+    metaTitle: "Screen Printing | Plastisol & Water-Based | SublimApparel",
     metaDescription:
 "Custom screen printing on t-shirts, hoodies and totes. Plastisol, water-based, discharge and high-density inks. Pantone-matched. MOQ 50 pcs. Free quote.",
     keywords: ["screen printing","custom screen print t-shirts","plastisol ink","water-based screen print"],
@@ -144,7 +144,7 @@ export const techniques: Technique[] = [
     slug:"embroidery",
     name:"Custom Embroidery",
     shortName:"Embroidery",
-    metaTitle: "Custom Logo Embroidery | 3D Puff & Flat Stitch",
+    metaTitle: "Logo Embroidery | 3D Puff & Flat Stitch | SublimApparel",
     metaDescription:
 "Premium logo embroidery on caps, polos, jackets and bags. Flat stitch, 3D puff, and appliqué styles. Pantone-matched threads. MOQ 50 pcs. Free quote.",
     keywords: ["custom embroidery","logo embroidery","3d puff embroidery","cap embroidery"],
@@ -200,7 +200,7 @@ export const techniques: Technique[] = [
     slug:"dtg",
     name:"DTG Printing (Direct to Garment)",
     shortName:"DTG",
-    metaTitle: "Direct to Garment (DTG) Printing | Cotton Apparel",
+    metaTitle: "Direct to Garment (DTG) Printing | Cotton | SublimApparel",
     metaDescription:
 "Direct-to-garment (DTG) printing on cotton and cotton blends. Photographic detail, no setup fees, ideal for short runs. MOQ 1 pc. Free quote.",
     keywords: ["dtg printing","direct to garment","dtg on cotton","dtg t-shirts"],
@@ -256,7 +256,7 @@ export const techniques: Technique[] = [
     slug:"dtf",
     name:"DTF Printing (Direct to Film)",
     shortName:"DTF",
-    metaTitle: "DTF Transfers | Direct to Film | Cotton, Polyester & Blends",
+    metaTitle: "DTF Transfers | Direct to Film | SublimApparel",
     metaDescription:
 "DTF (direct-to-film) transfers for cotton, polyester and any blend. Vibrant colors, soft hand, no weeding. MOQ 50 pcs. Free quote.",
     keywords: ["dtf transfers","direct to film","dtf printing","dtf on cotton"],
@@ -312,7 +312,7 @@ export const techniques: Technique[] = [
     slug:"3d-puff",
     name:"3D Puff Embroidery",
     shortName:"3D Puff",
-    metaTitle: "3D Puff Embroidery | Foam-Raised Logo | Caps & Streetwear",
+    metaTitle: "3D Puff Embroidery | Foam-Raised Logos | SublimApparel",
     metaDescription:
 "3D puff embroidery with foam underlay for raised, sculpted logos. Premium streetwear and cap decoration. Pantone-matched threads. MOQ 50 pcs. Free quote.",
     keywords: ["3d puff embroidery","puff embroidery","raised embroidery","cap puff embroidery"],
@@ -424,9 +424,9 @@ export const techniques: Technique[] = [
     slug:"metallic-printing",
     name:"Metallic Printing",
     shortName:"Metallic",
-    metaTitle: "Metallic Printing | Gold & Silver Foil Apparel",
+    metaTitle: "Metallic Printing | Gold & Silver Foil | SublimApparel",
     metaDescription:
-"Metallic foil printing in gold, silver, copper, and holographic finishes. Screen print or heat transfer. Premium retail and event apparel. MOQ 50 pcs. Free quote.",
+"Metallic foil printing in gold, silver, copper and holographic finishes. Screen print or heat transfer. Premium retail and event apparel. MOQ 50 pcs.",
     keywords: ["metallic printing","gold foil print","silver foil apparel","holographic print"],
     heroImage:"/techniques/Metallicprinting01.webp",
     heroAlt:"Metallic gold foil printed t-shirt",
@@ -480,7 +480,7 @@ export const techniques: Technique[] = [
     slug:"reflective-printing",
     name:"Reflective Printing",
     shortName:"Reflective",
-    metaTitle: "Reflective Printing | High-Vis Safety Apparel",
+    metaTitle: "Reflective Printing | High-Vis Safety | SublimApparel",
     metaDescription:
 "Reflective heat-transfer printing for high-visibility and safety apparel. Silver, neon, and 3M Scotchlite options. Workwear, cycling, running. MOQ 50 pcs.",
     keywords: ["reflective printing","reflective heat transfer","high vis apparel","3m scotchlite"],
@@ -536,7 +536,7 @@ export const techniques: Technique[] = [
     slug:"flocking",
     name:"Flocking Printing",
     shortName:"Flocking",
-    metaTitle: "Flocking Printing | Velvety Raised Print",
+    metaTitle: "Flocking Printing | Velvety Raised Print | SublimApparel",
     metaDescription:
 "Flocking printing — velvety raised print with a soft suede-like texture. Premium retail, packaging, and special edition apparel. MOQ 50 pcs. Free quote.",
     keywords: ["flocking print","velvet print","raised print","flock apparel"],
@@ -592,9 +592,9 @@ export const techniques: Technique[] = [
     slug:"glitter",
     name:"Glitter Printing",
     shortName:"Glitter",
-    metaTitle: "Glitter Printing | Sparkle Finish Apparel",
+    metaTitle: "Glitter Printing | Sparkle Finish Apparel | SublimApparel",
     metaDescription:
-"Glitter screen printing for sparkle finish on apparel. Custom glitter colors available. Dance, cheer, performance, statement streetwear. MOQ 50 pcs. Free quote.",
+"Glitter screen printing for sparkle finish on apparel. Custom glitter colors available. Dance, cheer, performance and streetwear. MOQ 50 pcs.",
     keywords: ["glitter print","glitter t-shirts","sparkle screen print","glitter heat transfer"],
     heroImage:"/techniques/Glitter05.webp",
     heroAlt:"Glitter printed t-shirt with sparkle finish",
@@ -648,7 +648,7 @@ export const techniques: Technique[] = [
     slug:"silicone-printing",
     name:"Silicone Heat Transfer Printing",
     shortName:"Silicone",
-    metaTitle: "Silicone Heat Transfer Printing | 3D Rubber Print",
+    metaTitle: "Silicone Heat Transfer Printing | 3D Rubber | SublimApparel",
     metaDescription:
 "Silicone heat transfer printing — 3D rubber finish with soft, flexible, durable feel. Premium retail and athletic apparel. MOQ 50 pcs. Free quote.",
     keywords: ["silicone printing","silicone heat transfer","rubber print","3d silicone"],
@@ -704,7 +704,7 @@ export const techniques: Technique[] = [
     slug:"embossing",
     name:"Embossing / Debossing",
     shortName:"Embossing",
-    metaTitle: "Embossing & Debossing | Raised & Recessed Designs",
+    metaTitle: "Embossing & Debossing | Raised & Recessed | SublimApparel",
     metaDescription:
 "Heat-press embossing and debossing for raised or recessed designs on caps, leather, performance fabrics. Premium retail and brand apparel. MOQ 50 pcs.",
     keywords: ["embossing apparel","debossing caps","raised design","leather embossing"],
@@ -760,7 +760,7 @@ export const techniques: Technique[] = [
     slug:"applique-embroidery",
     name:"Applique Embroidery",
     shortName:"Applique",
-    metaTitle: "Applique Embroidery | Sewn-On Fabric Patches",
+    metaTitle: "Applique Embroidery | Sewn-On Fabric Patches | SublimApparel",
     metaDescription:
 "Applique embroidery — sewn-on fabric patches with embroidered borders. Sports, varsity, and statement apparel. MOQ 50 pcs. Free quote.",
     keywords: ["applique embroidery","sewn-on patch","varsity apparel","fabric applique"],
@@ -816,7 +816,7 @@ export const techniques: Technique[] = [
     slug:"beaded",
     name:"Beaded Embroidery",
     shortName:"Beaded",
-    metaTitle: "Beaded Embroidery | Custom Bead Work",
+    metaTitle: "Beaded Embroidery | Custom Bead Work | SublimApparel",
     metaDescription:
 "Custom beaded embroidery — hand-beaded and machine-beaded designs on apparel. Bridal, evening, and luxury apparel. MOQ 50 pcs. Free quote.",
     keywords: ["beaded embroidery","custom bead work","hand beaded apparel","bead embroidery"],
@@ -872,7 +872,7 @@ export const techniques: Technique[] = [
     slug:"terry",
     name:"Terry Embroidery (Chenille)",
     shortName:"Terry",
-    metaTitle: "Terry Chenille Embroidery | Varsity Lettering",
+    metaTitle: "Terry Chenille Embroidery | Varsity | SublimApparel",
     metaDescription:
 "Terry chenille embroidery — fluffy textured letters and patches. Varsity jackets, sports team wear, statement apparel. MOQ 50 pcs. Free quote.",
     keywords: ["terry embroidery","chenille embroidery","varsity lettering","fluffy letters"],
@@ -928,7 +928,7 @@ export const techniques: Technique[] = [
     slug:"yarn",
     name:"Yarn Embroidery",
     shortName:"Yarn",
-    metaTitle: "Yarn Embroidery | Custom Stitch Patterns",
+    metaTitle: "Yarn Embroidery | Custom Stitch Patterns | SublimApparel",
     metaDescription:
 "Custom yarn embroidery for textured, hand-stitched looks. Boho, artisan, and premium casual apparel. MOQ 50 pcs. Free quote.",
     keywords: ["yarn embroidery","hand-stitched","artisan embroidery","textured yarn"],
@@ -984,7 +984,7 @@ export const techniques: Technique[] = [
     slug:"overall-printing",
     name:"Overall Printing (All-Over Sublimation)",
     shortName:"Overall Print",
-    metaTitle: "All-Over Sublimation Printing | Full Coverage Apparel",
+    metaTitle: "All-Over Sublimation Printing | Full Coverage",
     metaDescription:
 "All-over sublimation printing — edge-to-edge full coverage on cut-and-sew apparel. Esports, racing, cycling, streetwear. MOQ 50 pcs. Free quote.",
     keywords: ["all over print","overall printing","edge to edge print","cut and sew sublimation"],
@@ -1040,7 +1040,7 @@ export const techniques: Technique[] = [
     slug:"laser-engraving",
     name:"Laser Engraving",
     shortName:"Laser",
-    metaTitle: "Laser Engraving Apparel | Permanent Mark",
+    metaTitle: "Laser Engraving Apparel | Permanent Mark | SublimApparel",
     metaDescription:
 "Laser engraving on apparel, leather, denim, and performance fabrics. Permanent, tone-on-tone, premium retail and brand. MOQ 50 pcs. Free quote.",
     keywords: ["laser engraving apparel","laser etched denim","tone on tone","leather laser"],
@@ -1096,7 +1096,7 @@ export const techniques: Technique[] = [
     slug:"3d-embroidery",
     name:"3D Embroidery",
     shortName:"3D Embroidery",
-    metaTitle: "3D Embroidery | Foam-Raised Stitching",
+    metaTitle: "3D Embroidery | Foam-Raised Stitching | SublimApparel",
     metaDescription:
 "3D embroidery with foam underlay for raised, sculptural logos. Premium streetwear, caps, and corporate apparel. MOQ 50 pcs. Free quote.",
     keywords: ["3d embroidery","raised embroidery","foam embroidery","sculpted logo"],
