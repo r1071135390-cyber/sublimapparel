@@ -7,7 +7,9 @@
 // points at). The new project was created empty; this endpoint fills it.
 //
 // Safety rails:
-//   * ADMIN_TOKEN required (fails closed like every other admin route).
+//   * A credential is required (fails closed like every other admin
+//     route): either the normal ADMIN_TOKEN / roster, or the TARGET
+//     project's service-role key presented as a bearer token.
 //   * Aborts when source and target resolve to the same project — that
 //     would copy a table onto itself.
 //   * The source is only ever READ. Nothing in this file writes to it.
@@ -19,6 +21,8 @@
 // Usage:
 //   GET /api/debug/r144-migrate/?token=ADMIN_TOKEN
 //       -> plan: row counts + distinct enum values + target reachability
+//   GET /api/debug/r144-migrate/ -H "Authorization: Bearer <TARGET_SERVICE_ROLE_KEY>"
+//       -> the same, using the target project's service-role key
 //   GET /api/debug/r144-migrate/?token=ADMIN_TOKEN&action=copy
 //       -> copy every table
 //   GET /api/debug/r144-migrate/?token=ADMIN_TOKEN&action=copy&table=payments
@@ -205,10 +209,6 @@ async function handle(context: { request: Request; env: Env }): Promise<Response
   const { env, request } = context;
   const url = new URL(request.url);
 
-  // ── admin guard (fails closed) ──────────────────────────────────
-  const guard = requireAdmin(request, url, env);
-  if (guard) return guard;
-
   const source: Db = {
     url: normalizeSupabaseUrl(env.COZE_SUPABASE_URL),
     key: (env.COZE_SUPABASE_SERVICE_ROLE_KEY ?? "").trim(),
@@ -217,6 +217,24 @@ async function handle(context: { request: Request; env: Env }): Promise<Response
   // pair of variables also fixes the inquiry form (R142), so one set of
   // Cloudflare variables serves both jobs.
   const target: Db = resolveInquiryDb(env);
+
+  // ── auth (fails closed) ─────────────────────────────────────────
+  // Two accepted credentials:
+  //
+  //   1. The normal admin token / roster (requireAdmin).
+  //   2. The TARGET project's service-role key, as a bearer token.
+  //
+  // (2) exists because this endpoint is the one place that must be
+  // callable while the operator is still setting the project up, and the
+  // service-role key is the one value they are pasting into Cloudflare
+  // anyway. Presenting it proves ownership of the target project.
+  const bearer = (request.headers.get("Authorization") ?? "")
+    .replace(/^Bearer\s+/i, "")
+    .trim();
+  const ownsTarget = target.key.length > 0 && bearer === target.key;
+
+  const guard = requireAdmin(request, url, env);
+  if (guard && !ownsTarget) return guard;
 
   if (!source.url || !source.key) {
     return jsonResponse(
