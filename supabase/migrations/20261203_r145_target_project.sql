@@ -588,20 +588,46 @@ GRANT EXECUTE ON FUNCTION public.next_pi_number(text) TO service_role;
 -- ============================================================================
 -- 9. Grants for the service role
 -- ============================================================================
-GRANT ALL ON TABLE proforma_invoices              TO service_role;
-GRANT ALL ON TABLE payments                       TO service_role;
-GRANT ALL ON TABLE customers                      TO service_role;
-GRANT ALL ON TABLE bank_accounts                  TO service_role;
-GRANT ALL ON TABLE proforma_invoices_revisions    TO service_role;
-GRANT ALL ON TABLE inquiries                      TO service_role;
-GRANT ALL ON TABLE v_duplicate_pi_payments        TO service_role;
-GRANT ALL ON TABLE v_pending_pi_intents           TO service_role;
-GRANT ALL ON SEQUENCE proforma_invoices_id_seq           TO service_role;
-GRANT ALL ON SEQUENCE payments_id_seq                    TO service_role;
-GRANT ALL ON SEQUENCE customers_id_seq                   TO service_role;
-GRANT ALL ON SEQUENCE bank_accounts_id_seq               TO service_role;
-GRANT ALL ON SEQUENCE proforma_invoices_revisions_revision_id_seq TO service_role;
-GRANT ALL ON SEQUENCE inquiries_id_seq                   TO service_role;
+-- The GRANTs are wrapped in a DO block that skips anything that does not
+-- exist. The Supabase SQL Editor runs the whole script in one transaction,
+-- so a bare `GRANT … ON SEQUENCE inquiries_id_seq` would abort and roll
+-- back every statement above it whenever a sequence happens to be named
+-- differently (a table created by hand in the dashboard, for example).
+DO $$
+DECLARE
+  r   text;
+  sql text;
+BEGIN
+  FOREACH r IN ARRAY ARRAY[
+    'proforma_invoices',
+    'payments',
+    'customers',
+    'bank_accounts',
+    'proforma_invoices_revisions',
+    'inquiries',
+    'v_duplicate_pi_payments',
+    'v_pending_pi_intents'
+  ] LOOP
+    IF to_regclass('public.' || r) IS NOT NULL THEN
+      sql := 'GRANT ALL ON TABLE public.' || quote_ident(r) || ' TO service_role';
+      EXECUTE sql;
+    END IF;
+  END LOOP;
+
+  FOREACH r IN ARRAY ARRAY[
+    'proforma_invoices_id_seq',
+    'payments_id_seq',
+    'customers_id_seq',
+    'bank_accounts_id_seq',
+    'proforma_invoices_revisions_revision_id_seq',
+    'inquiries_id_seq'
+  ] LOOP
+    IF to_regclass('public.' || r) IS NOT NULL THEN
+      sql := 'GRANT ALL ON SEQUENCE public.' || quote_ident(r) || ' TO service_role';
+      EXECUTE sql;
+    END IF;
+  END LOOP;
+END $$;
 
 -- ============================================================================
 -- 10. Tell PostgREST the schema changed
@@ -624,29 +650,42 @@ NOTIFY pgrst, 'reload schema';
 --
 -- setval(seq, 1, false)  -> next value is 1   (table is empty)
 -- setval(seq, n, true)   -> next value is n+1 (max id is n)
-SELECT setval(pg_get_serial_sequence('proforma_invoices', 'id'),
-              GREATEST(COALESCE((SELECT MAX(id) FROM proforma_invoices), 0), 1),
-              (SELECT MAX(id) IS NOT NULL FROM proforma_invoices));
+--
+-- Written as a DO block so a table that has no sequence (or does not
+-- exist yet) is skipped instead of aborting the whole script.
+DO $$
+DECLARE
+  t     text;
+  c     text;
+  seq   text;
+  mx    bigint;
+BEGIN
+  FOREACH t IN ARRAY ARRAY[
+    'proforma_invoices',
+    'payments',
+    'customers',
+    'bank_accounts',
+    'proforma_invoices_revisions',
+    'inquiries'
+  ] LOOP
+    IF to_regclass('public.' || t) IS NULL THEN
+      CONTINUE;
+    END IF;
 
-SELECT setval(pg_get_serial_sequence('payments', 'id'),
-              GREATEST(COALESCE((SELECT MAX(id) FROM payments), 0), 1),
-              (SELECT MAX(id) IS NOT NULL FROM payments));
+    c := CASE WHEN t = 'proforma_invoices_revisions' THEN 'revision_id' ELSE 'id' END;
+    seq := pg_get_serial_sequence('public.' || t, c);
+    IF seq IS NULL THEN
+      CONTINUE;
+    END IF;
 
-SELECT setval(pg_get_serial_sequence('customers', 'id'),
-              GREATEST(COALESCE((SELECT MAX(id) FROM customers), 0), 1),
-              (SELECT MAX(id) IS NOT NULL FROM customers));
-
-SELECT setval(pg_get_serial_sequence('bank_accounts', 'id'),
-              GREATEST(COALESCE((SELECT MAX(id) FROM bank_accounts), 0), 1),
-              (SELECT MAX(id) IS NOT NULL FROM bank_accounts));
-
-SELECT setval(pg_get_serial_sequence('proforma_invoices_revisions', 'revision_id'),
-              GREATEST(COALESCE((SELECT MAX(revision_id) FROM proforma_invoices_revisions), 0), 1),
-              (SELECT MAX(revision_id) IS NOT NULL FROM proforma_invoices_revisions));
-
-SELECT setval(pg_get_serial_sequence('inquiries', 'id'),
-              GREATEST(COALESCE((SELECT MAX(id) FROM inquiries), 0), 1),
-              (SELECT MAX(id) IS NOT NULL FROM inquiries));
+    EXECUTE format('SELECT MAX(%I) FROM public.%I', c, t) INTO mx;
+    IF mx IS NULL THEN
+      PERFORM setval(seq, 1, false);
+    ELSE
+      PERFORM setval(seq, mx, true);
+    END IF;
+  END LOOP;
+END $$;
 
 -- ============================================================================
 -- 12. Verify
