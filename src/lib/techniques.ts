@@ -137,7 +137,7 @@ export const techniques: Technique[] = [
       { q:"What's the difference between plastisol and water-based ink?", a:"Plastisol sits on top of the fabric (vibrant, durable, slightly heavier hand). Water-based dyes the fabric (soft hand, vintage look, less opaque on dark colors)." },
       { q:"Will the print crack or peel?", a:"With proper cure and care, plastisol prints last 50+ washes. Discharge prints (on cotton) dye the fabric and last the life of the garment." },
     ],
-    related: ["embroidery","dtg","plastisol-vs-water-based","discharge-printing"],
+    related: ["dtg","flocking","reflective-printing","sublimation","metallic-printing"],
   },
 
   {
@@ -193,7 +193,7 @@ export const techniques: Technique[] = [
       { q:"Can you embroider on caps?", a:"Yes — caps are one of our most popular items. Front, side, back, and under-visor positions all available." },
       { q:"What is the digitizing setup fee?", a:"One-time $25 per logo design, regardless of quantity. We keep the file on file for future reorders at no charge." },
     ],
-    related: ["3d-puff","applique","screen-printing","cap-embroidery"],
+    related: ["3d-puff","applique-embroidery","3d-embroidery","terry","yarn","beaded","dtg"],
   },
 
   {
@@ -249,7 +249,7 @@ export const techniques: Technique[] = [
       { q:"What fabric works best for DTG?", a:"100% cotton is ideal. Cotton blends (65% cotton or higher) work well. Polyester does not absorb DTG ink — use sublimation for that." },
       { q:"How long does DTG last?", a:"With proper cure, DTG prints last 50+ washes without significant fading." },
     ],
-    related: ["dtf","screen-printing","sublimation","all-over-cotton-printing"],
+    related: ["dtf","sublimation","overall-printing","screen-printing","embroidery"],
   },
 
   {
@@ -305,7 +305,7 @@ export const techniques: Technique[] = [
       { q:"Is DTF better than DTG?", a:"Depends on the use case. DTF works on more fabrics. DTG has a softer hand-feel and is more cost-effective for very small runs. We will recommend the right method for your project." },
       { q:"How long does DTF last?", a:"50+ washes without significant fading or peeling when properly applied." },
     ],
-    related: ["dtg","sublimation","screen-printing","heat-transfer"],
+    related: ["dtg","sublimation","overall-printing","screen-printing","embroidery"],
   },
 
   {
@@ -361,7 +361,7 @@ export const techniques: Technique[] = [
       { q:"Does 3D puff last as long as flat embroidery?", a:"Yes. The foam and stitches are permanent. Puff embroidery lasts the life of the garment." },
       { q:"Can any design be puff embroidered?", a:"Bold, simple designs work best. Fine details, small text (under 8mm), and gradients are not recommended for puff — we recommend flat embroidery for those." },
     ],
-    related: ["embroidery","applique","terry-embroidery","streetwear-embroidery"],
+    related: ["embroidery","applique-embroidery","terry","yarn","flocking","embossing","laser-engraving"],
   },
 
   {
@@ -417,7 +417,7 @@ export const techniques: Technique[] = [
       { q:"What sizes are available?", a:"SS6 (2mm) up to SS34 (7mm). Most popular are SS10, SS16, and SS20. Larger stones have more sparkle but cost more." },
       { q:"Can you do multi-color designs?", a:"Yes. We can use unlimited stone colors per design. Most popular is a 2-3 color combination with crystal as the base." },
     ],
-    related: ["silicone-printing","metallic-printing","3d-puff","cheer-apparel"],
+    related: ["silicone-printing","metallic-printing","3d-puff","beaded","glitter"],
   },
 
   {
@@ -473,7 +473,7 @@ export const techniques: Technique[] = [
       { q:"Can you do rose gold and holographic?", a:"Yes. We stock 30+ foil colors including rose gold, copper, holographic, rainbow, and custom colors for large runs." },
       { q:"Is there a minimum?", a:"50 pieces per design. For smaller runs, heat-transfer foil is more economical but less durable." },
     ],
-    related: ["glitter","silicone-printing","rhinestone","premium-screen-printing"],
+    related: ["glitter","silicone-printing","rhinestone","reflective-printing","flocking","laser-engraving"],
   },
 
   {
@@ -529,7 +529,7 @@ export const techniques: Technique[] = [
       { q:"Can you do colored reflective?", a:"Yes. Standard reflective comes in silver, gold, and a few limited colors. Custom colored reflective is available for large runs." },
       { q:"Is reflective print expensive?", a:"Reflective material costs more than standard ink, but the safety and visibility benefits are unique. Pricing is comparable to other specialty finishes." },
     ],
-    related: ["silicone-printing","3m-scotchlite","high-vis","cycling-apparel"],
+    related: ["screen-printing","metallic-printing","silicone-printing","flocking","dtg"],
   },
 
   {
@@ -585,7 +585,7 @@ export const techniques: Technique[] = [
       { q:"What colors are available?", a:"40+ standard colors including white, black, all primary colors, neons, and specialty finishes like glow-in-the-dark and metallic." },
       { q:"Can I see and feel flock?", a:"Absolutely — that's the whole point. Flock is a velvety raised texture you can feel with your fingers." },
     ],
-    related: ["silicone-printing","3d-puff","embroidery","premium-retail-printing"],
+    related: ["silicone-printing","3d-puff","screen-printing","glitter","reflective-printing","laser-engraving"],
   },
 
   {
@@ -641,7 +641,7 @@ export const techniques: Technique[] = [
       { q:"Can I see glitter colors before ordering?", a:"Yes. We can send a glitter color card for sign-off before production, or create a strike-off sample for a small fee." },
       { q:"How much does glitter cost extra?", a:"Glitter is priced as a specialty finish — typically 2-3x the cost of standard screen print. Pricing depends on coverage area and design complexity." },
     ],
-    related: ["rhinestone","metallic-printing","silicone-printing","performance-apparel"],
+    related: ["rhinestone","metallic-printing","flocking","silicone-printing","embossing"],
   },
 
   {
@@ -697,7 +697,7 @@ export const techniques: Technique[] = [
       { q:"Does silicone last?", a:"Properly applied silicone transfers last 50+ washes without significant wear, peeling, or fading." },
       { q:"How much does silicone cost?", a:"Silicone is priced as a specialty finish — typically 2-4x the cost of standard screen print, depending on size and design complexity." },
     ],
-    related: ["flocking","3d-puff","embroidery","premium-retail-printing"],
+    related: ["flocking","3d-puff","metallic-printing","reflective-printing","embossing"],
   },
 
   {
@@ -753,7 +753,7 @@ export const techniques: Technique[] = [
       { q:"How long does embossing last?", a:"Forever. The design is part of the material, not an applied layer. It cannot fade, peel, or wash off." },
       { q:"Is embossing expensive?", a:"There is a one-time die-making cost (~$80-200 per design), plus per-piece pressing. Total cost is similar to other premium finishes like 3D puff." },
     ],
-    related: ["embroidery","silicone-printing","leather-patches","luxury-apparel"],
+    related: ["laser-engraving","silicone-printing","applique-embroidery","embroidery","3d-puff"],
   },
 
   {
@@ -809,7 +809,7 @@ export const techniques: Technique[] = [
       { q:"Can applique be done on caps?", a:"Yes — applique is very popular on caps, especially for sports, country-western, and streetwear brands." },
       { q:"How long does applique last?", a:"Forever. The applique fabric is sewn on (not glued), and embroidered borders are permanent stitches." },
     ],
-    related: ["embroidery","3d-puff","terry-embroidery","varsity-apparel"],
+    related: ["embroidery","3d-puff","terry","beaded","yarn","3d-embroidery"],
   },
 
   {
@@ -865,7 +865,7 @@ export const techniques: Technique[] = [
       { q:"How much does beaded embroidery cost?", a:"Hand-beaded couture is the most expensive decoration method — pricing depends on bead density, design complexity, and quantity. Machine-beaded is more affordable." },
       { q:"Can you do beaded logos?", a:"Yes. Beaded logos are popular in luxury streetwear and brand activations. We can digitize any logo into a beaded design." },
     ],
-    related: ["embroidery","rhinestone","applique","couture-embroidery"],
+    related: ["embroidery","rhinestone","applique-embroidery","3d-embroidery","yarn"],
   },
 
   {
@@ -921,7 +921,7 @@ export const techniques: Technique[] = [
       { q:"Does terry last?", a:"Yes. Chenille yarn is permanent and colorfast. With proper care, terry embroidery lasts the life of the garment." },
       { q:"Can you do terry on caps?", a:"Yes — terry is popular on retro and athletic caps, especially for sports teams and streetwear brands." },
     ],
-    related: ["applique","embroidery","3d-puff","varsity-apparel"],
+    related: ["applique-embroidery","embroidery","3d-puff","yarn","beaded"],
   },
 
   {
@@ -977,7 +977,7 @@ export const techniques: Technique[] = [
       { q:"Is yarn embroidery expensive?", a:"Yarn embroidery is priced similarly to 3D puff and other premium techniques. Higher than standard thread embroidery due to the specialty yarn." },
       { q:"Can I bring my own yarn?", a:"Yes. We work with your supplied yarn for brand consistency, or we source from our yarn library." },
     ],
-    related: ["terry","applique","embroidery","artisan-embroidery"],
+    related: ["terry","applique-embroidery","embroidery","3d-embroidery","3d-puff"],
   },
 
   {
@@ -1033,7 +1033,7 @@ export const techniques: Technique[] = [
       { q:"Can I see a sample before bulk?", a:"Yes. We produce a strike-off sample (1-2 pieces) for sign-off before bulk production. Sample lead time is 7-10 days." },
       { q:"How long does all-over print last?", a:"Lifetime. The dye becomes part of the polyester fiber, so the print is colorfast for the life of the garment." },
     ],
-    related: ["sublimation","cut-and-sew","esports-apparel","cycling-apparel"],
+    related: ["sublimation","dtg","dtf","screen-printing"],
   },
 
   {
@@ -1089,7 +1089,7 @@ export const techniques: Technique[] = [
       { q:"What colors can laser engraving produce?", a:"Laser engraving is tone-on-tone — the mark is the natural color of the burned material. On denim it's white-ish; on leather it's darker brown; on performance fabrics it depends on the material." },
       { q:"Is laser engraving eco-friendly?", a:"Yes. No ink, no chemicals, no water. Just light and material." },
     ],
-    related: ["embossing","silicone-printing","embroidery","premium-denim"],
+    related: ["embossing","silicone-printing","embroidery","applique-embroidery","flocking"],
   },
 
   {
@@ -1145,7 +1145,7 @@ export const techniques: Technique[] = [
       { q:"Does 3D embroidery last?", a:"Yes. The foam and stitches are permanent. 3D embroidery lasts the life of the garment." },
       { q:"Can any design be 3D embroidered?", a:"Bold, simple designs work best. Fine details, small text (under 8mm), and gradients are not recommended for 3D embroidery — we recommend flat embroidery for those." },
     ],
-    related: ["embroidery","3d-puff","applique","streetwear-embroidery"],
+    related: ["embroidery","3d-puff","applique-embroidery","beaded","yarn","terry"],
   },
 ];
 

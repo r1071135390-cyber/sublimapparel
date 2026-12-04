@@ -386,11 +386,16 @@ export default function FactoryPage() {
           <div className="text-xs font-mono uppercase tracking-widest text-[#6b6b6b]">
             Related
           </div>
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {[
               { href: "/about/production", title: "Production process", desc: "7 steps from inquiry to ship" },
               { href: "/about/quality", title: "Quality control", desc: "4-stage QC, 50+ checkpoints" },
               { href: "/about/cases", title: "Industries we serve", desc: "12 verticals, 1,000+ clients" },
+              // 2026-12-04 (R147): the factory-tour journal post had only one
+              // inbound link on the whole site (the /blog/ index) and no
+              // contextual link from the page that describes the same plant.
+              // This is the natural place a buyer reads "see the floor".
+              { href: "/blog/yiwu-factory-tour", title: "Factory tour", desc: "Walk the Yiwu floor, zone by zone" },
             ].map((r) => (
               <Link key={r.href} href={r.href} className="group block border-2 border-[#0a0a0a] bg-white p-6 transition-colors hover:bg-[#0a0a0a] hover:text-[#faf9f6]">
                 <div className="text-xs font-mono uppercase tracking-wider text-[#cc3d00]">→</div>

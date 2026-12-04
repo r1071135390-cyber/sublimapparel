@@ -1,5 +1,11 @@
 // Fabric catalogue - shared data + helpers
 import { extraFabricTypes } from "./fabric-extra";
+import type { FabricEnrichment } from "./fabric-enrichment";
+import { fabricEnrichmentA } from "./fabric-enrichment-a";
+import { fabricEnrichmentB1 } from "./fabric-enrichment-b1";
+import { fabricEnrichmentB2 } from "./fabric-enrichment-b2";
+import { fabricEnrichmentB3 } from "./fabric-enrichment-b3";
+import { fabricEnrichmentB4 } from "./fabric-enrichment-b4";
 // Each entry: name, slug, comp, gsm, spec, use, fit (1-5), swatch, description,
 // printMethods (which print methods work), tags (filtering categories),
 // h1, metaDescription, intro, characteristics, bestForList, careNotes,
@@ -88,7 +94,7 @@ export const fabricTypes: Fabric[] = [
       "Do not iron directly on print — use a cloth barrier",
       "Avoid bleach and fabric softeners",
     ],
-    relatedSlugs: ["bird-eye-mesh", "poly-spandex-stretch", "interlock-knit", "pique-knit"],
+    relatedSlugs: ["bird-eye-mesh", "pique-knit", "polyester-compression", "microfiber-polyester"],
     faq: [
       {
         q: "Is polyester jersey good for sublimation?",
@@ -145,7 +151,7 @@ export const fabricTypes: Fabric[] = [
       "Hang dry for longest life",
       "Iron on reverse side only",
     ],
-    relatedSlugs: ["polyester-jersey", "performance-mesh", "mesh-net", "interlock-knit"],
+    relatedSlugs: ["performance-mesh", "mesh-net", "eyelet-mesh", "mesh-open"],
     faq: [
       {
         q: "What's the difference between bird-eye mesh and regular mesh?",
@@ -198,7 +204,7 @@ export const fabricTypes: Fabric[] = [
       "Hang dry — heat degrades spandex",
       "Do not iron directly on print",
     ],
-    relatedSlugs: ["polyester-jersey", "nylon-spandex", "scuba", "waffle"],
+    relatedSlugs: ["spandex-80-20", "pbt-stretch", "double-knit", "polyester-compression"],
     faq: [
       {
         q: "Will sublimation print distort when stretched?",
@@ -251,7 +257,7 @@ export const fabricTypes: Fabric[] = [
       "Avoid high heat — it can flatten the pile",
       "Do not iron directly on print",
     ],
-    relatedSlugs: ["french-terry", "polar-anti-pill", "plush", "velour"],
+    relatedSlugs: ["polar-anti-pill", "plush", "acrylic", "brushed-poly"],
     faq: [
       {
         q: "Does sublimation print look good on fleece?",
@@ -304,7 +310,7 @@ export const fabricTypes: Fabric[] = [
       "Hang dry away from direct sunlight",
       "Do not use fabric softener or bleach",
     ],
-    relatedSlugs: ["poly-spandex-stretch", "scuba", "pbt-stretch", "spandex"],
+    relatedSlugs: ["poly-spandex-stretch", "spandex-80-20", "pbt-stretch", "scuba"],
     faq: [
       {
         q: "Is nylon-spandex better than poly-spandex for swimwear?",
@@ -357,7 +363,7 @@ export const fabricTypes: Fabric[] = [
       "Store rolled, not folded, to prevent creasing",
       "Use UV-resistant ink for outdoor longevity",
     ],
-    relatedSlugs: ["pongee", "pongee", "satin", "taffeta"],
+    relatedSlugs: ["pongee", "satin-polyester", "cotton-tshirt", "polyester-satin-chiffon"],
     faq: [
       {
         q: "What's the difference between direct print and transfer sublimation?",
@@ -406,7 +412,7 @@ export const fabricTypes: Fabric[] = [
       "Iron on medium heat if needed",
       "Avoid high heat — may scorch cotton fibers",
     ],
-    relatedSlugs: ["pique-knit", "cotton-tshirt", "pima-cotton", "poplin"],
+    relatedSlugs: ["cotton-tshirt", "cotton-fleece", "jersey-single", "linen-cotton-blend"],
     faq: [
       {
         q: "Can I sublimate on poly-cotton?",
@@ -462,7 +468,7 @@ export const fabricTypes: Fabric[] = [
       "Iron inside out on low",
       "Avoid fabric softener — it can flatten loops",
     ],
-    relatedSlugs: ["polar-fleece", "terry", "pique-knit", "interlock-knit"],
+    relatedSlugs: ["fleece-brushed", "terry", "cotton-fleece", "polar-anti-pill"],
     faq: [
       {
         q: "What's the difference between french terry and fleece?",
@@ -511,7 +517,7 @@ export const fabricTypes: Fabric[] = [
       "Hang dry recommended",
       "Do not iron on print",
     ],
-    relatedSlugs: ["polyester-jersey", "poly-spandex-stretch", "interlock-knit", "performance-mesh"],
+    relatedSlugs: ["polyester-jersey", "poly-spandex-stretch", "performance-mesh", "rib-knit-1x1"],
     faq: [
       {
         q: "Is compression fabric the same as spandex?",
@@ -560,7 +566,7 @@ export const fabricTypes: Fabric[] = [
       "Hang or lay flat to dry",
       "Iron on low with cloth barrier",
     ],
-    relatedSlugs: ["polyester-satin-chiffon", "chiffon", "voile", "organza"],
+    relatedSlugs: ["microfiber-polyester", "cotton-tshirt", "brushed-poly", "jersey-single"],
     faq: [
       {
         q: "What is peach skin fabric?",
@@ -612,7 +618,7 @@ export const fabricTypes: Fabric[] = [
       "Do not iron directly on print",
       "Avoid fabric softener for absorbency",
     ],
-    relatedSlugs: ["french-terry", "polar-fleece", "waffle", "cotton-tshirt"],
+    relatedSlugs: ["french-terry", "fleece-brushed", "waffle", "cotton-fleece"],
     faq: [
       {
         q: "Can I sublimate on terry cloth?",
@@ -661,7 +667,7 @@ export const fabricTypes: Fabric[] = [
       "Iron on low heat with pressing cloth",
       "Do not bleach",
     ],
-    relatedSlugs: ["polyester-jersey", "silk-charmeuse", "silk-chiffon", "poly-spandex-stretch"],
+    relatedSlugs: ["silk-charmeuse", "silk-chiffon", "lurex", "direct-print-fabric"],
     faq: [
       {
         q: "What's the difference between satin and chiffon?",
@@ -714,7 +720,7 @@ export const fabricTypes: Fabric[] = [
       "Iron on cotton setting",
       "Wash dark colors separately first few cycles",
     ],
-    relatedSlugs: ["pima-cotton", "poly-cotton-blend", "bamboo", "modal"],
+    relatedSlugs: ["pima-cotton", "poly-cotton-blend", "direct-print-fabric", "modal"],
     faq: [
       {
         q: "Can you do all-over printing on cotton?",
@@ -767,7 +773,7 @@ export const fabricTypes: Fabric[] = [
       "Hang dry or tumble dry low",
       "Do not iron on print",
     ],
-    relatedSlugs: ["polyester-jersey", "bird-eye-mesh", "performance-mesh", "polyester-compression"],
+    relatedSlugs: ["microfiber-peach", "polyester-jersey", "performance-mesh", "brushed-poly"],
     faq: [
       {
         q: "What's the difference between microfiber and regular polyester?",
@@ -816,7 +822,7 @@ export const fabricTypes: Fabric[] = [
       "Iron inside out on low",
       "Avoid chlorine bleach",
     ],
-    relatedSlugs: ["waffle", "poly-cotton-blend", "french-terry", "cotton-tshirt"],
+    relatedSlugs: ["polyester-jersey", "interlock-knit", "rib-knit-1x1", "waffle"],
     faq: [
       {
         q: "Is pique knit just for polos?",
@@ -865,7 +871,7 @@ export const fabricTypes: Fabric[] = [
       "Hang dry away from direct sun",
       "Do not use fabric softener",
     ],
-    relatedSlugs: ["nylon-spandex", "poly-spandex-stretch", "spandex", "scuba"],
+    relatedSlugs: ["nylon-spandex", "poly-spandex-stretch", "spandex-80-20", "double-knit"],
     faq: [
       {
         q: "What is PBT fabric?",
@@ -914,7 +920,7 @@ export const fabricTypes: Fabric[] = [
       "Iron on low if needed",
       "Do not use fabric softener",
     ],
-    relatedSlugs: ["polyester-compression", "polyester-jersey", "french-terry", "pique-knit"],
+    relatedSlugs: ["polyester-jersey", "jersey-single", "single-jersey", "rib-knit-1x1"],
     faq: [
       {
         q: "What's the difference between interlock and jersey?",
@@ -963,7 +969,7 @@ export const fabricTypes: Fabric[] = [
       "Iron on low with cloth barrier",
       "Do not wring — roll in towel",
     ],
-    relatedSlugs: ["taffeta", "direct-print-fabric", "nylon", "taslan"],
+    relatedSlugs: ["direct-print-fabric", "satin-polyester", "polyester-satin-chiffon", "neoprene"],
     faq: [
       {
         q: "Is pongee waterproof?",
@@ -1012,7 +1018,7 @@ export const fabricTypes: Fabric[] = [
       "Do not iron directly on print",
       "Avoid fabric softener",
     ],
-    relatedSlugs: ["pique-knit", "waffle", "interlock-knit", "french-terry"],
+    relatedSlugs: ["cotton-tshirt", "jersey-single", "interlock-knit", "waffle"],
     faq: [
       {
         q: "Can rib knit be used for entire garments?",
@@ -1061,7 +1067,7 @@ export const fabricTypes: Fabric[] = [
       "Iron on low inside out",
       "Avoid fabric softener",
     ],
-    relatedSlugs: ["bird-eye-mesh", "performance-mesh", "mesh-net", "mesh"],
+    relatedSlugs: ["bird-eye-mesh", "mesh-open", "mesh-net", "performance-mesh"],
     faq: [
       {
         q: "Is eyelet mesh see-through?",
@@ -1113,7 +1119,7 @@ export const fabricTypes: Fabric[] = [
       "Avoid high heat — flattens pile",
       "Do not iron on print",
     ],
-    relatedSlugs: ["polar-fleece", "french-terry", "plush", "velour"],
+    relatedSlugs: ["french-terry", "plush", "velour", "polar-anti-pill"],
     faq: [
       {
         q: "What's the difference between fleece and polar fleece?",
@@ -1162,7 +1168,7 @@ export const fabricTypes: Fabric[] = [
       "Hang dry recommended",
       "Iron on low with cloth barrier",
     ],
-    relatedSlugs: ["bird-eye-mesh", "performance-mesh", "eyelet-mesh", "mesh-net"],
+    relatedSlugs: ["bird-eye-mesh", "eyelet-mesh", "mesh-net", "lace"],
     faq: [
       {
         q: "Is open mesh see-through?",
@@ -1211,7 +1217,7 @@ export const fabricTypes: Fabric[] = [
       "Do not iron — heat crushes the pile",
       "Brush gently to restore pile after washing",
     ],
-    relatedSlugs: ["velvet", "plush", "french-terry", "polar-fleece"],
+    relatedSlugs: ["plush", "fleece-brushed", "velvet", "polar-fleece"],
     faq: [
       {
         q: "Velour vs velvet — what's the difference?",
@@ -1260,7 +1266,7 @@ export const fabricTypes: Fabric[] = [
       "Iron on low with cloth barrier",
       "Hang or lay flat to dry",
     ],
-    relatedSlugs: ["polyester-satin-chiffon", "chiffon", "voile", "taffeta"],
+    relatedSlugs: ["polyester-satin-chiffon", "lurex", "silk-charmeuse", "pongee"],
     faq: [
       {
         q: "Is polyester satin slippery?",
@@ -1309,7 +1315,7 @@ export const fabricTypes: Fabric[] = [
       "Hang dry away from direct sunlight",
       "Do not iron — heat damages the foam",
     ],
-    relatedSlugs: ["scuba", "pongee", "taslan", "ripstop"],
+    relatedSlugs: ["scuba", "nylon-spandex", "stretch-lace", "pu-leather"],
     faq: [
       {
         q: "Can you sublimate on neoprene?",
@@ -1358,7 +1364,7 @@ export const fabricTypes: Fabric[] = [
       "Do not iron on print",
       "Avoid fabric softener",
     ],
-    relatedSlugs: ["polyester-jersey", "interlock-knit", "single-jersey", "polyester-compression"],
+    relatedSlugs: ["single-jersey", "poly-cotton-blend", "tencel-lyocell", "microfiber-polyester"],
     faq: [
       {
         q: "What's the difference between single jersey and interlock?",
@@ -1407,7 +1413,7 @@ export const fabricTypes: Fabric[] = [
       "Brush gently to restore pile after washing",
       "Do not iron on print",
     ],
-    relatedSlugs: ["velour", "polar-fleece", "french-terry", "fleece-brushed"],
+    relatedSlugs: ["velour", "fleece-brushed", "polar-fleece", "terry"],
     faq: [
       {
         q: "Can you print custom plush toys?",
@@ -1456,7 +1462,7 @@ export const fabricTypes: Fabric[] = [
       "Do not bleach",
       "Iron on low with cloth barrier",
     ],
-    relatedSlugs: ["wool", "polar-fleece", "plush", "velour"],
+    relatedSlugs: ["wool-felt", "merino-wool", "polar-fleece", "plush"],
     faq: [
       {
         q: "Is acrylic warm like wool?",
@@ -1505,7 +1511,7 @@ export const fabricTypes: Fabric[] = [
       "Hang or lay flat to dry",
       "Iron on reverse side with cloth barrier",
     ],
-    relatedSlugs: ["satin-polyester", "velour", "chiffon", "organza"],
+    relatedSlugs: ["satin-polyester", "polyester-satin-chiffon", "silk-charmeuse", "velvet"],
     faq: [
       {
         q: "Does the metallic in lurex tarnish or wash out?",
@@ -1554,7 +1560,7 @@ export const fabricTypes: Fabric[] = [
       "Lay flat to dry",
       "Iron on low with cloth barrier",
     ],
-    relatedSlugs: ["stretch-lace", "satin-polyester", "chiffon", "organza"],
+    relatedSlugs: ["stretch-lace", "silk-charmeuse", "cotton-canvas", "mesh-open"],
     faq: [
       {
         q: "Can I sublimate on lace?",
@@ -1603,7 +1609,7 @@ export const fabricTypes: Fabric[] = [
       "Do not iron on print",
       "Avoid fabric softener",
     ],
-    relatedSlugs: ["polyester-jersey", "jersey-single", "interlock-knit", "microfiber-polyester"],
+    relatedSlugs: ["jersey-single", "interlock-knit", "cotton-jersey", "polyester-jersey"],
     faq: [
       {
         q: "Is lightweight jersey see-through?",
@@ -1652,7 +1658,7 @@ export const fabricTypes: Fabric[] = [
       "Iron on low if needed",
       "Do not use fabric softener",
     ],
-    relatedSlugs: ["interlock-knit", "pique-knit", "scuba", "french-terry"],
+    relatedSlugs: ["interlock-knit", "pique-knit", "scuba", "rib-knit-1x1"],
     faq: [
       {
         q: "Is double knit the same as ponte?",
@@ -1701,7 +1707,7 @@ export const fabricTypes: Fabric[] = [
       "Hang dry recommended",
       "Do not iron on print",
     ],
-    relatedSlugs: ["poly-spandex-stretch", "nylon-spandex", "pbt-stretch", "scuba"],
+    relatedSlugs: ["poly-spandex-stretch", "nylon-spandex", "pbt-stretch", "jersey-single"],
     faq: [
       {
         q: "Is 80/20 or 92/8 poly-spandex better?",
@@ -1750,7 +1756,7 @@ export const fabricTypes: Fabric[] = [
       "Do not iron on print",
       "Avoid fabric softener",
     ],
-    relatedSlugs: ["french-terry", "pique-knit", "rib-knit-1x1", "interlock-knit"],
+    relatedSlugs: ["terry", "french-terry", "pique-knit", "rib-knit-1x1"],
     faq: [
       {
         q: "Is waffle knit warm?",
@@ -1799,7 +1805,7 @@ export const fabricTypes: Fabric[] = [
       "Iron on low with cloth barrier",
       "Do not bleach",
     ],
-    relatedSlugs: ["french-terry", "fleece-brushed", "polar-fleece", "cotton-tshirt"],
+    relatedSlugs: ["fleece-brushed", "french-terry", "polar-fleece", "microfiber-peach"],
     faq: [
       {
         q: "Is brushed poly the same as flannel?",
@@ -1848,7 +1854,7 @@ export const fabricTypes: Fabric[] = [
       "Iron on low with cloth barrier",
       "Do not bleach",
     ],
-    relatedSlugs: ["neoprene", "double-knit", "poly-spandex-stretch", "ponte"],
+    relatedSlugs: ["neoprene", "double-knit", "poly-spandex-stretch", "polar-fleece"],
     faq: [
       {
         q: "Is scuba the same as neoprene?",
@@ -1897,7 +1903,7 @@ export const fabricTypes: Fabric[] = [
       "Hang dry recommended",
       "Do not iron on print",
     ],
-    relatedSlugs: ["bird-eye-mesh", "eyelet-mesh", "mesh-open", "polyester-jersey"],
+    relatedSlugs: ["bird-eye-mesh", "mesh-open", "polyester-compression", "polyester-jersey"],
     faq: [
       {
         q: "Is performance mesh see-through?",
@@ -1995,7 +2001,7 @@ export const fabricTypes: Fabric[] = [
       "Hang dry recommended",
       "Iron on low with cloth barrier",
     ],
-    relatedSlugs: ["mesh-open", "bird-eye-mesh", "performance-mesh", "eyelet-mesh"],
+    relatedSlugs: ["bird-eye-mesh", "mesh-open", "eyelet-mesh", "performance-mesh"],
     faq: [
       {
         q: "Is mesh net see-through?",
@@ -2044,7 +2050,7 @@ export const fabricTypes: Fabric[] = [
       "Lay flat to dry",
       "Iron on low with cloth barrier",
     ],
-    relatedSlugs: ["lace", "poly-spandex-stretch", "satin-polyester", "chiffon"],
+    relatedSlugs: ["lace", "satin-polyester", "neoprene", "polyester-satin-chiffon"],
     faq: [
       {
         q: "Does stretch lace hold its shape?",
@@ -2056,6 +2062,31 @@ export const fabricTypes: Fabric[] = [
 
 // Merge in Hongyu-sourced fabrics (cotton, silk, wool, linen, specialty)
 fabricTypes.push(...extraFabricTypes);
+
+// 2026-12-04 (R147): apply the hand-written per-fabric enrichment
+// (characteristics, bestForList, guide sections, sublimation suitability
+// and print-process compatibility) that lives in the five
+// fabric-enrichment-*.ts maps. Those fields were authored separately
+// from the catalogue data so the long-form copy stays out of the
+// already 2000-line fabric-data.ts, but the /fabric/[slug]/ template
+// renders them — without this merge the template silently shows
+// empty lists. Each enrichment wins over the catalogue defaults.
+const allFabricEnrichments: Record<string, FabricEnrichment> = {
+  ...fabricEnrichmentA,
+  ...fabricEnrichmentB1,
+  ...fabricEnrichmentB2,
+  ...fabricEnrichmentB3,
+  ...fabricEnrichmentB4,
+};
+for (const f of fabricTypes) {
+  const e = allFabricEnrichments[f.slug];
+  if (!e) continue;
+  if (e.characteristics) f.characteristics = e.characteristics;
+  if (e.bestForList) f.bestForList = e.bestForList;
+  if (e.sections) f.sections = e.sections;
+  if (e.sublimationSuitability) f.sublimationSuitability = e.sublimationSuitability;
+  if (e.processCompatibility) f.processCompatibility = e.processCompatibility;
+}
 
 // Filter helpers
 export const cottonFabrics = fabricTypes.filter(

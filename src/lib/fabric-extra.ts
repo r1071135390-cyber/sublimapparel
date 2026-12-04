@@ -48,7 +48,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — cotton doesn't accept sublimation dye" },
     ],
     careNotes: ["Machine wash cold with like colors. Tumble dry low. Do not bleach. Iron on reverse side. DTG prints last 50+ wash cycles when washed inside-out."],
-    relatedSlugs: ["organic-cotton-gots", "pima-cotton", "cotton-fleece", "poly-cotton-blend", "cotton-poplin"],
+    relatedSlugs: ["poly-cotton-blend", "microfiber-peach", "single-jersey", "organic-cotton-gots"],
     faq: [
       { q: "What's the minimum order for cotton jersey t-shirts?", a: "50 pieces per style/color/size. For DTG full-color prints, MOQ stays at 50 — no screen setup fee." },
       { q: "Can you do photographic prints on cotton?", a: "Yes. DTG handles unlimited colors, gradients, and photos at 1440 dpi. Send artwork at 300 dpi for best results." },
@@ -99,7 +99,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — cotton doesn't accept sublimation dye" },
     ],
     careNotes: ["Wash inside-out cold. Tumble dry low or hang dry. Do not iron directly on print. Cotton fleece may pill slightly on high-friction areas over time — this is normal and does not affect print durability."],
-    relatedSlugs: ["cotton-jersey", "french-terry", "polar-fleece", "organic-cotton-gots", "poly-cotton-blend"],
+    relatedSlugs: ["french-terry", "polar-fleece", "terry", "fleece-brushed"],
     faq: [
       { q: "What's the difference between 320 gsm and 400 gsm fleece?", a: "320 gsm is our standard hoodie weight — substantial but not heavy. 400 gsm is premium heavyweight — denser yarn, warmer, more structured drape. We recommend 320 for general programs, 400 for premium or oversized fits." },
       { q: "Will DTG prints crack on fleece?", a: "No. DTG ink bonds inside cotton fibers. After 50+ wash cycles, prints on our fleece remain soft and intact, with no cracking or peeling." },
@@ -148,7 +148,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — cotton doesn't accept sublimation dye" },
     ],
     careNotes: ["Machine wash warm. Iron on cotton setting while slightly damp. For easy-care finishes, use cotton-poly blend. Dry cleanable for dress shirt programs."],
-    relatedSlugs: ["cotton-twill", "cotton-oxford", "cotton-jersey", "linen-cotton-blend", "chambray"],
+    relatedSlugs: ["cotton-twill", "cotton-oxford", "cotton-canvas", "chambray"],
     faq: [
       { q: "Can poplin be used for dress shirts?", a: "Yes — it's the most common dress shirt fabric. We supply 60x60 to 80x80 yarn count poplin for retail-grade dress shirt programs." },
       { q: "Is your poplin pre-shrunk?", a: "Yes, sanforized to ≤2% residual shrinkage. Garments will hold size after standard home washing." },
@@ -197,7 +197,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — cotton doesn't accept sublimation dye" },
     ],
     careNotes: ["Machine wash warm. Tumble dry low. Iron on cotton setting. For workwear uniforms, industrial laundering safe up to 75°C with colorfast dyes."],
-    relatedSlugs: ["cotton-canvas", "cotton-poplin", "poly-cotton-blend", "denim", "chambray"],
+    relatedSlugs: ["cotton-poplin", "cotton-oxford", "denim", "corduroy"],
     faq: [
       { q: "What's the difference between twill and denim?", a: "Denim is a specific type of twill — usually 3/1 with indigo warp and white weft. Twill is the broader category. Our twill comes in solid colors and patterns; denim is yarn-dyed blue/black." },
       { q: "Is your twill pre-shrunk?", a: "Yes, sanforized to ≤3% residual shrinkage. Garments hold size after standard home washing." },
@@ -246,7 +246,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — cotton doesn't accept sublimation dye" },
     ],
     careNotes: ["Machine wash cold or hand wash. Hang dry for longest life. Iron on high heat while damp. Canvas softens with washing but does not lose structure."],
-    relatedSlugs: ["cotton-twill", "denim", "cotton-oxford", "poly-cotton-blend", "cotton-poplin"],
+    relatedSlugs: ["pongee", "lace", "linen-cotton-blend", "wool-flannel"],
     faq: [
       { q: "Can you do water-resistant canvas?", a: "Yes — we apply DWR (durable water repellent) coating or wax finish to canvas for water-resistant performance. Adds 7-10 days to lead time." },
       { q: "Is canvas pre-shrunk?", a: "Unwashed canvas will shrink 8-10% on first wash. We offer pre-shrunk (sanforized) canvas for cut-and-sew apparel, and washed canvas (already softened) for premium programs." },
@@ -295,7 +295,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — cotton doesn't accept sublimation dye" },
     ],
     careNotes: ["Machine wash warm. Tumble dry low. Iron on cotton setting. Oxford softens significantly with washing — a feature, not a flaw."],
-    relatedSlugs: ["cotton-poplin", "cotton-twill", "chambray", "poly-cotton-blend", "cotton-canvas"],
+    relatedSlugs: ["cotton-poplin", "cotton-twill", "cotton-canvas", "chambray"],
     faq: [
       { q: "Is oxford a good choice for school uniforms?", a: "Yes — it's the most common school uniform fabric worldwide. Durable, easy-care, hides wear, takes embroidery and screen print cleanly." },
       { q: "What's the difference between oxford and chambray?", a: "Oxford is a basket weave in solid colors or yarn-dyed patterns. Chambray is a plain weave with colored warp and white weft, giving a denim-like appearance with a lighter, smoother hand." },
@@ -344,7 +344,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — cotton doesn't accept sublimation dye" },
     ],
     careNotes: ["Machine wash cold with like colors. Tumble dry low. Iron on cotton setting. Pima cotton resists pilling and holds shape better than regular cotton over time."],
-    relatedSlugs: ["cotton-jersey", "organic-cotton-gots", "cotton-poplin", "modal", "cotton-fleece"],
+    relatedSlugs: ["organic-cotton-gots", "cotton-jersey", "cotton-tshirt", "bamboo"],
     faq: [
       { q: "Is Pima cotton worth the price premium?", a: "For premium retail brands and gift programs, yes. The hand feel is noticeably softer, pilling is significantly reduced, and the fabric holds its appearance over years of washing." },
       { q: "What's the MOQ for Pima cotton t-shirts?", a: "Same as our other cotton programs — 50 pieces per style/color/size. The fabric MOQ is 500 kg per order." },
@@ -393,7 +393,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — cotton doesn't accept sublimation dye" },
     ],
     careNotes: ["Machine wash cold with mild detergent. Tumble dry low or hang dry. Iron on cotton setting. GOTS dyes are colorfast but benefit from gentle care."],
-    relatedSlugs: ["pima-cotton", "cotton-jersey", "cotton-fleece", "modal", "tencel-lyocell"],
+    relatedSlugs: ["pima-cotton", "cotton-tshirt", "cotton-jersey", "linen"],
     faq: [
       { q: "What's the price premium for GOTS organic cotton?", a: "Typically 20-40% over conventional cotton, depending on order size and GOTS requirements (inks, labels, chain of custody documentation)." },
       { q: "Can you supply GOTS certification documents?", a: "Yes — we provide GOTS transaction certificates, scope certificates, and full chain-of-custody documentation for every order." },
@@ -442,7 +442,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — natural fibers don't accept sublimation dye" },
     ],
     careNotes: ["Machine wash cold or hand wash. Hang dry. Iron on high heat while damp. Linen softens with washing and develops character. Dry cleanable."],
-    relatedSlugs: ["linen-cotton-blend", "cotton-poplin", "cotton-oxford", "cotton-jersey", "tencel-lyocell"],
+    relatedSlugs: ["linen-cotton-blend", "cotton-canvas", "silk-chiffon", "bamboo"],
     faq: [
       { q: "Does linen shrink a lot?", a: "Untreated linen can shrink 5-10% on first wash. We supply pre-washed (garment-washed or stone-washed) linen that has ≤3% residual shrinkage." },
       { q: "Can you do linen-cotton blends?", a: "Yes — 55/45, 60/40, and 70/30 linen-cotton blends are all common. The blend reduces wrinkling and improves drape." },
@@ -491,7 +491,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — natural fibers don't accept sublimation dye" },
     ],
     careNotes: ["Machine wash cold. Hang dry. Iron on medium heat while damp. Less wrinkling than pure linen but still benefits from prompt removal from dryer."],
-    relatedSlugs: ["linen", "cotton-poplin", "cotton-oxford", "cotton-twill", "chambray"],
+    relatedSlugs: ["linen", "cotton-canvas", "cotton-jersey", "bamboo"],
     faq: [
       { q: "Is the blend as breathable as pure linen?", a: "About 80% as breathable — still much more than cotton alone. The cotton component adds comfort and reduces wrinkling." },
       { q: "What's the price difference from pure linen?", a: "Linen-cotton is typically 30-40% cheaper than pure linen, while looking and feeling very similar." },
@@ -540,7 +540,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — natural fibers don't accept sublimation dye" },
     ],
     careNotes: ["Dry clean recommended. Hand wash cold with silk-specific detergent if needed. Do not wring. Hang dry away from direct sunlight. Iron on low heat with pressing cloth."],
-    relatedSlugs: ["silk-chiffon", "modal", "tencel-lyocell", "linen", "linen-cotton-blend"],
+    relatedSlugs: ["silk-chiffon", "satin-polyester", "stretch-lace", "lurex"],
     faq: [
       { q: "What is momme weight?", a: "Momme (mm) is the standard unit for silk weight — 1 momme = 4.34 gsm. Our 90-120 gsm silk is 19-28 momme, the standard range for apparel silk. Heavier silks (30+ momme) are used for bedding." },
       { q: "Can you do custom prints on silk scarves?", a: "Yes — custom digital printing on silk scarves (90x90 cm standard) is one of our specialties. 50-piece MOQ, 30-day lead time." },
@@ -588,7 +588,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — natural fibers don't accept sublimation dye" },
     ],
     careNotes: ["Hand wash cold with silk detergent. Do not wring. Hang dry. Iron on low heat with pressing cloth. Dry clean recommended for structured garments."],
-    relatedSlugs: ["silk-charmeuse", "modal", "tencel-lyocell", "linen", "polyester-satin"],
+    relatedSlugs: ["silk-charmeuse", "polyester-satin-chiffon", "linen", "polyester-jersey"],
     faq: [
       { q: "Can you do custom printed silk chiffon scarves?", a: "Yes — digital printing on rolled silk chiffon (90x90 cm, 110x110 cm, custom sizes) is one of our specialties. 50-piece MOQ, 30-day lead time." },
       { q: "What's the most popular chiffon weight?", a: "8 momme (35 gsm) is the standard sheer, 12 momme (50 gsm) is mid-weight, 16 momme (70 gsm) is heavier. Most scarves use 8-10 momme." },
@@ -637,7 +637,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — wool doesn't accept sublimation dye" },
     ],
     careNotes: ["Dry clean recommended. Brush with a soft garment brush after wearing to remove lint. Hang on wide hangers. Steam to remove wrinkles; do not press directly."],
-    relatedSlugs: ["merino-wool", "wool-felt", "cotton-twill", "cotton-canvas", "denim"],
+    relatedSlugs: ["merino-wool", "wool-felt", "cotton-twill", "cotton-canvas"],
     faq: [
       { q: "What's the difference between flannel and tweed?", a: "Flannel is the finishing process (brushing the surface). Tweed is a specific look — usually a wool fabric with colored slubs in the yarn, in earth tones, with a heritage feel. Tweed can be flannel-finished, but flannel is broader than tweed." },
       { q: "Do you supply pure wool or blends?", a: "Both — 100% wool, wool-polyester (80/20, 70/30, 60/40), wool-cashmere (90/10, 80/20). Pure wool is most expensive but most luxurious." },
@@ -685,7 +685,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — wool doesn't accept sublimation dye" },
     ],
     careNotes: ["Machine wash cold on wool cycle or hand wash. Use wool-specific detergent. Lay flat to dry. Do not tumble dry. Merino is naturally odor resistant and can be worn multiple times between washes."],
-    relatedSlugs: ["wool-flannel", "wool-felt", "modal", "tencel-lyocell", "cotton-jersey"],
+    relatedSlugs: ["wool-felt", "wool-flannel", "acrylic", "cotton-jersey"],
     faq: [
       { q: "What's the difference between merino and regular wool?", a: "Merino wool comes from merino sheep and has much finer fibers (18-24 micron vs 25-35 micron). Finer fibers mean softer hand, less itch, and more comfort against the skin. Merino is also more expensive." },
       { q: "Is your merino mulesing-free?", a: "Yes — we source only mulesing-free merino from certified farms in Australia, New Zealand, and South Africa." },
@@ -733,7 +733,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — wool doesn't accept sublimation dye" },
     ],
     careNotes: ["Brush with a soft hat brush. Spot clean with damp cloth. For hats, store on a hat form to maintain shape. Do not machine wash."],
-    relatedSlugs: ["wool-flannel", "merino-wool", "cotton-canvas", "leather", "pu-leather"],
+    relatedSlugs: ["merino-wool", "wool-flannel", "acrylic", "suede"],
     faq: [
       { q: "What's the best felt weight for hats?", a: "For fedoras and structured caps, 350-450 gsm is the standard. For lighter summer hats, 250-350 gsm. For top hats and theatrical millinery, 500+ gsm." },
       { q: "Can you do custom felt colors?", a: "Yes — we dye wool felt in any Pantone color for 500+ kg orders. 45-day lead time for custom dye programs." },
@@ -782,7 +782,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — cellulose doesn't accept sublimation dye effectively" },
     ],
     careNotes: ["Machine wash cold with like colors. Tumble dry low. Iron on low heat. Modal is more dimensionally stable than cotton and resists shrinkage."],
-    relatedSlugs: ["tencel-lyocell", "cotton-jersey", "pima-cotton", "bamboo", "silk-charmeuse"],
+    relatedSlugs: ["bamboo", "tencel-lyocell", "cotton-jersey", "cotton-tshirt"],
     faq: [
       { q: "Is modal natural or synthetic?", a: "Modal is semi-synthetic — it's made from natural beechwood cellulose but processed into a fiber through a chemical process. It's often grouped with rayon and viscose as 'regenerated cellulose' fibers." },
       { q: "Is modal eco-friendly?", a: "Modal production uses a closed-loop solvent process that recovers and reuses 95%+ of the solvent. Beech trees are a renewable resource. Lenzing (the main modal producer) has FSC certification for their wood sources." },
@@ -831,7 +831,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — cellulose doesn't accept sublimation dye effectively" },
     ],
     careNotes: ["Machine wash cold on gentle cycle. Tumble dry low or hang dry. Iron on low heat. Tencel can develop surface fibrillation with aggressive washing — use gentle cycles."],
-    relatedSlugs: ["modal", "cotton-jersey", "pima-cotton", "bamboo", "silk-charmeuse"],
+    relatedSlugs: ["modal", "bamboo", "cotton-jersey", "linen"],
     faq: [
       { q: "Is Tencel the same as lyocell?", a: "Yes — Tencel is the Lenzing brand name for lyocell fiber. Generic lyocell from other manufacturers is the same chemistry but may not have the same quality consistency or sustainability certification." },
       { q: "Is Tencel eco-friendly?", a: "Yes — Tencel is one of the most eco-friendly manufactured fibers. Closed-loop process recovers 99%+ of solvent, wood comes from FSC-certified sustainable forests, fiber is biodegradable." },
@@ -880,7 +880,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — cellulose doesn't accept sublimation dye effectively" },
     ],
     careNotes: ["Machine wash cold on gentle cycle. Tumble dry low. Iron on low heat. Bamboo can develop surface fibrillation with aggressive washing — use gentle cycles."],
-    relatedSlugs: ["modal", "tencel-lyocell", "cotton-jersey", "pima-cotton", "merino-wool"],
+    relatedSlugs: ["modal", "tencel-lyocell", "pima-cotton", "organic-cotton-gots"],
     faq: [
       { q: "Is bamboo fabric really eco-friendly?", a: "Bamboo viscose production uses a chemical process similar to viscose rayon — less eco-friendly than Tencel's closed-loop process, but better than cotton in terms of water and pesticide use. The bamboo plant itself is fast-growing and doesn't need pesticides." },
       { q: "Is bamboo naturally antibacterial?", a: "Yes — the bamboo plant contains 'bamboo kun', an antimicrobial agent that persists in the fiber through processing. This gives bamboo fabric natural odor resistance that survives many wash cycles." },
@@ -929,7 +929,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — cotton doesn't accept sublimation dye" },
     ],
     careNotes: ["Wash inside-out cold. Tumble dry low or hang dry. Indigo will bleed for the first few washes — wash separately or with similar colors. Do not over-dry."],
-    relatedSlugs: ["cotton-twill", "cotton-canvas", "chambray", "corduroy", "cotton-poplin"],
+    relatedSlugs: ["cotton-twill", "corduroy", "cotton-oxford", "chambray"],
     faq: [
       { q: "Do you do selvedge denim?", a: "Yes — Japanese-style selvedge denim woven on traditional shuttle looms is available for 1000+ meter orders. 60-day lead time." },
       { q: "Can you do black denim?", a: "Yes — sulfur-dyed black denim (which fades to gray) and pigment-dyed black denim (which doesn't fade) are both available." },
@@ -977,7 +977,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — cotton doesn't accept sublimation dye" },
     ],
     careNotes: ["Wash inside-out cold. Tumble dry low. Iron on reverse side with pressing cloth. The pile can be restored by brushing with a soft brush after washing."],
-    relatedSlugs: ["denim", "cotton-canvas", "cotton-twill", "velvet", "cotton-poplin"],
+    relatedSlugs: ["cotton-twill", "cotton-canvas", "denim", "velvet"],
     faq: [
       { q: "What's the most popular wale for pants?", a: "8 wale (8 ribs per inch) is the most popular for classic 5-pocket pants. 11 wale for slimmer cuts. 4-5 wale for rugged/heritage styles." },
       { q: "Can you do stretch corduroy?", a: "Yes — 97/3 and 95/5 cotton-spandex corduroy is available for fitted cuts. 60-day lead time for custom runs." },
@@ -1026,7 +1026,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "Not applicable — cotton doesn't accept sublimation dye" },
     ],
     careNotes: ["Machine wash cold. Tumble dry low. Iron on cotton setting. Chambray softens with washing — a feature, not a flaw."],
-    relatedSlugs: ["cotton-poplin", "cotton-oxford", "denim", "cotton-twill", "linen-cotton-blend"],
+    relatedSlugs: ["cotton-poplin", "cotton-oxford", "denim", "cotton-canvas"],
     faq: [
       { q: "Is chambray appropriate for workwear?", a: "Yes — it's lighter than denim but more substantial than poplin, making it perfect for hospitality uniforms, casual office wear, and any program that wants a relaxed but professional look." },
       { q: "Can you do stretch chambray?", a: "Yes — 97/3 cotton-spandex chambray is available for fitted shirts. 45-day lead time for custom runs." },
@@ -1074,7 +1074,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "dtg", rating: 2, note: "Difficult on pile fabric" },
     ],
     careNotes: ["Dry clean recommended for silk/viscose velvet. Polyester velvet can be machine washed cold on gentle cycle. Do not iron directly — use steam or iron on reverse side."],
-    relatedSlugs: ["velour", "polyester-satin", "silk-charmeuse", "corduroy", "wool-felt"],
+    relatedSlugs: ["velour", "pu-leather", "corduroy", "suede"],
     faq: [
       { q: "Can you do custom sublimation prints on velvet?", a: "Yes — polyester velvet is one of our specialties. Custom digital prints on velvet scarves, kimonos, and apparel panels. 100-piece MOQ, 30-day lead time." },
       { q: "What's the difference between velvet and velour?", a: "Velvet is woven, velour is knit. Velvet has a denser, more lustrous pile. Velour is softer and stretchier. Both are cut-pile fabrics but behave differently in cut-and-sew." },
@@ -1122,7 +1122,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "dtg", rating: 2, note: "Difficult on pile fabric" },
     ],
     careNotes: ["Faux suede: machine wash cold, tumble dry low. Genuine suede: professional leather clean only. Brush with a suede brush to maintain nap."],
-    relatedSlugs: ["velvet", "velour", "polyester-satin", "wool-felt", "pu-leather"],
+    relatedSlugs: ["pu-leather", "velvet", "velour", "wool-felt"],
     faq: [
       { q: "Can you do custom sublimation prints on faux suede?", a: "Yes — custom digital prints on faux suede apparel (bomber jackets, shirt-jacs, bags) is one of our specialties. 100-piece MOQ, 30-day lead time." },
       { q: "What's the difference between suede and nubuck?", a: "Both are napped leathers, but the nap direction is different. Suede is buffed on the underside (flesh side) of the split. Nubuck is buffed on the outside (grain side) of the full grain, giving a finer, more velvety surface." },
@@ -1171,7 +1171,7 @@ const extraFabricTypes: Fabric[] = [
       { process: "sublimation", rating: 1, note: "PU coating blocks dye transfer" },
     ],
     careNotes: ["Wipe clean with damp cloth. Do not machine wash (can delaminate). Do not iron directly. Store away from direct sunlight to prevent UV degradation."],
-    relatedSlugs: ["suede", "velvet", "polyester-satin", "wool-felt", "cotton-canvas"],
+    relatedSlugs: ["suede", "velvet", "wool-felt", "cotton-canvas"],
     faq: [
       { q: "How long does PU leather last?", a: "Quality PU leather with proper care lasts 3-5 years for apparel, longer for accessories. Lower-grade PU can crack or peel in 1-2 years. Our stock is mid-to-high grade, designed for 3+ year apparel use." },
       { q: "Is PU leather eco-friendly?", a: "PU leather is vegan (no animal products) but not biodegradable. Newer bio-based PU options (using plant-derived polyols) are more sustainable. We can supply these on request for premium programs." },

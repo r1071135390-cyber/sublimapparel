@@ -529,6 +529,17 @@ export default function RaceShirtsPage() {
               same production line — deadline-locked delivery for every race distance.
             </p>
             <p className="mt-3 text-base text-black/70">
+              Teams that need full sublimated racing kits with printed sponsor
+              panels, rider names and sponsor marks can start from our{" "}
+              <Link
+                href="/products/racing/"
+                className="font-bold text-black underline"
+              >
+                racing kit catalogue
+              </Link>
+              .
+            </p>
+            <p className="mt-3 text-base text-black/70">
               Every format starts from the same production line. Browse our{" "}
               <Link href="/products/running-shirts/" className="font-bold text-black underline">
                 custom running shirts

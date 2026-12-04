@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { JsonLd } from "@/components/json-ld";
 import { buildBreadcrumbJsonLd, buildFaqPageNode } from "@/lib/breadcrumb";
 import { SearchClient } from "@/components/search-client";
-import { Search, FileText } from "lucide-react";
+import { Search, FileText, ChevronRight } from "lucide-react";
 
 // 2026-09-11 (R25-C): dedicated /search/ landing page. The root
 // WebSite schema has a SearchAction that points here, so:
@@ -122,6 +123,97 @@ const searchFaqItems = [
   },
 ];
 
+// 2026-12-04 (R147): the browse shortcuts that sit under the search
+// box. They exist for two reasons: they give the indexable /search/ page
+// enough crawlable body text and internal links to stop reading as a
+// near-empty shell, and they let a buyer who does not know what to type
+// jump straight into the catalogue.
+const BROWSE_SHORTCUTS = [
+  {
+    href: "/products/",
+    label: "All products",
+    desc: "The full apparel catalogue",
+  },
+  {
+    href: "/fabric/",
+    label: "Fabric library",
+    desc: "60+ fabrics with weight and hand feel",
+  },
+  {
+    href: "/technique/",
+    label: "Print techniques",
+    desc: "20 decoration and printing methods",
+  },
+  {
+    href: "/cases/",
+    label: "Case studies",
+    desc: "Real projects across 12 industries",
+  },
+  {
+    href: "/blog/",
+    label: "Journal",
+    desc: "Buying guides and production explainers",
+  },
+  {
+    href: "/shipping/",
+    label: "Shipping terms",
+    desc: "DDP, FOB and lead times",
+  },
+  {
+    href: "/products/all/",
+    label: "Browse with filters",
+    desc: "Filter by garment, sport and use case",
+  },
+  {
+    href: "/get-a-quote/",
+    label: "Get a quote",
+    desc: "Send artwork, reply within one business day",
+  },
+  {
+    href: "/about/factory/",
+    label: "Our factory",
+    desc: "Yiwu plant, production floor and QC",
+  },
+  {
+    href: "/shipping/us-warehouse/",
+    label: "US warehouse",
+    desc: "Buffer stock and 2-3 day domestic shipping",
+  },
+  {
+    href: "/compare/ddp-vs-fob/",
+    label: "DDP vs FOB",
+    desc: "Which incoterm suits your order",
+  },
+  {
+    href: "/samples/",
+    label: "Sample program",
+    desc: "What a sample run includes and costs",
+  },
+];
+
+// 2026-12-04 (R147): the search tips block explains what the index
+// actually contains. It doubles as an explanation for buyers who get
+// no results, and it gives the page enough body text to stop reading
+// as a thin shell to crawlers.
+const SEARCH_TIPS = [
+  {
+    title: "Search by product type when you know the garment",
+    body: "Product names, garment categories and sport tags are all indexed, so a query like \"cycling jersey\", \"basketball jersey\" or \"cropped hoodie\" lands you on the product page directly. If you are ordering for a team rather than yourself, searching the sport name gives you the full coordinated kit options in one place, including the matching shorts, base layers and warm-up jackets.",
+  },
+  {
+    title: "Search by fabric when the print method is already decided",
+    body: "Every fabric in the library is indexed by composition, weight in grams per square metre, width, hand feel and recommended use. If you already know you want polyester, searching \"220gsm polyester\" or \"rPET interlock\" takes you straight to the spec sheet, the print compatibility notes and the care instructions for that cloth.",
+  },
+  {
+    title: "Search by technique when you are comparing processes",
+    body: "The twenty print and decoration methods are indexed with their cost, minimum order, colour limits and best substrates. Queries like \"DTF vs sublimation\", \"embroidery on fleece\" or \"applique on nylon\" pull the relevant technique page, which carries a side-by-side comparison table against the other methods.",
+  },
+  {
+    title: "Search the journal when you need the reasoning, not the product",
+    body: "The journal is indexed by title, excerpt, body text and tag, so buying questions have a written answer: how to prepare artwork, how to write a tech pack, what actually happens during a sample round, how to wash sublimated apparel, and what DDP shipping changes about your landed cost.",
+  },
+];
+
 export default function SearchPage() {
   // 2026-09-14 (R64 follow-up): the page is now fully static. The
   // previous version did `await searchParams` to extract `initialQuery`
@@ -203,6 +295,114 @@ export default function SearchPage() {
           >
             <SearchClient />
           </Suspense>
+        </section>
+
+        {/* 2026-12-04 (R147): browse shortcuts. Without them the indexable
+            /search/ page shipped ~77 words of body text because every
+            result is rendered client-side, which reads to Google as a
+            near-empty shell. These six links give the page crawlable
+            anchor text and a clear path into the catalogue. */}
+        <section className="border-t-2 border-[#0a0a0a] bg-[#faf9f6]">
+          <div className="mx-auto max-w-5xl px-4 py-14 md:px-8 md:py-20">
+            <p className="mb-2 text-xs font-mono uppercase tracking-widest text-[#cc3d00]">
+              [ browse instead ]
+            </p>
+            <h2 className="max-w-3xl text-2xl font-black leading-tight tracking-tight md:text-4xl">
+              Or skip the search box and jump straight to a section.
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#0a0a0a]/70">
+              The search index covers products, fabric types, print techniques, journal
+              articles, case studies and top-level pages. If you already know what you
+              need, the section links below get you there in one click.
+            </p>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {BROWSE_SHORTCUTS.map((s) => (
+                <Link
+                  key={s.href}
+                  href={s.href}
+                  className="group flex items-center justify-between gap-3 border-2 border-[#0a0a0a] bg-white p-5 transition-colors hover:bg-[#0a0a0a] hover:text-[#faf9f6]"
+                >
+                  <span>
+                    <span className="block text-base font-bold">{s.label}</span>
+                    <span className="mt-1 block text-sm text-[#6b6b6b] group-hover:text-[#a0a0a0]">
+                      {s.desc}
+                    </span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-[#cc3d00]" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 2026-12-04 (R147): search tips. Explains what the index holds
+            so a buyer with no results knows which wording to try next,
+            and it carries the keywords that a search-results page has
+            no other natural place to place. */}
+        <section className="border-t-2 border-[#0a0a0a] bg-[#faf9f6]">
+          <div className="mx-auto max-w-5xl px-4 py-14 md:px-8 md:py-20">
+            <p className="mb-2 text-xs font-mono uppercase tracking-widest text-[#cc3d00]">
+              [ how to search ]
+            </p>
+            <h2 className="max-w-3xl text-2xl font-black leading-tight tracking-tight md:text-4xl">
+              Four ways to get a better result set.
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#0a0a0a]/70">
+              The index covers every product, fabric, technique, case study and
+              journal article on this site. What you type decides which part of
+              it you reach.
+            </p>
+            <div className="mt-10 grid gap-8 md:grid-cols-2">
+              {SEARCH_TIPS.map((tip) => (
+                <div key={tip.title}>
+                  <h3 className="text-lg font-bold leading-snug tracking-tight">
+                    {tip.title}
+                  </h3>
+                  <p className="mt-3 text-base leading-relaxed text-[#0a0a0a]/75">
+                    {tip.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 2026-12-04 (R147): visible FAQ. The page already emitted a
+            FAQPage node with these six questions, but the answers were
+            never rendered on the page itself. Google requires FAQPage
+            structured data to match visible content, so the schema alone
+            was a mismatch. Rendering the same six answers fixes that and
+            gives the page real body text. */}
+        <section className="border-t-2 border-[#0a0a0a] bg-white">
+          <div className="mx-auto max-w-5xl px-4 py-14 md:px-8 md:py-20">
+            <p className="mb-2 text-xs font-mono uppercase tracking-widest text-[#cc3d00]">
+              [ search faq ]
+            </p>
+            <h2 className="max-w-3xl text-2xl font-black leading-tight tracking-tight md:text-4xl">
+              How the SublimApparel search works.
+            </h2>
+            <div className="mt-8 space-y-3">
+              {searchFaqItems.map((f) => (
+                <details
+                  key={f.q}
+                  className="group border-2 border-[#0a0a0a] bg-[#faf9f6] p-5 md:p-6"
+                >
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-bold leading-snug text-[#0a0a0a] md:text-lg">
+                    <span>{f.q}</span>
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 shrink-0 text-[#cc3d00] transition-transform group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-4 border-t-2 border-[#0a0a0a]/10 pt-4 text-base leading-relaxed text-[#0a0a0a]/80">
+                    {f.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
         </section>
       </main>
     </>

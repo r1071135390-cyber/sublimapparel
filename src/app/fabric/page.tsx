@@ -339,6 +339,13 @@ export default function FabricPage() {
                 Download CSV
               </a>
               <Link
+                href="/tag/"
+                className="inline-flex items-center gap-2 border-2 border-black bg-white px-4 py-3 text-sm font-black uppercase tracking-widest text-black transition-all hover:bg-black hover:text-white"
+              >
+                Browse all tags
+                <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+              </Link>
+              <Link
                 href="/get-a-quote/"
                 className="inline-flex items-center gap-2 bg-[#ff4d00] px-4 py-3 text-sm font-black uppercase tracking-widest text-black transition-all hover:bg-black"
               >

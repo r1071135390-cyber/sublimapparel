@@ -566,6 +566,12 @@ export default function TechniquePage() {
               Get a Quote →
             </Link>
             <Link
+              href="/tag/"
+              className="inline-flex items-center justify-center gap-2 border-2 border-white bg-white/5 px-6 py-3 text-sm font-bold uppercase tracking-wide text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-black md:px-8 md:py-4 md:text-base"
+            >
+              Browse all tags
+            </Link>
+            <Link
               href="#all-techniques"
               className="inline-flex items-center justify-center gap-2 border-2 border-white bg-white/5 px-6 py-3 text-sm font-bold uppercase tracking-wide text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-black md:px-8 md:py-4 md:text-base"
             >

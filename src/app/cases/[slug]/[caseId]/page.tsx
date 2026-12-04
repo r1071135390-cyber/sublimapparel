@@ -13,8 +13,9 @@ import {
   computeAggregateRating,
   toSchemaReview,
 } from "@/lib/reviews";
-import { buildHowToNode } from "@/lib/breadcrumb";
+import { buildHowToNode, buildFaqPageNode } from "@/lib/breadcrumb";
 import { clampDescription } from "@/lib/seo-utils";
+import { caseFaq } from "@/lib/case-faq";
 
 /**
  * 2026-09-12 (R50): extract the delivery region from a case study
@@ -162,6 +163,15 @@ export default async function CaseDetailPage({ params }: Props) {
   const breadcrumbId = `${caseUrl}#breadcrumb`;
   const serviceId = `${caseUrl}#service-reviews`;
   const articleId = `${caseUrl}#article`;
+  // 2026-12-04 (R147): per-case buyer FAQ. Seven case detail pages were
+  // still under the ~700-word content floor after the R146 narrative
+  // expansion (606-651 words). These answers are written from each case's
+  // own summary / decisions / results in src/lib/cases.ts, so they add
+  // buyer-relevant depth rather than filler, and they let the page emit a
+  // FAQPage node for People Also Ask coverage.
+  const faqItems = caseFaq[c.id] ?? [];
+  const faqId = `${caseUrl}#faq`;
+  const webpageId = `${caseUrl}#webpage`;
   // 2026-09-12 (R50): add HowTo as a 4th sibling node on every case
   // study detail page. The case summary is a single paragraph, not
   // a step-by-step, but the underlying production flow is universal
@@ -302,6 +312,12 @@ export default async function CaseDetailPage({ params }: Props) {
       // #organization so Google can trace the steps back to the
       // case study that hosts them.
       howToNode,
+      // 5 · FAQPage (R147) — per-case buyer FAQ. Emitted only when the
+      // case has FAQ copy so a case without it does not ship an empty
+      // FAQPage node.
+      ...(faqItems.length > 0
+        ? [buildFaqPageNode(faqId, webpageId, faqItems)]
+        : []),
     ],
   };
 
@@ -526,6 +542,42 @@ export default async function CaseDetailPage({ params }: Props) {
                 </div>
               ))}
             </dl>
+          </div>
+        </section>
+      )}
+
+      {/* 2026-12-04 (R147): per-case buyer FAQ. Rendered only when the
+          case has FAQ copy, so a case without it keeps the page focused. */}
+      {faqItems.length > 0 && (
+        <section className="border-b-2 border-black bg-[#faf9f6]">
+          <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-black/70">
+              Buyer questions
+            </p>
+            <h2 className="mb-10 text-2xl font-black uppercase leading-none tracking-tight md:text-3xl">
+              Questions we were asked on this project
+            </h2>
+            <div className="space-y-4">
+              {faqItems.map((f, i) => (
+                <details
+                  key={i}
+                  className="group border-2 border-black bg-white p-5 md:p-6"
+                >
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-bold leading-snug text-black md:text-lg">
+                    <span>{f.q}</span>
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 shrink-0 text-[#cc3d00] transition-transform group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-4 border-t-2 border-black/10 pt-4 text-base leading-relaxed text-black/80">
+                    {f.a}
+                  </p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
       )}

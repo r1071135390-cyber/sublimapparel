@@ -478,7 +478,17 @@ export const blogPosts: BlogPost[] = [
     author:"SublimApparel Team",
     coverImage:"/factory-floor.webp",
     coverAlt:"Row of sublimation printers in our Yiwu factory",
-    tags: ["factory tour","Yiwu","manufacturing","behind the scenes"],
+    // 2026-12-04 (R147): the four original tags ("factory tour", "Yiwu",
+    // "manufacturing", "behind the scenes") matched no other post in the
+    // catalogue, so getRelatedPosts() never surfaced this post on any
+    // other journal page and it was the only indexable page left with
+    // fewer than 3 inbound links. These extra tags are all literally true
+    // of the article (it covers the Yiwu plant, the sublimation print hall,
+    // the QC station, polyester and blended fabric stock, and B2B buyer
+    // visits) and let the post attach to the related-post lists of the
+    // sourcing, quality, fabric and process articles it genuinely belongs
+    // next to.
+    tags: ["factory tour","Yiwu","manufacturing","behind the scenes","yiwu factory","sublimation","polyester","quality control","b2b"],
     metaTitle: "Inside Our Yiwu Factory: 2,000m² Tour | SublimApparel",
     metaDescription:
 "Tour our 2,000 m² Yiwu sublimation apparel factory: printers, embroidery lines, QC process and 200+ skilled workers. Photos, video and what to expect.",
@@ -4020,10 +4030,18 @@ export const getFeaturedPost = (): BlogPost | undefined =>
 export const getRelatedPosts = (slug: string, limit = 3): BlogPost[] => {
   const current = getPostBySlug(slug);
   if (!current) return [];
+  const currentTags = new Set(current.tags.map((t) => t.toLowerCase()));
   return blogPosts
     .filter((p) => p.slug !== slug)
     .sort((a, b) => {
-      // Same category first
+      // Shared tags matter most, then same category, then recency.
+      const score = (p: BlogPost): number => {
+        const shared = p.tags.filter((t) => currentTags.has(t.toLowerCase())).length;
+        return shared * 10 + (p.category === current.category ? 5 : 0);
+      };
+      const aScore = score(a);
+      const bScore = score(b);
+      if (aScore !== bScore) return bScore - aScore;
       const aSame = a.category === current.category ? 0 : 1;
       const bSame = b.category === current.category ? 0 : 1;
       if (aSame !== bSame) return aSame - bSame;

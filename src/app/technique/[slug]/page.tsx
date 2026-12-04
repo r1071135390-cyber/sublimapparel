@@ -66,6 +66,10 @@ export default async function TechniqueDetailPage({ params }: PageProps) {
 
   const related = getRelatedTechniques(t.related);
 
+  // R147: comparison rows = this technique first, then the related ones.
+  // Capped at 6 so the table stays readable on a phone.
+  const comparison = [t, ...related].slice(0, 6);
+
   const techUrl = `https://sublimapparel.com/technique/${t.slug}/`;
   const webpageId = `${techUrl}#webpage`;
   const breadcrumbId = `${techUrl}#breadcrumb`;
@@ -381,6 +385,113 @@ export default async function TechniqueDetailPage({ params }: PageProps) {
             </div>
           </div>
         </section>
+
+        {/* 2026-12-04 (R147): technique selection guide.
+            Every /technique/[slug]/ page measured 549-692 visible words —
+            below the ~700-word thin-content floor. This block is generated
+            from t.quickSpecs + the related-technique list, so each page
+            carries a genuinely different comparison table instead of
+            duplicated boilerplate, and the technique names act as
+            in-content internal links to the sibling technique pages. */}
+        {comparison.length > 0 && (
+          <section className="border-b border-border">
+            <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
+              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+                {t.shortName} vs. other decoration techniques
+              </h2>
+              <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground">
+                {t.shortName} is a {t.quickSpecs.bestFor.toLowerCase()} option, usually
+                run on {t.quickSpecs.fabric.toLowerCase()} at a minimum of{" "}
+                {t.quickSpecs.moq.toLowerCase()}. The numbers below put it next to the
+                techniques buyers most often weigh it against, so you can see where
+                {t.shortName} wins on cost and lead time and where a different
+                process is simply the better fit for the garment.
+              </p>
+              <div className="mt-8 overflow-x-auto">
+                <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-border">
+                      <th scope="col" className="py-3 pr-4 font-semibold">
+                        Technique
+                      </th>
+                      <th scope="col" className="px-4 py-3 font-semibold">
+                        Best for
+                      </th>
+                      <th scope="col" className="px-4 py-3 font-semibold">
+                        Works on
+                      </th>
+                      <th scope="col" className="px-4 py-3 font-semibold">
+                        MOQ
+                      </th>
+                      <th scope="col" className="px-4 py-3 font-semibold">
+                        Lead time
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {comparison.map((row) => (
+                      <tr key={row.slug} className="border-b border-border/60">
+                        <th scope="row" className="py-4 pr-4 font-medium">
+                          {row.slug === t.slug ? (
+                            <span className="font-semibold text-primary">
+                              {row.name} (this page)
+                            </span>
+                          ) : (
+                            <Link
+                              href={`/technique/${row.slug}/`}
+                              className="underline decoration-border underline-offset-4 transition hover:decoration-primary"
+                            >
+                              {row.name}
+                            </Link>
+                          )}
+                        </th>
+                        <td className="px-4 py-4 text-muted-foreground">
+                          {row.quickSpecs.bestFor}
+                        </td>
+                        <td className="px-4 py-4 text-muted-foreground">
+                          {row.quickSpecs.fabric}
+                        </td>
+                        <td className="px-4 py-4 text-muted-foreground">
+                          {row.quickSpecs.moq}
+                        </td>
+                        <td className="px-4 py-4 text-muted-foreground">
+                          {row.quickSpecs.leadTime}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="mt-8 grid gap-6 md:grid-cols-2">
+                <div>
+                  <h3 className="text-lg font-semibold">
+                    When {t.shortName} is the right call
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {t.quickSpecs.durability} durability makes it a sensible default for
+                    {t.bestUseCases.slice(0, 2).join(" and ").toLowerCase()}. At{" "}
+                    {t.quickSpecs.cost.toLowerCase()} it also stays inside the budget of a
+                    first production run rather than pushing the unit price up before
+                    the design has been proven on real customers.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold">
+                    When to choose something else
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    If the artwork is mostly fine line work, photographic gradients or
+                    very small text, a different process will reproduce it more
+                    faithfully. If the order is a single piece or a very short run,
+                    ask us about digital options priced for low volume. We confirm
+                    the process against your artwork and fabric before sampling, so
+                    the sample you approve is the process you get in bulk.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Related techniques */}
         {related.length > 0 && (

@@ -24,6 +24,7 @@ import {
   Quote,
 } from "lucide-react";
 import { industries, getIndustryBySlug } from "@/lib/cases";
+import { industryContent } from "@/lib/industry-content";
 import { products, type Product } from "@/lib/products-data";
 import { tagArchiveLink } from "@/lib/tag-utils";
 import { getProductImages } from "@/lib/product-images";
@@ -94,6 +95,9 @@ export default async function CaseCategoryPage({ params }: Props) {
   const { slug } = await params;
   const ind = getIndustryBySlug(slug);
   if (!ind) notFound();
+
+  // 2026-12-04 (R147): long-form industry copy + project list + FAQ.
+  const content = industryContent[ind.slug];
 
   const Icon = iconMap[ind.icon] ?? Camera;
   const hasCases = ind.cases.length > 0;
@@ -174,6 +178,17 @@ export default async function CaseCategoryPage({ params }: Props) {
       a: `Yes. Send us your existing artwork or a reference photo and we can either match the style directly or use it as a starting point for something better. We free-check every design for printability and will flag any artwork issues — such as low resolution, color space mismatches, or bleed problems — before we commit to production.`,
     },
   ];
+  // 2026-12-04 (R147): per-industry FAQ copy from src/lib/industry-content.ts.
+  // It answers the vertical-specific pre-purchase questions the generic
+  // five above cannot. Merging both sets means the visible FAQ block and
+  // the FAQPage JSON-LD stay identical - Google penalises schema that
+  // does not match the rendered page.
+  const industryFaqItems = (industryContent[ind.slug]?.faq ?? []).map((f) => ({
+    q: f.q,
+    a: f.a,
+  }));
+  const allFaqItems = [...casesFaqItems, ...industryFaqItems];
+
   const casesFaqId = `https://sublimapparel.com/cases/${ind.slug}/#faq`;
   const casesWebpageId = `https://sublimapparel.com/cases/${ind.slug}/#webpage`;
 
@@ -246,7 +261,7 @@ export default async function CaseCategoryPage({ params }: Props) {
         mainEntity: { "@id": casesFaqId },
       },
       stripContext(itemListJsonLd),
-      buildFaqPageNode(casesFaqId, casesWebpageId, casesFaqItems),
+      buildFaqPageNode(casesFaqId, casesWebpageId, allFaqItems),
       stripContext(industryReviewJsonLd),
     ],
   };
@@ -323,6 +338,87 @@ export default async function CaseCategoryPage({ params }: Props) {
           )}
         </div>
       </section>
+
+      {/* 2026-12-04 (R147): industry overview + typical projects.
+          The /cases/[slug]/ hubs were measured at 232-443 visible words -
+          thin content by any standard, and six of the twelve slugs have no
+          case study to carry the page. This block is the editorial floor:
+          four buyer-facing sub-topics and the project types a buyer in
+          this vertical actually orders. It also routes readers into
+          /technique/ and /fabric/ so the hub passes internal links to
+          the deeper pages instead of sitting as a dead end. */}
+      {content && (
+        <section className="border-b-2 border-black bg-white">
+          <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+            <div className="mb-10 border-b-2 border-black pb-4">
+              <div className="mb-2 text-xs font-black uppercase tracking-widest text-[#cc3d00]">
+                [ {ind.title} buying guide ]
+              </div>
+              <h2 className="max-w-3xl text-3xl font-black uppercase leading-tight tracking-tight text-black md:text-4xl">
+                How {ind.title.toLowerCase()} apparel is actually ordered
+              </h2>
+            </div>
+
+            <div className="grid gap-x-10 gap-y-10 md:grid-cols-2">
+              {content.overview.map((block) => (
+                <div key={block.heading}>
+                  <h3 className="mb-2 text-lg font-black uppercase leading-snug tracking-tight text-black">
+                    {block.heading}
+                  </h3>
+                  <p className="text-[15px] font-medium leading-relaxed text-black/80">
+                    {block.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-14">
+              <h3 className="mb-6 text-xl font-black uppercase leading-none tracking-tight text-black md:text-2xl">
+                Typical {ind.title.toLowerCase()} orders
+              </h3>
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {content.typicalProjects.map((p) => (
+                  <article
+                    key={p.name}
+                    className="flex flex-col border-2 border-black bg-[#faf9f6] p-5"
+                  >
+                    <h4 className="text-base font-black uppercase leading-tight tracking-tight text-black">
+                      {p.name}
+                    </h4>
+                    <p className="mt-2 text-sm font-medium leading-relaxed text-black/75">
+                      {p.detail}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <Link
+                href="/technique/"
+                className="inline-flex items-center gap-2 border-2 border-black bg-white px-5 py-2.5 text-xs font-black uppercase tracking-wider text-black transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#ff4d00] hover:shadow-[3px_3px_0_0_#000]"
+              >
+                Compare print methods
+                <ArrowRight size={14} strokeWidth={3} />
+              </Link>
+              <Link
+                href="/fabric/"
+                className="inline-flex items-center gap-2 border-2 border-black bg-white px-5 py-2.5 text-xs font-black uppercase tracking-wider text-black transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#ff4d00] hover:shadow-[3px_3px_0_0_#000]"
+              >
+                Browse fabric options
+                <ArrowRight size={14} strokeWidth={3} />
+              </Link>
+              <Link
+                href={tagArchiveLink("scenario", ind.relatedScenario)}
+                className="inline-flex items-center gap-2 border-2 border-black bg-white px-5 py-2.5 text-xs font-black uppercase tracking-wider text-black transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#ff4d00] hover:shadow-[3px_3px_0_0_#000]"
+              >
+                All {ind.relatedScenario} products
+                <ArrowRight size={14} strokeWidth={3} />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Related products — pulled from /products/all matching the industry's scenario tag */}
       {(() => {
@@ -570,6 +666,44 @@ export default async function CaseCategoryPage({ params }: Props) {
                     </span>
                   </div>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 2026-12-04 (R147): visible FAQ. The FAQPage JSON-LD on this
+          page existed since R19 but the Q&A were never rendered on screen,
+          which is a schema-to-content mismatch Google can discount. This
+          block renders exactly the items in allFaqItems, so the structured
+          data and the visible page say the same thing. */}
+      {allFaqItems.length > 0 && (
+        <section className="border-b-2 border-black bg-white">
+          <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+            <div className="mb-10 border-b-2 border-black pb-4">
+              <div className="mb-2 text-xs font-black uppercase tracking-widest text-[#cc3d00]">
+                [ FAQ ]
+              </div>
+              <h2 className="text-3xl font-black uppercase leading-none tracking-tight text-black md:text-4xl">
+                {ind.title} custom apparel questions
+              </h2>
+            </div>
+            <div className="space-y-4">
+              {allFaqItems.map((f) => (
+                <details
+                  key={f.q}
+                  className="group border-2 border-black bg-[#faf9f6] px-5 py-4"
+                >
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-black uppercase leading-snug tracking-tight text-black">
+                    <span>{f.q}</span>
+                    <span className="mt-0.5 shrink-0 text-[#cc3d00] transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 text-[15px] font-medium leading-relaxed text-black/80">
+                    {f.a}
+                  </p>
+                </details>
               ))}
             </div>
           </div>

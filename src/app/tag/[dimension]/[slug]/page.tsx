@@ -16,6 +16,7 @@ import {
 } from "@/lib/tag-archive";
 import { KeywordCloud } from "@/components/keyword-cloud";
 import { JsonLd } from "@/components/json-ld";
+import { tagContent } from "@/lib/tag-content";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://sublimapparel.com";
 
@@ -153,6 +154,13 @@ export default async function TagArchivePage({ params }: PageProps) {
   const breadcrumbId = `${tagPageUrl}#breadcrumb`;
   const itemListId = `${tagPageUrl}#itemlist`;
 
+  // 2026-12-04 (R147): long-form copy for the indexable tag archives that
+  // were still under the ~700-word floor. Keyed by the same slug the route
+  // uses, so a tag without an entry simply keeps the shorter page.
+  const content = tagContent[slug];
+  const faqId = `${tagPageUrl}#faq`;
+  const webpageId = `${tagPageUrl}#webpage`;
+
   // 2026-09-12 (R45): merge 3 separate JsonLd calls into a single @graph.
   // Adds proper @id anchoring and entity cross-links to the brand graph.
   // ItemList capped at 20 products per Google carousel rich-result rules.
@@ -198,6 +206,26 @@ export default async function TagArchivePage({ params }: PageProps) {
           xpath: ["/html/body//h1", "/html/body//section[1]//p"],
         },
       },
+      // 4 · FAQPage — only for tags that ship visible FAQ copy, so the
+      // schema never claims questions the page does not show.
+      ...(content && content.faq.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": faqId,
+              url: faqId,
+              name: `${tag.label} sublimation questions`,
+              inLanguage: "en",
+              isPartOf: { "@id": webpageId },
+              about: { "@id": `${SITE_URL}/#organization` },
+              mainEntity: content.faq.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 
@@ -287,6 +315,85 @@ export default async function TagArchivePage({ params }: PageProps) {
             </div>
           </div>
         </section>
+
+        {/* 2026-12-04 (R147): long-form buyer copy for the indexable tag
+            archives that were still under the ~700-word floor. Renders only
+            for tags that have an entry in src/lib/tag-content.ts. */}
+        {content && (
+          <>
+            <section className="border-b border-border bg-background">
+              <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+                <div className="max-w-3xl">
+                  {content.intro.map((block) => (
+                    <div key={block.heading} className="mb-9 last:mb-0">
+                      <h2 className="text-xl sm:text-2xl font-bold tracking-tight mb-3">
+                        {block.heading}
+                      </h2>
+                      <p className="text-[15px] leading-relaxed text-muted-foreground">
+                        {block.body}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-12 rounded-lg border border-border bg-card p-6 sm:p-8">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-5">
+                    {tag.label} order at a glance
+                  </h3>
+                  <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+                    {content.specs.map((spec) => (
+                      <div
+                        key={spec.label}
+                        className="flex flex-col gap-1 border-b border-border pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                      >
+                        <dt className="text-sm font-semibold text-foreground shrink-0">
+                          {spec.label}
+                        </dt>
+                        <dd className="text-sm text-muted-foreground sm:text-right">
+                          {spec.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </div>
+            </section>
+
+            <section className="border-b border-border bg-muted/30">
+              <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+                <div className="max-w-3xl">
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-2">
+                    {tag.label} questions, answered
+                  </h2>
+                  <p className="text-sm text-muted-foreground mb-8">
+                    The questions buyers ask most often before ordering {tag.label.toLowerCase()}.
+                  </p>
+                  <div className="space-y-3">
+                    {content.faq.map((f, i) => (
+                      <details
+                        key={i}
+                        className="group rounded-lg border border-border bg-background p-5"
+                      >
+                        <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-semibold leading-snug text-foreground">
+                          <span>{f.q}</span>
+                          <span
+                            aria-hidden="true"
+                            className="mt-0.5 shrink-0 text-primary transition-transform group-open:rotate-45"
+                          >
+                            +
+                          </span>
+                        </summary>
+                        <p className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-muted-foreground">
+                          {f.a}
+                        </p>
+                      </details>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
 
         {/* Products Grid */}
         <section className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">

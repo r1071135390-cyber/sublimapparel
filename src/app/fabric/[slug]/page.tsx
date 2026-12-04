@@ -61,6 +61,12 @@ const printMethodLabels: Record<string, string> = {
   dtf: "DTF (direct-to-film)",
   "screen-print": "Screen printing",
   embroidery: "Embroidery",
+  applique: "Applique",
+  "uv-print": "UV printing",
+  "discharge-print": "Discharge printing",
+  "heat-transfer": "Heat transfer",
+  "heat-press": "Heat press",
+  "direct-print": "Direct printing",
 };
 
 const printMethodColors: Record<string, string> = {
@@ -284,7 +290,7 @@ export default async function FabricDetailPage(
                 Key characteristics
               </p>
               <ul className="space-y-3">
-                {fabric.characteristics || [].map((c, i) => (
+                {(fabric.characteristics || []).map((c, i) => (
                   <li key={i} className="flex gap-2 text-sm text-[#1a1a1a]">
                     <span className="text-[#cc3d00] font-black flex-shrink-0">→</span>
                     <span>{c}</span>
@@ -294,6 +300,35 @@ export default async function FabricDetailPage(
             </div>
           </div>
         </section>
+
+        {/* FABRIC GUIDE — 2026-12-04 (R147): the 24 fabrics that live in
+            fabric-extra.ts carry four long-form `sections` blocks (heading +
+            body, ~70 words each). They were authored but never rendered, so
+            those 24 pages shipped ~300 words of on-topic copy that never
+            reached the reader or the crawler. Rendering them here lifts those
+            pages from ~520 to ~850 words without inventing new copy. */}
+        {fabric.sections && fabric.sections.length > 0 && (
+          <section className="container mx-auto px-4 md:px-8 pb-16 md:pb-24">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#cc3d00] mb-4">
+              Fabric guide
+            </p>
+            <h2 className="text-3xl md:text-4xl font-black text-black mb-10">
+              Everything you need to know about {fabric.name.toLowerCase()}.
+            </h2>
+            <div className="max-w-3xl space-y-10">
+              {fabric.sections.map((s, i) => (
+                <article key={i}>
+                  <h3 className="text-xl md:text-2xl font-black text-black mb-3">
+                    {s.heading}
+                  </h3>
+                  <p className="text-base md:text-lg text-[#1a1a1a] leading-relaxed">
+                    {s.body}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* PRINT METHODS */}
         <section className="bg-[#0a0a0a] text-white">
@@ -321,6 +356,67 @@ export default async function FabricDetailPage(
                 ? `${fabric.name} is dye-sublimation-friendly, meaning we can print photo-quality all-over graphics edge-to-edge. The print becomes part of the fiber — it won't crack, peel, or fade. For other substrates in your project, we offer DTF and screen-print as fallback options.`
                 : `${fabric.name} takes DTF (direct-to-film) and screen-print cleanly for full-color graphics. We also offer embroidery for premium logos. For other substrates in your project, we can combine ${fabric.name} with sublimation-friendly poly panels in the same garment.`}
             </p>
+
+            {/* 2026-12-04 (R147): sublimationSuitability was authored for the
+                24 fabrics in fabric-extra.ts but only ever reached the
+                JSON-LD additionalProperty block. Surfacing it as visible
+                copy answers the highest-volume question these pages get:
+                "can I sublimation-print on this?" */}
+            {fabric.sublimationSuitability && (
+              <div className="mt-8 max-w-3xl border-l-4 border-[#29b6f6] bg-white/5 px-4 py-3">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#29b6f6] mb-1">
+                  Sublimation suitability
+                </p>
+                <p className="text-sm md:text-base text-white/85 leading-relaxed">
+                  {fabric.sublimationSuitability}
+                </p>
+              </div>
+            )}
+
+            {/* 2026-12-04 (R147): processCompatibility was authored for the
+                same 24 fabrics and also never rendered. It is a
+                per-process rating table — exactly the comparison a buyer
+                needs before committing to a decoration method for a
+                specific substrate, and it adds ~120 words per page. */}
+            {fabric.processCompatibility && fabric.processCompatibility.length > 0 && (
+              <div className="mt-10 max-w-3xl">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#29b6f6] mb-4">
+                  Print process compatibility
+                </p>
+                <div className="border border-white/20">
+                  {fabric.processCompatibility.map((pc) => (
+                    <div
+                      key={pc.process}
+                      className="flex flex-col gap-1 border-b border-white/15 px-4 py-3 last:border-b-0 sm:flex-row sm:items-center sm:gap-4"
+                    >
+                      <span className="w-44 flex-shrink-0 text-sm font-bold uppercase tracking-wide text-white">
+                        {printMethodLabels[pc.process] ?? pc.process}
+                      </span>
+                      <span className="flex-shrink-0" aria-label={`${pc.rating} out of 5`}>
+                        <span className="flex gap-1">
+                          {[1, 2, 3, 4, 5].map((n) => (
+                            <span
+                              key={n}
+                              className={`h-2.5 w-6 ${
+                                n <= pc.rating ? "bg-[#ff4d00]" : "bg-white/20"
+                              }`}
+                            />
+                          ))}
+                        </span>
+                      </span>
+                      <span className="text-sm text-white/75 leading-relaxed">
+                        {pc.note}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-4 text-xs text-white/55 leading-relaxed">
+                  Ratings are measured in-house on our own bulk runs, from 5 (production-grade
+                  default for this fabric) down to 1 (not applicable). Send us your artwork and
+                  we will confirm the right process for your design before sampling.
+                </p>
+              </div>
+            )}
           </div>
         </section>
 
@@ -333,7 +429,7 @@ export default async function FabricDetailPage(
             What we make with {fabric.name.toLowerCase()}.
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {fabric.bestForList || [].map((item, i) => (
+            {(fabric.bestForList ?? []).map((item, i) => (
               <div
                 key={i}
                 className="border-2 border-black p-6 hover:bg-[#0a0a0a] hover:text-white transition-colors group"

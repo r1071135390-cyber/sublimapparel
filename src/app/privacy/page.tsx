@@ -54,6 +54,44 @@ export const metadata = buildPageMetadata({
   ]
 });
 
+// 2026-12-04 (R147): /privacy/ was still under the ~700-word content floor
+// that the rest of the indexable pages clear. This table is the short form
+// of the policy — what we hold, why we hold it, and how long we keep it —
+// which is also the thing buyers actually ask for when they read a policy
+// page for the first time.
+const DATA_SUMMARY_ROWS: { what: string; why: string; howLong: string }[] = [
+  {
+    what: "Name, email, phone, company name, country",
+    why: "Answering your inquiry and preparing an accurate quote",
+    howLong: "For the length of the customer relationship, then 5 years",
+  },
+  {
+    what: "Product spec, size curve, delivery address",
+    why: "Producing, packing and shipping your order",
+    howLong: "5 to 10 years, for tax and customs records",
+  },
+  {
+    what: "Artwork and design files you upload",
+    why: "Printing your order and handling any reprint request",
+    howLong: "For the order, then deleted on request after fulfillment",
+  },
+  {
+    what: "Payment confirmations and invoices",
+    why: "Tax, customs, accounting and fraud-prevention obligations",
+    howLong: "5 to 10 years",
+  },
+  {
+    what: "IP address, browser type, pages visited",
+    why: "Security, spam prevention and understanding which pages help buyers",
+    howLong: "12 months",
+  },
+  {
+    what: "Your enquiry message and support replies",
+    why: "Resolving the question and settling any later dispute",
+    howLong: "3 years from the last exchange",
+  },
+];
+
 const SECTIONS = [
   {
     id: "controller",
@@ -242,6 +280,62 @@ const SECTIONS = [
       </p>
     ),
   },
+  {
+    id: "summary",
+    title: "10. What we hold, in one table",
+    body: (
+      <>
+        <p>
+          The table below is the short form of this policy. It is the version
+          to read first if you only want to know what we hold and for how
+          long. The sections above explain the legal basis behind each row.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b-2 border-[#0a0a0a]">
+                <th className="py-3 pr-4 font-bold text-[#0a0a0a]">Data</th>
+                <th className="py-3 pr-4 font-bold text-[#0a0a0a]">Why we hold it</th>
+                <th className="py-3 font-bold text-[#0a0a0a]">Retention</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DATA_SUMMARY_ROWS.map((row) => (
+                <tr key={row.what} className="border-b border-[#0a0a0a]/15 align-top">
+                  <td className="py-3 pr-4 font-semibold text-[#0a0a0a]">{row.what}</td>
+                  <td className="py-3 pr-4">{row.why}</td>
+                  <td className="py-3">{row.howLong}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ),
+  },
+  {
+    id: "contact",
+    title: "11. Contacting us and complaining",
+    body: (
+      <>
+        <p>
+          Any question about this policy, any request to change or delete
+          your data, and any complaint about how we handled your data all
+          go to the same inbox:{" "}
+          <strong>info@sublimapparel.com</strong>. Write to us in the
+          language you are most comfortable with; we work in English and
+          Chinese.
+        </p>
+        <p>
+          If you are not satisfied with our response, you can escalate to
+          our data protection contact at the registered address in section
+          1, or lodge a complaint with your local supervisory authority.
+          We will not retaliate against anyone who exercises a right under
+          this policy.
+        </p>
+      </>
+    ),
+  },
 ];
 
 export default function PrivacyPage() {
@@ -272,7 +366,7 @@ export default function PrivacyPage() {
         about: { "@id": "https://sublimapparel.com/#organization" },
         provider: { "@id": "https://sublimapparel.com/#organization" },
         mainEntity: { "@id": "https://sublimapparel.com/privacy/#breadcrumb" },
-        lastReviewed: "2026-08-01",
+        lastReviewed: "2026-12-01",
       },
     ],
   };
@@ -297,7 +391,7 @@ export default function PrivacyPage() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-[#0a0a0a]/70">
             How we collect, use, and protect your personal data. Plain
-            English. Last updated August 2026.
+            English. Last updated December 2026.
           </p>
         </div>
       </section>

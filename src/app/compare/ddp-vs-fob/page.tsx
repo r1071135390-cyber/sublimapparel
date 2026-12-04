@@ -1,5 +1,7 @@
 import { JsonLd } from "@/components/json-ld";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { RequestQuoteLink } from "@/components/request-quote-link";
 import { buildBreadcrumbJsonLd, buildFaqPageNode, buildComparisonJsonLd } from "@/lib/breadcrumb";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -316,6 +318,29 @@ export default function DdpVsFobPage() {
             <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight md:text-6xl">
               DDP vs FOB shipping: which terms fit your order?
             </h1>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/shipping/ddp/"
+                className="inline-flex items-center gap-2 border-2 border-black bg-[#ff4d00] px-5 py-3 text-sm font-black uppercase tracking-wider text-black transition-colors hover:bg-black hover:text-white"
+              >
+                Full DDP guide
+                <ArrowRight size={16} strokeWidth={2.5} />
+              </Link>
+              <Link
+                href="/shipping/fob/"
+                className="inline-flex items-center gap-2 border-2 border-black bg-white px-5 py-3 text-sm font-black uppercase tracking-wider text-black transition-colors hover:bg-black hover:text-white"
+              >
+                Full FOB guide
+                <ArrowRight size={16} strokeWidth={2.5} />
+              </Link>
+              <Link
+                href="/shipping/"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-black uppercase tracking-wider text-black underline underline-offset-4 hover:text-[#cc3d00]"
+              >
+                All shipping terms
+                <ArrowRight size={16} strokeWidth={2.5} />
+              </Link>
+            </div>
             <p className="mt-6 max-w-3xl text-lg text-[#6b6b6b] md:text-xl">
               Both terms get the goods from China to your door. The difference is who
               pays duties, who handles customs, and who owns the risk in transit. Here&apos;s
