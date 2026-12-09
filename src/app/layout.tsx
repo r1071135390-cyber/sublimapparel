@@ -7,6 +7,7 @@ import { RequestQuoteProvider } from "@/components/request-quote-context";
 import { RequestQuoteMount } from "@/components/request-quote-mount";
 import { FloatingChat } from "@/components/floating-chat";
 import { JsonLd } from "@/components/json-ld";
+import { Analytics } from "@/components/analytics";
 import { organizationJsonLd, websiteJsonLd, localBusinessJsonLd, personJsonLd, faqPageJsonLd, aboutArticleJsonLd } from "@/lib/json-ld-data";
 import "./globals.css";
 
@@ -164,6 +165,7 @@ export default function RootLayout({
             ],
           }}
         />
+        <Analytics />
         <UtilityBar />
         <Navbar />
         <RequestQuoteProvider>
