@@ -4019,6 +4019,215 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  // 2026-12-10: custom golf polos buyer's guide. Written to capture
+  // "custom golf polos", "sublimated golf shirts" and tournament /
+  // country-club golf apparel searches. Figures reuse the three golf
+  // product photos already on /products/golf/.
+  {
+    slug: "custom-golf-polo-shirts-buyers-guide",
+    title: "Custom Golf Polo Shirts: A Buyer's Guide for Clubs, Tournaments and Corporate Days",
+    excerpt:
+      "How to order custom golf polo shirts from a sublimation factory: styles, poly-spandex vs birdseye mesh, sponsor panels, men's and women's cuts, MOQ 50, pricing tiers, sampling and the tournament deadline calendar.",
+    category: "Product Guide",
+    date: "2026-12-10",
+    readTime: "10 min read",
+    author: "SublimApparel Team",
+    coverImage: "/golf-polo-navy.webp",
+    coverAlt:
+      "Close-up of a navy custom sublimated golf polo with a lime green, coral and teal paint-splash print and a three-button placket on a mannequin",
+    tags: [
+      "custom golf polos",
+      "sublimated golf shirts",
+      "golf tournament apparel",
+      "country club polos",
+      "corporate golf day shirts",
+      "golf polo manufacturer",
+      "golf quarter zip",
+      "MOQ golf polos",
+      "golf apparel B2B",
+    ],
+    metaTitle: "Custom Golf Polo Shirts: Buyer's Guide (MOQ 50) | SublimApparel",
+    metaDescription:
+      "How to order custom golf polo shirts: styles, fabrics, sponsor panels, men's and women's cuts, MOQ 50 pcs, pricing tiers and lead times from a sublimation factory.",
+    intro: [
+      "A golf polo is the most seen garment a club or a tournament ever orders. It is worn on the first tee in front of members, sponsors and photographers, and then it gets worn again at the supermarket. That is why the print on a golf shirt cannot be a decal. Anything that sits on top of the fabric eventually cracks in a hot dryer, and a cracked crest on a member's shirt reflects on the club rather than on the factory that made it.",
+      "This is the factory-side guide to ordering custom golf polo shirts from a sublimation factory. It covers the styles worth considering, the fabrics a round of golf actually demands, how to lay out club crests and sponsor panels, how men's and women's cuts work in the same order, what the MOQ and the pricing tiers look like, and how to plan a tournament order backwards from the first tee time. Our <a href='/products/golf/'>custom golf apparel page</a> shows the styles in short form, and the <a href='/pricing/'>pricing and MOQ page</a> explains how a quote is built.",
+    ],
+    sections: [
+      {
+        heading: "Why Sublimation Suits Golf Shirts",
+        paragraphs: [
+          "Sublimation dyes the polyester fibre itself. The ink turns to a gas under heat and pressure and bonds inside the fabric, so the print has no thickness, cannot peel and stretches with the knit. On a golf polo that matters for three reasons. The shirt is washed often, usually after every round. It is stretched across the shoulders thousands of times by the swing. And it carries fine detail, a club crest, a tartan, a sponsor's logotype, that needs to stay sharp for years.",
+          "An embroidered crest or a heat-sealed decal still has a place on golf apparel, and we run both. But for a shirt that is printed all over, or carries several sponsor logos at once, sublimation is the only method that prints unlimited colours at no extra cost per colour. The <a href='/technique/sublimation/'>sublimation technique page</a> shows the process step by step, and the <a href='/blog/what-is-sublimation-printing/'>sublimation printing guide</a> explains the chemistry in plain terms.",
+          "<figure class='my-8 md:my-10'><img src='/golf-polo-navy.webp' alt='Navy three-button golf polo with a sublimated paint-splash print in lime green, coral and teal across the chest, shoulder and sleeve, shown on a mannequin' title='An all-over sublimated golf polo: the print is in the fabric, so it cannot crack or peel' width='800' height='800' loading='lazy' decoding='async' class='w-full h-auto border-2 border-black' /></figure>",
+          "<em class='block text-center text-xs text-[#6b6b6b] -mt-6 mb-8 md:-mt-8 md:mb-10'>Figure 1 — An all-over sublimated golf polo. Because the dye is inside the fibre, the print stretches with the fabric through every swing and every wash.</em>",
+        ],
+      },
+      {
+        heading: "Styles: Polo, Mock Neck, Quarter-Zip and More",
+        paragraphs: [
+          "Six styles cover almost every golf order we run. The <strong>classic polo</strong> has a three-button placket, a rib collar and side vents, and it is the workhorse for country clubs, corporate golf days and charity tournaments. The <strong>mock neck</strong> drops the collar for a modern athletic cut and suits tech-forward clubs, member-guest events and pro shop retail. The <strong>long sleeve polo</strong> keeps the same placket at a heavier weight for cool-weather and links-style rounds.",
+          "The <strong>quarter-zip pullover</strong> is the shoulder-season layer: a brushed interior, flatlock seams and a modern fit for cool mornings. On the women's side there is a <strong>sleeveless polo</strong> with a racerback or cap-sleeve cut and a golf-specific women's fit, and a <strong>women's polo</strong> with shorter sleeves, narrower shoulders and a tapered waist. Most club orders mix two or three of these in one run: a polo for members, a quarter-zip for staff and a sleeveless option for the women's league.",
+          "The one thing to decide early is whether the shirt is a uniform or merchandise. A uniform is ordered once a season in set sizes; merchandise for a pro shop needs a wider size run and retail-ready packing, which changes the order structure even though the shirt is the same.",
+        ],
+      },
+      {
+        heading: "Fabric: Choose for the Climate and the Season",
+        paragraphs: [
+          "Golf fabric is chosen against the weather the round is played in. The default is <strong>poly-spandex stretch</strong> at 180 to 200 GSM, a four-way stretch knit that moves with the swing and resists creasing in a travel bag. For hot and humid climates, <strong>birdseye mesh knit</strong> moves the most air and gives a textured surface. Clubs that play long days in full sun choose the <strong>UPF 30+</strong> option, and the long-sleeve polo carries the same rating.",
+          "Two further choices come up every season. <strong>Recycled polyester (rPET)</strong>, GRS certified, is for eco-aware clubs that want a sustainability story on the hangtag. <strong>Brushed poly fleece</strong> at 220 to 260 GSM is the quarter-zip fabric, built for shoulder-season rounds. Every one of these fabrics is sublimation-friendly and carries the same 50-piece MOQ.",
+          "The <a href='/fabric/'>fabric and print process guide</a> lists the full range with weights, stretch and care notes, and the <a href='/blog/polyester-vs-cotton-sublima-fabric/'>polyester versus cotton guide</a> explains why a high-polyester content is what allows the print to be permanent.",
+          "<figure class='my-8 md:my-10'><img src='/golf-mockneck-tropical.webp' alt='White mock-neck golf shirt with a sublimated tropical leaf print in green, pink and metallic gold and a short front zip, shown on a mannequin' title='A sublimated mock neck: unlimited colours in one print, with no extra charge per colour' width='800' height='800' loading='lazy' decoding='async' class='w-full h-auto border-2 border-black' /></figure>",
+          "<em class='block text-center text-xs text-[#6b6b6b] -mt-6 mb-8 md:-mt-8 md:mb-10'>Figure 2 — A sublimated mock neck. A multi-colour tropical print costs the same to produce as a one-colour crest, because sublimation charges by the garment and not by the colour.</em>",
+        ],
+      },
+      {
+        heading: "Design: Crests, Sponsor Panels and Colour Matching",
+        paragraphs: [
+          "Most golf designs are built from three elements. A <strong>club crest</strong> sits on the left chest, either sublimated into the fabric or embroidered, and we match it to exact Pantone colours at the correct proportions. <strong>Sponsor panels</strong> go on the left sleeve, right sleeve and back yoke, and all of them are included in the sublimation rather than charged as extras. <strong>Course or event graphics</strong> fill the body: tartans, stripes, tonal landscapes or a bold all-over pattern for member-guest and charity days.",
+          "Send the crest as a vector file, AI, EPS or SVG, or a high-resolution PNG if that is all that exists, and we redraw it at no charge. Give a Pantone reference for every colour and state the base fabric colour, because the same ink reads differently on a white and a navy ground. Sponsor logos usually arrive late and in a mix of formats, so collect them before artwork begins rather than after the mock-up is approved.",
+          "The advantage of designing for sublimation is that a tournament template can be re-used. One template, a different sponsor on the sleeve each year, and no setup fee on the reorder. That is how charity classics keep a recognisable shirt from one season to the next while the sponsor line changes.",
+        ],
+      },
+      {
+        heading: "Men's and Women's Cuts in One Order",
+        paragraphs: [
+          "A golf order that only offers a men's cut will fit half the field badly. The women's cut has shorter sleeves, narrower shoulders, a slightly tapered waist and a longer back hem, and the sleeveless version comes in a racerback or cap-sleeve golf-specific cut. Men's and women's pieces in the same design can be mixed within the same order at no surcharge, which means one club crest, one sponsor layout and one invoice.",
+          "Order by garment measurements rather than by body measurements. The <a href='/us-size-guide/'>US size guide</a> lists the measurements for each size, and the best way to size a mixed field is to ask players to measure a shirt they already own. If you are specifying the garment in writing, the <a href='/blog/how-to-write-a-tech-pack-for-custom-apparel/'>tech pack guide</a> shows which numbers a factory needs.",
+        ],
+      },
+      {
+        heading: "MOQ, Pricing Tiers and Sampling",
+        paragraphs: [
+          "The MOQ for golf polos is 50 pieces, and styles, sizes and men's and women's cuts can be mixed within that number. Pricing steps down with volume: a sublimated polo starts at 16 to 24 dollars at the 50-piece tournament or club tier, falls to 13.50 dollars at 100 pieces, 11.50 dollars at 300, 10 dollars at 500 and 8.50 dollars at 1,000 pieces and up. Quarter-zips run higher at every tier, from 22 dollars at 50 pieces to 12.50 dollars at 1,000 pieces and up. Because sublimation charges by the garment and not by the colour, a full-colour all-over design and a one-colour crest cost the same to produce.",
+          "Order a pre-production sample before the first bulk run. It carries your crest, your colours and your fabric at your specified weight, costs 25 to 60 dollars per piece plus shipping, takes 7 to 12 business days from artwork approval, and the fee is refunded as credit when you place a bulk order of 100 pieces or more. The <a href='/samples/'>sample policy page</a> gives the tiers in short form, and the <a href='/blog/how-to-order-custom-apparel-samples/'>sample guide</a> explains how to review the garment when it arrives.",
+          "Shipping is DDP to most countries, so the landed price on the quote is the price you pay, with duty and tax handled before the parcel reaches the clubhouse. The <a href='/blog/what-is-ddp-shipping/'>DDP shipping guide</a> explains the Incoterms side for a club treasurer who has not ordered from a factory before.",
+          "<figure class='my-8 md:my-10'><img src='/golf-quarter-zip.webp' alt='Grey quarter-zip golf pullover with a sublimated snowy mountain landscape print in navy, white and rust orange on a black mannequin' title='A sublimated quarter-zip: the shoulder-season layer ordered with polos for club staff and cool-morning rounds' width='800' height='800' loading='lazy' decoding='async' class='w-full h-auto border-2 border-black' /></figure>",
+          "<em class='block text-center text-xs text-[#6b6b6b] -mt-6 mb-8 md:-mt-8 md:mb-10'>Figure 3 — A sublimated quarter-zip. A photographic landscape like this is only practical in sublimation, where the number of colours does not change the price.</em>",
+        ],
+      },
+      {
+        heading: "Planning Around a Tournament Date",
+        paragraphs: [
+          "Standard production for golf apparel is 15 to 25 days from artwork approval. Artwork approval means you have signed off the mock-up in writing, not that you have sent a logo. Add the pre-production sample if this is a first order, and add the express transit on top, and a first-time tournament order is safest when the order is placed six to eight weeks before the event.",
+          "Tighter deadlines are possible. We can expedite the production line to 10 to 14 days for a 15 percent rush fee, but tell us the tournament date when you request the quote rather than after the mock-up is approved. Working backwards from the date is the only reliable way to plan, and the <a href='/event-timeline/'>event apparel timeline calculator</a> builds that schedule for you. The same slot logic is covered in the <a href='/blog/how-to-order-custom-team-jerseys/'>team jerseys buying guide</a> for clubs and leagues that order every season.",
+        ],
+      },
+      {
+        heading: "Where to Start",
+        paragraphs: [
+          "Four steps, in order. Choose the styles and fabric for the climate and the season. Send the crest as a vector file with Pantone references and collect the sponsor logos before artwork starts. Approve the mock-up in writing so that the sample and production clocks start. Then order a pre-production sample if this is a first order, and approve it against the measurements and colours you wrote down beforehand.",
+          "Browse the <a href='/products/golf/'>custom golf apparel range</a> for the full style list, check the <a href='/pricing/'>pricing and MOQ page</a> for the complete cost breakdown, and look at the <a href='/cases/'>case studies</a> for club and corporate programmes we have produced. Send your design, quantities and tournament date through the <a href='/get-a-quote/'>quote form</a> and we will reply within 24 business hours with a per-piece price and a delivery date that works backwards from your tee time.",
+        ],
+      },
+    ],
+    keyTakeaways: [
+      "Sublimation dyes the polyester fibre itself, so a golf polo carries unlimited colours, never cracks or peels and stretches with the swing.",
+      "Six styles cover most orders: classic polo, mock neck, quarter-zip, long-sleeve polo, women's sleeveless polo and women's polo.",
+      "The default fabric is 180 to 200 GSM poly-spandex; birdseye mesh suits hot climates, UPF 30+ fabrics suit long days in the sun, and 220 to 260 GSM brushed fleece is the quarter-zip fabric.",
+      "Men's and women's cuts in the same design can be mixed within one order at no surcharge.",
+      "MOQ is 50 pieces. Sublimated polos start at 16 to 24 dollars at 50 pieces and fall to 8.50 dollars at 1,000 pieces and up.",
+      "Standard production is 15 to 25 days from artwork approval, with a 10 to 14 day rush available for a 15 percent fee. Give the tournament date at the quote stage.",
+    ],
+    faqs: [
+      {
+        q: "What is the MOQ for custom golf polos?",
+        a: "50 pieces. Styles, sizes and men's and women's cuts can be mixed within the same order to reach it, so a club can combine polos, sleeveless shirts and quarter-zips in one run.",
+      },
+      {
+        q: "How much do custom golf polo shirts cost?",
+        a: "A sublimated golf polo starts at 16 to 24 dollars at the 50-piece tier. The price falls to 13.50 dollars at 100 pieces, 11.50 dollars at 300, 10 dollars at 500 and 8.50 dollars at 1,000 pieces and up. Quarter-zips start at 22 dollars at 50 pieces. The number of colours in the design does not change the price.",
+      },
+      {
+        q: "Can you match our club crest and colours?",
+        a: "Yes. Send the crest as a vector file, AI, EPS or SVG, or a high-resolution PNG, and we redraw it at no charge. We use exact Pantone colours and the correct proportions, and the crest can be sublimated into the fabric or embroidered.",
+      },
+      {
+        q: "Can sponsors have different logos on each sleeve?",
+        a: "Yes. Sponsor panels on the left sleeve, the right sleeve and the back yoke are all included in the sublimation. We can also produce event-specific versions from the same template, with no setup fee on reorders.",
+      },
+      {
+        q: "How long does a golf polo order take?",
+        a: "Standard production is 15 to 25 days from artwork approval. For tighter deadlines we can expedite to 10 to 14 days for a 15 percent rush fee. A first order should also allow 7 to 12 business days for a pre-production sample, so place the order six to eight weeks before the tournament.",
+      },
+    ],
+    citations: [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.oeko-tex.com/en/our-standards/oeko-tex-standard-100",
+        name: "OEKO-TEX Standard 100 — Certification for tested textiles",
+        url: "https://www.oeko-tex.com/en/our-standards/oeko-tex-standard-100",
+        sameAs: "https://www.oeko-tex.com/en/our-standards/oeko-tex-standard-100",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/",
+        name: "ICC Incoterms 2020",
+        url: "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/",
+        sameAs:
+          "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/",
+      },
+    ],
+    isBasedOn: [
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/products/golf/",
+        name: "Custom Golf Apparel | Sublimated Polos & Quarter-Zips — SublimApparel",
+        url: "https://sublimapparel.com/products/golf/",
+        sameAs: "https://sublimapparel.com/products/golf/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/pricing/",
+        name: "Pricing & MOQ: How Quotes Are Built — SublimApparel",
+        url: "https://sublimapparel.com/pricing/",
+        sameAs: "https://sublimapparel.com/pricing/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/samples/",
+        name: "Sample Policy: Free & Pre-Production Samples — SublimApparel",
+        url: "https://sublimapparel.com/samples/",
+        sameAs: "https://sublimapparel.com/samples/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/fabric/",
+        name: "Fabric & Print Process Guide — 24 Fabrics, 6 Methods — SublimApparel",
+        url: "https://sublimapparel.com/fabric/",
+        sameAs: "https://sublimapparel.com/fabric/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/technique/sublimation/",
+        name: "Sublimation Printing Technique — SublimApparel",
+        url: "https://sublimapparel.com/technique/sublimation/",
+        sameAs: "https://sublimapparel.com/technique/sublimation/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/event-timeline/",
+        name: "Event Apparel Timeline Calculator | Order Custom Shirts — SublimApparel",
+        url: "https://sublimapparel.com/event-timeline/",
+        sameAs: "https://sublimapparel.com/event-timeline/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/blog/how-to-order-custom-apparel-samples/",
+        name: "How to Order Custom Apparel Samples: Costs, Timelines and Sign-Off — SublimApparel",
+        url: "https://sublimapparel.com/blog/how-to-order-custom-apparel-samples/",
+        sameAs:
+          "https://sublimapparel.com/blog/how-to-order-custom-apparel-samples/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/get-a-quote/",
+        name: "Get a Quote — DDP Pricing in 12 Hours, No Setup Fee — SublimApparel",
+        url: "https://sublimapparel.com/get-a-quote/",
+        sameAs: "https://sublimapparel.com/get-a-quote/",
+      },
+    ],
+  },
 ];
 
 export const getPostBySlug = (slug: string): BlogPost | undefined =>
