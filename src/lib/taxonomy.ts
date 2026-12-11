@@ -82,7 +82,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "promotional-marketing-apparel",
     name: "Promotional & Marketing Apparel",
     description: "Promotional swag, branded giveaways, and trade-show apparel engineered to get your brand noticed.",
-    industries: ["promotional-products-distributors", "trade-shows-display"],
+    industries: ["promotional-marketing-agencies", "trade-shows-display"],
     scenarios: ["Promotional Swag", "Corporate & Promo", "Gift & Souvenir"],
   },
   {
@@ -162,7 +162,7 @@ export const INDUSTRIES: Industry[] = [
     description: "Hospitality uniforms and branded merch for breweries, coffee shops, restaurants, and hotels.",
   },
   {
-    slug: "promotional-products-distributors",
+    slug: "promotional-marketing-agencies",
     name: "Promotional Products Distributors",
     solution: "promotional-marketing-apparel",
     description: "Custom promotional apparel for distributors serving the branded merchandise industry.",

@@ -699,8 +699,8 @@ export default async function CaseDetailPage({ params }: Props) {
             <div className="grid gap-4 sm:grid-cols-3">
               {showRelatedIndustries.map((ri) => (
                 <Link
-                  key={ri.slug}
-                  href={`/industries/${ri.slug}/`}
+                  key={ri.relatedIndustrySlug ?? ri.slug}
+                  href={`/industries/${ri.relatedIndustrySlug ?? ri.slug}/`}
                   className="group flex flex-col gap-2 border-2 border-black bg-white p-5 transition-colors hover:border-[#ff4d00] hover:bg-[#fff5f0]"
                 >
                   <p className="text-[10px] font-bold uppercase tracking-widest text-black/70">

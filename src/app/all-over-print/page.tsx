@@ -136,7 +136,7 @@ const categories = [
     num: "03",
     name: "Jerseys & Kits",
     desc: "Full sublimation for team sports. Numbers, names, logos included.",
-    href: "/tag/category/jersey-kit/",
+    href: "/tag/category/jersey/",
   },
   {
     num: "04",
@@ -148,13 +148,13 @@ const categories = [
     num: "05",
     name: "Tank Tops & Camis",
     desc: "Lightweight poly or cotton. Race day, training, layering.",
-    href: "/tag/category/tank-top-camis/",
+    href: "/tag/category/tank-top-and-camis/",
   },
   {
     num: "06",
     name: "Activewear & Leggings",
     desc: "Poly-spandex compression. Sublimation that moves with the fabric.",
-    href: "/tag/category/leggings/",
+    href: "/tag/category/sportswear/",
   },
   {
     num: "07",
@@ -194,19 +194,20 @@ const categories = [
   },
 ];
 
+// Slugs must match `industries` in @/lib/cases (the /cases/[slug] routes).
 const industries = [
-  "Events & Conferences",
-  "Promotional Distributors",
-  "Sports Teams & Leagues",
-  "Music, Tour & Festival Merch",
-  "Trade Show & Display",
-  "Corporate & Employee Programs",
-  "Apparel Brands & Agencies",
-  "Schools & Greek Life",
-  "Political Campaigns",
-  "Breweries & Hospitality",
-  "Endurance & Race Events",
-  "E-commerce & Fulfillment",
+  { label: "Events & Conferences", slug: "events-conferences" },
+  { label: "Promotional Distributors", slug: "promotional-products" },
+  { label: "Sports Teams & Leagues", slug: "sports-teams" },
+  { label: "Music, Tour & Festival Merch", slug: "music-tour-festival" },
+  { label: "Trade Show & Display", slug: "trade-show-display" },
+  { label: "Corporate & Employee Programs", slug: "corporate-programs" },
+  { label: "Apparel Brands & Agencies", slug: "apparel-brands" },
+  { label: "Schools & Greek Life", slug: "schools-greek-life" },
+  { label: "Political Campaigns", slug: "political-campaigns" },
+  { label: "Breweries & Hospitality", slug: "breweries-hospitality" },
+  { label: "Endurance & Race Events", slug: "endurance-race-events" },
+  { label: "E-commerce & Fulfillment", slug: "ecommerce-fulfillment" },
 ];
 
 const whyUs = [
@@ -644,22 +645,17 @@ export default function AllOverPrintPage() {
           </p>
           <div className="grid gap-3 md:grid-cols-3 lg:grid-cols-4">
             {industries.map((ind, i) => {
-              const slug = ind
-                .toLowerCase()
-                .replace(/&/g, "and")
-                .replace(/[^a-z0-9]+/g, "-")
-                .replace(/(^-|-$)/g, "");
               return (
                 <Link
-                  key={ind}
-                  href={`/cases/${slug}/`}
+                  key={ind.slug}
+                  href={`/cases/${ind.slug}/`}
                   className="group flex items-center justify-between rounded border-2 border-black bg-white p-4 transition hover:bg-[#ff4d00] hover:text-black"
                 >
                   <span className="flex items-center gap-3">
                     <span className="font-mono text-xs text-[#cc3d00] group-hover:text-white">
                       {String(i + 1).padStart(3, "0")}
                     </span>
-                    <span className="text-sm font-bold">{ind}</span>
+                    <span className="text-sm font-bold">{ind.label}</span>
                   </span>
                   <ArrowRight className="h-4 w-4 text-neutral-400 transition group-hover:translate-x-1 group-hover:text-white" />
                 </Link>

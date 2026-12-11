@@ -1,0 +1,5 @@
+Name,Email,Shirt Size (Men's),Shirt Size (Women's),Hoodie Size,Quantity,Notes
+John Smith,john@example.com,L,,XL,2,Front logo on chest
+Jane Doe,jane@example.com,,M,,1,
+Alex Lee,alex@example.com,M,,L,1,Name and number on back
+Size options,,,XS / S / M / L / XL / 2XL / 3XL / 4XL / 5XL / 6XL,XS / S / M / L / XL / 2XL / 3XL / 4XL / 5XL / 6XL,,,,Leave a size blank if the person does not need that garment
