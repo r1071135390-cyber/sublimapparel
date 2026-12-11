@@ -42,7 +42,10 @@ export function clampDescription(text: string, max: number = DESC_MAX): string {
   if (text.length <= max) return text;
   const window = text.slice(0, max + 1);
   const sentenceEnd = window.lastIndexOf(". ");
-  if (sentenceEnd > 40) return window.slice(0, sentenceEnd + 1);
+  // Only fall back to a sentence break when it keeps most of the snippet.
+  // Otherwise a long second sentence dropped the description to its first
+  // sentence only (e.g. 60 characters instead of ~150).
+  if (sentenceEnd > max * 0.7) return window.slice(0, sentenceEnd + 1);
   const cut = window.slice(0, max);
   const boundary = cut.lastIndexOf(" ");
   const trimmed = boundary > 0 ? cut.slice(0, boundary) : cut;

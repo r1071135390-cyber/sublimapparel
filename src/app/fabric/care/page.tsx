@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/json-ld";
 import { buildBreadcrumbJsonLd, buildFaqPageNode, buildHowToNode } from "@/lib/breadcrumb";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "How to Care for Sublimated Apparel — Wash, Dry, Iron, Store",
+  title: "How to Wash Sublimated Shirts So Prints Last 100+ Washes",
   description:
     "Wash, dry, iron, and store sublimated apparel the right way. Sublimation prints last 100+ washes with cold water, mild detergent, low-heat drying, and no bleach. Full care guide.",
   keywords: [

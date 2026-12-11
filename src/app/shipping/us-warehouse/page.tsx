@@ -10,7 +10,7 @@ export const metadata = buildPageMetadata({
     // 2026-09-11 push (Round 5): expanded description from 64 → 152 chars so it
     // fits Google's 160-char SERP cap and gives a more complete picture of the
     // page (placeholder US warehouse, occasional overstock buffer, not standard).
-    title: "US Buffer-Storage Address · Honest Note",
+    title: "SublimApparel US Warehouse in Fontana, CA: What We Offer",
     description: "An honest note about our US warehouse address in Fontana, CA. A placeholder service for occasional overstock buffer storage, not a standard feature.",
     keywords: [
     "US warehouse",

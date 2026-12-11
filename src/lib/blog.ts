@@ -1093,7 +1093,7 @@ export const blogPosts: BlogPost[] = [
     coverImage:"/designer-workstation.webp",
     coverAlt:"Designer workstation with vector artwork and sublimation fabric swatches",
     tags: ["artwork preparation","vector file","sublimation","file formats","design tips","pre-production"],
-    metaTitle: "How to Prepare Artwork Files for Sublimation | SublimApparel",
+    metaTitle: "How to Prepare Sublimation Artwork Files: AI, EPS, PDF, PSD",
     metaDescription:
 "Step-by-step guide to preparing AI, EPS, PDF and PSD files for sublimation printing: DPI, color mode, bleed, and the 5 mistakes that delay production.",
     intro: [
@@ -1391,7 +1391,7 @@ export const blogPosts: BlogPost[] = [
     // mid-word in search snippets. Replaced with the plan title
     // "Polyester vs Cotton for Sublimation: Which Fabric Is Better?"
     // (60 chars exactly — no truncation, no mid-word cut).
-    metaTitle: "Polyester vs Cotton for Sublimation Printing | SublimApparel",
+    metaTitle: "Polyester vs Cotton for Sublimation: Which Prints Better?",
     // 2026-11-17 (R137): meta description was 165 chars and got truncated
     // with an ellipsis. Now 159 chars, US spelling ("color") to stay
     // consistent with the rest of the site.

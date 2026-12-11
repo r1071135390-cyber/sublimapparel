@@ -22,7 +22,7 @@ export const dynamic = "force-static";
 
 const data: CustomerProfileData = {
   slug: "/industries/political-campaigns/",
-  metaTitle: "Political Campaign Apparel & Merchandise",
+  metaTitle: "Political Campaign Apparel: Shirts, Hats & Yard Signs",
   // 2026-09-11 push (Round 5): tightened from 180 → 150 chars to fit Google's
   // 160-char SERP cap.
   metaDescription:
