@@ -4228,6 +4228,152 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "custom-cycling-jerseys-buyers-guide",
+    title:
+      "Custom Cycling Jerseys: The 2026 B2B Buyer's Guide (Spec, Fabric, MOQ, Timeline and DDP Shipping)",
+    excerpt:
+      "Ordering custom cycling jerseys from a sublimation factory? This is the factory-side B2B buying guide: what to spec, fabric choices, artwork prep, MOQ, production timelines, and DDP shipping to 100+ countries.",
+    category: "Product Guide",
+    date: "2026-12-17",
+    readTime: "7 min",
+    author: "SublimApparel Team",
+    coverImage: "/blog/team-jerseys-buyers-guide-cover.jpg",
+    coverAlt:
+      "Custom sublimated team jerseys hanging on a factory rail beside a wide-format sublimation printer — the same full-dye process used to produce custom cycling jerseys",
+    tags: [
+      "custom cycling jerseys",
+      "cycling jersey manufacturer",
+      "sublimation printing",
+      "b2b apparel",
+      "moq",
+      "ddp shipping",
+      "team apparel",
+    ],
+    metaTitle: "Custom Cycling Jerseys: B2B Buyer's Guide | SublimApparel",
+    metaDescription:
+      "Factory guide to ordering custom cycling jerseys: garment spec, fabrics, artwork prep, MOQ 50 pcs, 10-12 day production and DDP shipping to 100+ countries.",
+    intro: [
+      "A cycling jersey is one of the most demanding garments a club, bike shop or event organizer will ever order. It is washed after almost every ride, stretched across the shoulders for hours at a time, and it carries the club crest and sponsor logos that everyone on the group ride will see. That is why the print on a cycling jersey cannot be a decal sitting on top of the fabric — and why sublimation, where the dye bonds with the polyester fibers at the molecular level, is the standard for the entire category.",
+      "This is the factory-side buying guide for custom cycling jerseys. It covers what to put in your spec sheet, how fabric and sublimation work together, how to prepare artwork, what the MOQ and pricing process looks like, how to plan the production timeline, and which shipping option fits your country. For a deep dive on the material side, our <a href='/blog/cycling-jersey-fabric-guide/'>cycling jersey fabric guide</a> covers GSM, weave and moisture management; this guide is everything around the fabric. The <a href='/products/cycling/'>custom cycling jerseys page</a> shows the styles in short form.",
+    ],
+    sections: [
+      {
+        heading: "What to Spec Before You Ask for a Quote",
+        paragraphs: [
+          "A cycling jersey is a simple garment with a long spec sheet, and the specs you put in writing are what the factory produces against. Start with the cut. A race fit sits tight against the body in an aggressive riding position; a club fit is slightly relaxed for comfort on longer social rides; a relaxed fit suits casual riders and merch programs. State which one you want, or send a reference jersey and ask the factory to match it.",
+          "Then work through the functional details. Sleeve length: short sleeves for summer racing, mid-length sleeves for shoulder seasons, and full-length sleeves with raw-cut or laser-cut edges for aero styles. Pockets: three rear pockets are the standard layout, with an optional fourth zippered security pocket for valuables. Collar and zip: a low-profile collar with a full-length hidden zip is the common race spec, while a shorter half-zip on a stand collar suits club and casual jerseys. Finally, silicone grippers at the hem and sleeve cuffs keep the jersey from riding up — a small component that separates a jersey that feels professional from one that creeps up on every climb.",
+          "Put every one of these choices on the proforma invoice in writing, not in a chat message. Vague language like 'race style' or 'good quality zip' is how buyers end up with something different from what they pictured. A one-page spec sheet with a labeled sketch is enough, and the factory can turn it into a production-ready pattern for your approval.",
+        ],
+      },
+      {
+        heading: "Fabric: Why Polyester and Sublimation Go Together",
+        paragraphs: [
+          "Sublimation is the decoration method that defines cycling jerseys, and it is also why jerseys are made of polyester. The process uses heat to turn solid dye into a gas that bonds with the polyester fibers at the molecular level — the print is not sitting on top of the fabric, it is part of the fabric. That is why a sublimated jersey carries full-color, all-over artwork edge to edge, and the print cannot crack, peel or fade for the life of the garment.",
+          "Because the dye bonds inside the fiber, the number of colors in your design has no effect on the price. A jersey with a photographic mountain landscape and a jersey with a single-color crest cost the same to produce — there is no minimum color penalty and no per-color setup fee. That is why club crests, sponsor logos and gradient designs all live on one panel without anyone counting colors.",
+          "Fabric choice then comes down to weight and finish. The standard for summer and racing jerseys is a lightweight 120-140 GSM polyester knit; cooler-weather jerseys use 160-180 GSM with a brushed interior. For the full picture on GSM, weave structure, moisture management and UPF ratings, read the <a href='/blog/cycling-jersey-fabric-guide/'>cycling jersey fabric guide</a> — it explains what professional teams wear and why.",
+        ],
+      },
+      {
+        heading: "Artwork and File Preparation",
+        paragraphs: [
+          "Your artwork is the input to the whole production line, and most first-order problems trace back to files rather than to the factory. Send vector artwork (AI, EPS or SVG) for crests and logos wherever possible, or high-resolution raster files if that is all you have. Give a Pantone reference for every color and state the base fabric color, because the same ink reads differently on a white ground and a dark one.",
+          "Because a jersey is sewn from printed panels, design for the seams. Keep text and faces away from panel joins, and check how your pattern flows across the side panels and sleeve seams on the digital mockup before you approve it. Our <a href='/blog/how-to-prepare-artwork-files-for-sublimation/'>artwork preparation guide for sublimation</a> walks through file formats, resolution, color management and full-bleed layout — send it to whoever builds your files.",
+          "If all you have is a sketch or a photo of a jersey you like, say so at the quote stage. The factory can draft the mockup and spec sheet for your approval before anything is printed, which is the normal way first-time buyers start.",
+        ],
+      },
+      {
+        heading: "MOQ and Pricing: What to Expect",
+        paragraphs: [
+          "The minimum order is 50 pieces per design for sublimation on polyester, and 30 pieces per design for DTG on cotton. Sizes and men's and women's cuts can be mixed within that number for the same design, so a club can combine race-fit and club-fit jerseys in one run. Below these thresholds, per-unit cost rises sharply because setup does not amortize.",
+          "You will not find a fixed per-piece price on the website, and that is deliberate: the real number depends on fabric, decoration method, design complexity, quantity and destination. Instead, the factory returns <a href='/pricing/'>exact quotes within 24 hours</a> of receiving your design, quantities and shipping address. Send the same spec sheet to two or three suppliers so the quotes you compare are actually for the same garment, and check whether each quote is FOB or DDP before you compare totals.",
+        ],
+      },
+      {
+        heading: "Production Timeline: Planning Backwards From Ride Day",
+        paragraphs: [
+          "Bulk production takes 10-12 days for orders under 5,000 pieces, which covers the overwhelming majority of club, team and event orders. From first inquiry, the full sequence runs: quote and mockup in 1-2 days, an optional pre-production sample, PO and deposit, bulk production, then final QC and packing. The <a href='/production/'>production page</a> walks through each stage day by day.",
+          "Plan around two totals. With a pre-production sample, a complete order runs 20-28 days door to door; without a sample, 15-22 days. First-time orders should budget for the sample — approving a physical jersey costs a few extra days but protects the whole bulk run, because color and fit problems caught on a sample cost nothing, while the same problems caught after bulk cost everything. Then add transit on top, which depends on the shipping lane you choose below.",
+        ],
+      },
+      {
+        heading: "Shipping: DDP Options and Fast US Reorders",
+        paragraphs: [
+          "The simplest way to buy from a factory in China is DDP — delivered duty paid. Under <a href='/shipping/ddp/'>DDP shipping from Yiwu to 100+ countries</a>, the quote you approve is the price you pay at the door: factory production, international freight, customs clearance, duties and last-mile delivery are all handled before the parcel reaches you. There are no surprise brokerage invoices two weeks after delivery.",
+          "For European clubs and brands, the <a href='/shipping/eu/'>EU lane ships DDP with IOSS VAT pre-paid in 12-20 days door-to-door</a>, so nobody at the club has to deal with import VAT or a customs broker. For US customers who order repeatedly, the faster path is pre-stocking: when your inventory sits in the Fontana, California warehouse, a <a href='/shipping/usa/'>reorder ships in 2-5 days</a> with no new production needed — useful for mid-season top-ups of the sizes that always sell out first.",
+        ],
+      },
+      {
+        heading: "Sizing and How to Start",
+        paragraphs: [
+          "Size the order by garment measurements, not by body measurements. A US men's Large from one brand is not the same as a Large from another, and cycling cuts are tighter than everyday T-shirt cuts anyway. Ask riders to measure a jersey they already own and compare it against the <a href='/us-size-guide/'>US size guide</a>, and order a mixed size run rather than guessing — leftover inventory in one size is the most common waste in club apparel.",
+          "Four steps to start: write the spec sheet, send artwork with Pantone references, approve the digital mockup, then order a pre-production sample if this is a first order. Browse the <a href='/products/cycling/'>custom cycling jerseys lineup</a> to see the construction options, and <a href='/get-a-quote/'>request a quote</a> with your design, quantities and delivery address — you will have an exact number within 24 hours.",
+        ],
+      },
+    ],
+    keyTakeaways: [
+      "Sublimation dyes the polyester fiber itself: full-color all-over artwork with no per-color penalty, and a print that cannot crack, peel or fade.",
+      "Put the spec in writing — cut, sleeve length, pockets, collar, zip length and silicone grippers — before you ask anyone for a price.",
+      "MOQ is 50 pieces per design for sublimation on polyester (30 pieces for DTG on cotton), with exact quotes returned within 24 hours.",
+      "Bulk production takes 10-12 days for orders under 5,000 pieces; plan 15-22 days total without a sample, or 20-28 days with one.",
+      "DDP shipping from Yiwu covers 100+ countries — the EU lane arrives in 12-20 days door-to-door with IOSS VAT pre-paid, and US reorders from the Fontana CA warehouse ship in 2-5 days.",
+    ],
+    faqs: [
+      {
+        q: "What is the MOQ for custom cycling jerseys?",
+        a: "50 pieces per design for sublimation on polyester, and 30 pieces per design for DTG on cotton. Sizes and men's and women's cuts can be mixed within a single design order; smaller runs are possible but the per-unit cost rises sharply because setup does not amortize.",
+      },
+      {
+        q: "How long does a custom cycling jersey order take?",
+        a: "Bulk production runs 10-12 days for orders under 5,000 pieces. The complete order takes 15-22 days without a pre-production sample and 20-28 days with one, then add DDP transit on top — 12-20 days door-to-door to the EU.",
+      },
+      {
+        q: "How quickly will I get a quote?",
+        a: "The factory returns exact quotes within 24 hours of receiving your design, quantities and shipping address. Quotes are built per order because fabric, decoration method, design complexity, quantity and destination all change the per-piece number.",
+      },
+      {
+        q: "Do I have to handle import duties and VAT myself?",
+        a: "No. DDP shipping from Yiwu to 100+ countries includes customs clearance, duties and last-mile delivery under one invoice. EU orders ship with IOSS VAT pre-paid in 12-20 days door-to-door, and US customers who pre-stock in the Fontana CA warehouse get reorders shipped in 2-5 days.",
+      },
+    ],
+    isBasedOn: [
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/products/cycling/",
+        name: "Custom Cycling Jerseys — SublimApparel Product Hub",
+        url: "https://sublimapparel.com/products/cycling/",
+        sameAs: "https://sublimapparel.com/products/cycling/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/blog/cycling-jersey-fabric-guide/",
+        name: "Cycling Jersey Fabric Guide: What Pro Teams Wear and Why — SublimApparel Blog",
+        url: "https://sublimapparel.com/blog/cycling-jersey-fabric-guide/",
+        sameAs: "https://sublimapparel.com/blog/cycling-jersey-fabric-guide/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/pricing/",
+        name: "Pricing & MOQ: How Quotes Are Built — SublimApparel",
+        url: "https://sublimapparel.com/pricing/",
+        sameAs: "https://sublimapparel.com/pricing/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/production/",
+        name: "Production Process & Timeline — SublimApparel",
+        url: "https://sublimapparel.com/production/",
+        sameAs: "https://sublimapparel.com/production/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/shipping/ddp/",
+        name: "DDP Shipping — Duties Paid, Delivered to Your Door — SublimApparel",
+        url: "https://sublimapparel.com/shipping/ddp/",
+        sameAs: "https://sublimapparel.com/shipping/ddp/",
+      },
+    ],
+  },
 ];
 
 export const getPostBySlug = (slug: string): BlogPost | undefined =>
