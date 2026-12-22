@@ -4374,6 +4374,152 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "custom-bowling-jerseys-league-guide",
+    title:
+      "Custom Bowling Jerseys: The League & Tournament Buyer's Guide (Spec, Name & Number, MOQ, Timeline)",
+    excerpt:
+      "Ordering custom bowling jerseys for a league, tournament or pro shop? This is the factory-side guide: retro fits, sublimated name and number, side panels, women's cuts, MOQ 50 pcs and the production timeline.",
+    category: "Product Guide",
+    date: "2026-12-22",
+    readTime: "6 min",
+    author: "SublimApparel Team",
+    coverImage: "/bowling-jersey-striker.webp",
+    coverAlt:
+      "Sublimated bowling jersey on a mannequin — cream body covered in a maroon, gold and navy bowling-pin pattern, solid maroon side panels, STRIKER wordmark arched over a large black number 7 on the chest with the number repeated on the sleeve",
+    tags: [
+      "custom bowling jerseys",
+      "bowling team shirts",
+      "league jerseys",
+      "sublimation printing",
+      "name and number",
+      "b2b apparel",
+      "moq",
+    ],
+    metaTitle: "Custom Bowling Jerseys: League Buyer's Guide | SublimApparel",
+    metaDescription:
+      "Factory guide to custom bowling jerseys: retro fits, sublimated name & number, side panels, women's cuts mixed in one order, MOQ 50 pcs and 10-12 day production.",
+    intro: [
+      "Bowling has a jersey culture no other sport matches. League nights put the same eight teams in the same house every week, tournaments fill a centre with travelling squads, and the shirt is the identity of it all — team name across the back, player name and number on display, sponsors on the sleeves. Bowling jerseys are also the rare team garment that is worn loose and washed hard, season after season, which is exactly why sublimation has replaced stitching and screen print as the standard decoration.",
+      "This is the factory-side buying guide for custom bowling jerseys: what to spec before you ask for a quote, how sublimated name and number works, how to handle rosters, what the MOQ and pricing look like, and how to plan production and shipping. The <a href='/products/bowling/'>custom bowling jerseys page</a> shows the style families in short form; this guide is everything around them.",
+    ],
+    sections: [
+      {
+        heading: "What to Spec Before You Ask for a Quote",
+        paragraphs: [
+          "A bowling jersey is a loose-fit garment with a short spec sheet, and the choices are worth making consciously. Start with the fit: the classic league cut sits loose through the body for a full arm swing, and that is what the standard pattern delivers — 160-180 GSM polyester with a relaxed retro silhouette. Then the neckline: a simple V-neck is the modern default, while a traditional three-button henley placket carries the throwback look that vintage-style centres and retro apparel brands ask for.",
+          "Next the structure. Contrasting side panels are the signature of a bowling jersey — a solid colour panel running from the underarm to the hem on both sides, which frames the printed body and gives the shirt its athletic, mid-century look. Raglan sleeves push the same idea further, with diagonal contrast sleeves for a stronger throwback read. Finally the collar and cuff trim: sublimated to match the side panels, so nothing on the shirt is sewn on afterwards.",
+          "Put every one of these choices in writing — fit, fabric weight, neckline, panel colour, trim — before you ask for a price. Vague language like 'classic style' is how a buyer ends up with a Henley when they pictured a V-neck. A one-line spec sheet per design is enough, and the factory turns it into a mockup for approval.",
+        ],
+      },
+      {
+        heading: "Name & Number: Sublimated, Not Stitched",
+        paragraphs: [
+          "The name and number is the whole point of a bowling jersey, and sublimation changes what is possible with it. Because the dye bonds inside the polyester fiber, the name across the upper back and the big number on chest and back are printed as part of the fabric — they cannot peel, crack or fade, and they add no weight or stiffness to the shirt. There is no per-colour charge and no setup fee, so a two-line name in your team font costs the same as a plain single digit.",
+          "Rosters are handled per order, not per shirt. Send the roster spreadsheet — one line per player with name and number — and the factory lays out every individual jersey within the same design, including women's cuts mixed into the same run at no surcharge. Re-orders for next season reuse the same template with a new roster and no setup fee, which matters because league rosters change every autumn.",
+          "For the artwork side — file formats, resolution, colour management and full-bleed layout — our <a href='/blog/how-to-prepare-artwork-files-for-sublimation/'>artwork preparation guide for sublimation</a> covers what the production line needs. If all you have is a photo of a shirt you want to match, say so at the quote stage and the factory drafts the mockup for your approval.",
+        ],
+      },
+      {
+        heading: "Design: Retro Patterns, Sponsors and Team Colours",
+        paragraphs: [
+          "Sublimation means the whole shirt is your canvas. League teams go for the all-over treatments that define the category: retro patterns that echo the pin-and-panel look of mid-century bowling shirts, team colours blocking the body and sleeves, or a repeating motif — pins, stars, flames — running edge to edge. The pattern in our <a href='/products/bowling/'>bowling lineup</a> shows the classic version: an all-over pin print on a cream ground with solid side panels carrying the colour.",
+          "Sponsor space is part of the design from the start, not an afterthought. League jerseys commonly carry a house or pro-shop sponsor across the upper back or sleeves, and because every colour is free, a sponsor logo in its exact brand colours prints at no penalty. Tournament shirts add the event name, year and host centre, and centre owners run house shirts for rental leagues and birthday parties the same way.",
+          "Matching shorts complete the kit — coordinating side-panel shorts in 180-200 GSM, produced in the same sublimation run, ready for team photos and tournament day. They can be ordered as part of the kit or as a separate line for teams that already have bottoms.",
+        ],
+      },
+      {
+        heading: "MOQ and Pricing: What to Expect",
+        paragraphs: [
+          "The minimum order is 50 pieces per design for sublimation on polyester, which suits a five-player league team ordering ten shirts each, a tournament buying 100, or a pro shop stocking its house design. Men's and women's cuts, and every name and number variation, mix freely within that number — the design is what defines the run, not the size curve.",
+          "There is no fixed per-piece price on the website, and that is deliberate: the real number depends on fabric weight, design coverage, quantity and destination. The factory returns <a href='/pricing/'>exact quotes within 24 hours</a> of receiving your design, roster size and shipping address. If you are comparing suppliers, send everyone the same spec sheet so the quotes are for the same garment, and check whether each quote is FOB or DDP before comparing totals.",
+        ],
+      },
+      {
+        heading: "Timeline: Planning Around League Night",
+        paragraphs: [
+          "Bulk production takes 10-12 days for orders under 5,000 pieces, which covers every league and tournament order we see. From first inquiry the sequence runs: quote and mockup in 1-2 days, an optional pre-production sample, PO and deposit, bulk production, then final QC and packing. The <a href='/production/'>production page</a> walks through each stage day by day.",
+          "Plan around two totals. Without a sample, a complete order runs 15-22 days; with a pre-production sample, 20-28 days. For a new team design the sample is worth the days — it is the one checkpoint where a colour or fit problem costs nothing — while a re-order of an approved design skips straight to bulk. Work backwards from the first league night or tournament date, then add shipping transit on top.",
+        ],
+      },
+      {
+        heading: "Shipping: DDP to the Centre Door",
+        paragraphs: [
+          "The simplest way to buy from a factory in China is DDP — delivered duty paid. Under <a href='/shipping/ddp/'>DDP shipping from Yiwu to 100+ countries</a>, the quote you approve is the price you pay at the door: production, international freight, customs clearance, duties and last-mile delivery are all handled before the parcel reaches you. For league secretaries and pro shops without an import setup, that is the difference between ordering and not ordering.",
+          "For European leagues and brands, the <a href='/shipping/eu/'>EU lane ships DDP with IOSS VAT pre-paid in 12-20 days door-to-door</a>. For US customers who order repeatedly — pro shops re-stocking house designs, centres running winter and summer leagues — the faster path is pre-stocking: when inventory sits in the Fontana, California warehouse, a <a href='/shipping/usa/'>reorder ships in 2-5 days</a> with no new production needed, sized to the sizes that always run out first.",
+        ],
+      },
+      {
+        heading: "Sizing and How to Start",
+        paragraphs: [
+          "Size the order by garment measurements, not by body measurements. League rosters span every body type, and bowling cuts are loose by design, so measure a shirt your players already wear and compare it against the <a href='/us-size-guide/'>US size guide</a>. Order a mixed size run from the roster rather than guessing a curve — leftover inventory in one size is the most common waste in team apparel, and a jersey without a roster name on it is the one that never gets worn.",
+          "Four steps to start: write the one-line spec, send artwork and the roster spreadsheet, approve the digital mockup, then order a pre-production sample if this is a new design. Browse the <a href='/products/bowling/'>custom bowling jerseys lineup</a> for the style families, and <a href='/get-a-quote/'>request a quote</a> with your design, roster size and delivery address — you will have an exact number within 24 hours.",
+        ],
+      },
+    ],
+    keyTakeaways: [
+      "Sublimated name and number becomes part of the fabric — it cannot peel, crack or fade, adds no weight, and carries no per-colour or setup fee.",
+      "Rosters are laid out per order: send the spreadsheet and every player's name and number is produced within the same design, women's cuts mixed at no surcharge.",
+      "Classic spec is 160-180 GSM loose-fit polyester with contrasting side panels; V-neck for modern leagues, three-button placket for the retro look.",
+      "MOQ is 50 pieces per design with exact quotes returned within 24 hours; bulk production runs 10-12 days and a full order lands in 15-28 days depending on sampling.",
+      "DDP shipping from Yiwu covers 100+ countries — the EU lane arrives in 12-20 days with IOSS VAT pre-paid, and US reorders from the Fontana CA warehouse ship in 2-5 days.",
+    ],
+    faqs: [
+      {
+        q: "What is the MOQ for custom bowling jerseys?",
+        a: "50 pieces per design for sublimation on polyester. Men's and women's cuts, and every name and number variation from your roster, mix freely within that number — the design defines the run, not the size curve.",
+      },
+      {
+        q: "Will the printed names and numbers peel or crack?",
+        a: "No. Because the name and number are sublimated into the fabric — not stitched or screen-printed on top — they become part of the shirt and will not peel, crack or fade, even after 100+ washes.",
+      },
+      {
+        q: "How do we handle a roster with different names and numbers?",
+        a: "Send the roster spreadsheet — one line per player with name and number. The factory lays out every individual jersey within the same design, up to a two-line name on the upper back, and re-orders next season reuse the template with no setup fee.",
+      },
+      {
+        q: "How long does a custom bowling jersey order take?",
+        a: "Bulk production runs 10-12 days for orders under 5,000 pieces. A complete order takes 15-22 days without a pre-production sample and 20-28 days with one, then add DDP transit — 12-20 days door-to-door to the EU.",
+      },
+    ],
+    isBasedOn: [
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/products/bowling/",
+        name: "Custom Bowling Jerseys — SublimApparel Product Hub",
+        url: "https://sublimapparel.com/products/bowling/",
+        sameAs: "https://sublimapparel.com/products/bowling/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/blog/how-to-prepare-artwork-files-for-sublimation/",
+        name: "How to Prepare Artwork Files for Sublimation — SublimApparel Blog",
+        url: "https://sublimapparel.com/blog/how-to-prepare-artwork-files-for-sublimation/",
+        sameAs: "https://sublimapparel.com/blog/how-to-prepare-artwork-files-for-sublimation/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/pricing/",
+        name: "Pricing & MOQ: How Quotes Are Built — SublimApparel",
+        url: "https://sublimapparel.com/pricing/",
+        sameAs: "https://sublimapparel.com/pricing/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/production/",
+        name: "Production Process & Timeline — SublimApparel",
+        url: "https://sublimapparel.com/production/",
+        sameAs: "https://sublimapparel.com/production/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/shipping/ddp/",
+        name: "DDP Shipping — Duties Paid, Delivered to Your Door — SublimApparel",
+        url: "https://sublimapparel.com/shipping/ddp/",
+        sameAs: "https://sublimapparel.com/shipping/ddp/",
+      },
+    ],
+  },
 ];
 
 export const getPostBySlug = (slug: string): BlogPost | undefined =>
