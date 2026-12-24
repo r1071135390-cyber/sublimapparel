@@ -256,6 +256,11 @@ export function Contact() {
 
     setEmailOk(result.emailSent);
     setStatus("ok");
+    // GA4 lead conversion: this form posts via fetch, which never fires the
+    // native submit event the enhanced measurement listens for.
+    (
+      window as Window & { dataLayer?: { push: (data: object) => void } }
+    ).dataLayer?.push({ event: "form_submit" });
     // Don't clear the form — the user might want to retry or screenshot
   };
 
