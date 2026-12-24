@@ -16,8 +16,8 @@ import { buildBreadcrumbJsonLd } from "@/lib/breadcrumb";
 
 export const metadata = buildPageMetadata({
     // 2026-09-11 (R15-P0-1): was 65 chars — Google SERP limit ~60. Shortened to 52.
-    title: "US Size Guide for Custom Apparel | Specs & Templates",
-    description: "US-spec size charts for custom apparel: men&apos;s, women&apos;s, youth, hoodies. Free Excel template for collecting sizes from your registration system. Subli…",
+    title: "US Size Charts for Custom Apparel — Tees, Hoodies, Polos",
+    description: "US-spec size charts for custom sublimation apparel: men's, women's, youth and hoodie measurements, plus a free Excel template to collect team sizes.",
     keywords: [
     "US size guide",
     "custom apparel size chart",

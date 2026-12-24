@@ -1093,9 +1093,9 @@ export const blogPosts: BlogPost[] = [
     coverImage:"/designer-workstation.webp",
     coverAlt:"Designer workstation with vector artwork and sublimation fabric swatches",
     tags: ["artwork preparation","vector file","sublimation","file formats","design tips","pre-production"],
-    metaTitle: "How to Prepare Sublimation Artwork Files: AI, EPS, PDF, PSD",
+    metaTitle: "Sublimation Artwork Prep: Factory Specs & 5 Costly Mistakes",
     metaDescription:
-"Step-by-step guide to preparing AI, EPS, PDF and PSD files for sublimation printing: DPI, color mode, bleed, and the 5 mistakes that delay production.",
+"The exact file setup our pre-press team requires — DPI, color mode, bleed, fonts — plus 5 artwork mistakes that delay 80% of first sublimation orders.",
     intro: [
 "Sublimation printing rewards clean, well-built artwork and punishes sloppy files. Because the ink dyes the polyester fibers, every pixel of your file ends up on the fabric — there is no ink layer to hide behind, no thread to mask with, no plate to engrave differently. What you send is what you get.",
 "This guide walks you through the exact artwork specifications we ask every B2B client to follow. It is the same checklist our pre-press team uses when we review incoming files, and following it will cut your first-sample approval time in half.",
@@ -2258,7 +2258,7 @@ export const blogPosts: BlogPost[] = [
       "sublimation line setup",
     ],
     metaTitle:
-      "Sublimation Printing Process: 6 Steps | SublimApparel",
+      "Sublimation Printing Process — 6 Factory Steps, Real Temps",
     metaDescription:
       "Sublimation printing process step by step: artwork prep, transfer paper, heat press 200°C / 35 sec, fabric, sewing, QC wash test. MOQ 50 pcs, DDP.",
     intro: [

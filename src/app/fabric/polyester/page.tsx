@@ -8,8 +8,8 @@ import { polyesterFabrics } from "@/lib/fabric-data";
 import { UnifiedContactCta } from "@/components/unified-contact-cta";
 
 export const metadata = buildPageMetadata({
-    title: "All-Over Polyester Printing | Sublimation on 100% Polyester",
-    description: "Custom all-over printing on 100% polyester apparel. Dye sublimation, photorealistic color, zero hand feel, and no setup fee. From sportswear and esports to...",
+    title: "Polyester Sublimation: All-Over Printing on 100% Polyester",
+    description: "Custom all-over printing on 100% polyester apparel: dye sublimation with photorealistic color, zero hand feel and no setup fees for sportswear & esports.",
     keywords: [
     "all-over polyester printing",
     "100% polyester printing",
