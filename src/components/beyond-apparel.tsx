@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { RequestQuoteLink } from "@/components/request-quote-link";

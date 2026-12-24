@@ -1,6 +1,13 @@
-"use client";
-
 import dynamic from "next/dynamic";
+import { Industries } from "@/components/industries";
+import { UseCases } from "@/components/use-cases";
+
+// 2026-12-24: Industries and UseCases have no client-side state or
+// handlers (Link/lucide only), so they are imported directly and render
+// on the server — previously they were dynamic() imports inside this
+// "use client" wrapper, which shipped them as client chunks and hydrated
+// them on idle for no benefit. The remaining sections here (InquiryCTA,
+// HomeExtras, Contact) genuinely need the client, so they stay dynamic().
 
 // Below-fold client components: lazy-load on the client so the initial
 // HTML payload is much smaller. Each gets a lightweight skeleton so
@@ -41,19 +48,13 @@ const LogoWall = dynamic(
   () => import("@/components/home-extras").then((m) => m.LogoWall),
   { loading: () => <SectionSkeleton aspect="narrow" /> },
 );
-const Industries = dynamic(
-  () => import("@/components/industries").then((m) => m.Industries),
-  { loading: () => <SectionSkeleton aspect="wide" /> },
-);
 // 2026-09-15 (R69): "By Use Case" homepage section, dynamically
 // imported so the 7 new scenario pages get a dedicated above-fold
 // entry point on the home page without bloating the initial JS
 // bundle. Sits between Industries and HomeExtras for natural
 // narrative flow (broad verticals → narrow use-cases → extras).
-const UseCases = dynamic(
-  () => import("@/components/use-cases").then((m) => m.UseCases),
-  { loading: () => <SectionSkeleton aspect="wide" /> },
-);
+// 2026-12-24: converted to a direct server-component import (see
+// comment at top).
 const HomeExtras = dynamic(
   () => import("@/components/home-extras").then((m) => m.HomeExtras),
   { loading: () => <SectionSkeleton aspect="narrow" /> },

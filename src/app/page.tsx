@@ -10,15 +10,19 @@ import { LazyClientSections } from "@/components/home/lazy-client-sections";
 // answer in the first DOM pass. Content sourced from tldr-content.ts.
 import { GeoAnswerBlock } from "@/components/geo-answer-block";
 import { getPageTldr } from "@/lib/tldr-content";
-import {
-  Features,
-  Process,
-  BeyondApparel,
-  ArtworkCTA,
-  HowItWorks,
-  Products,
-  DDP,
-} from "@/components/home/home-below-fold";
+// 2026-12-24: these nine below-fold sections have no client-side state or
+// handlers (Link/Image/lucide only), so they are imported directly as
+// server components. Previously they came via the "use client" wrapper
+// home-below-fold.tsx with ssr:false — SSR shipped skeletons and every
+// section rendered client-side on idle, the single biggest hydration cost
+// on the home page.
+import { Features } from "@/components/features";
+import { Process } from "@/components/process";
+import { BeyondApparel } from "@/components/beyond-apparel";
+import { ArtworkCTA } from "@/components/artwork-cta";
+import { HowItWorks } from "@/components/how-it-works";
+import { Products } from "@/components/products";
+import { DDP } from "@/components/ddp";
 
 export const metadata = buildPageMetadata({
     // 2026-09-13 (R59): home title CTR rewrite — pre-R59 was
