@@ -74,7 +74,7 @@ export function HowItWorks() {
             return (
               <div
                 key={s.num}
-                className="group relative flex flex-col border-2 border-white/20 bg-white/5 p-6 backdrop-blur-sm transition-all hover:border-[#ff4d00] hover:bg-white/10"
+                className="group relative flex flex-col border-2 border-white/20 bg-[#161616] p-6 transition-all hover:border-[#ff4d00] hover:bg-[#1f1f1f]"
               >
                 {/* Top row: number + icon */}
                 <div className="mb-6 flex items-start justify-between">
