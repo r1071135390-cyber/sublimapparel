@@ -1391,12 +1391,14 @@ export const blogPosts: BlogPost[] = [
     // mid-word in search snippets. Replaced with the plan title
     // "Polyester vs Cotton for Sublimation: Which Fabric Is Better?"
     // (60 chars exactly — no truncation, no mid-word cut).
-    metaTitle: "Polyester vs Cotton for Sublimation: Which Prints Better?",
-    // 2026-11-17 (R137): meta description was 165 chars and got truncated
-    // with an ellipsis. Now 159 chars, US spelling ("color") to stay
-    // consistent with the rest of the site.
+    metaTitle: "Sublimation vs Cotton: Which Prints Better? Factory-Tested",
+    // 2026-12-24 (GSC export): the query set at pos 4–20 reads both word
+    // orders ("cotton vs subli", "sublimation vs cotton", "sublimation t
+    // shirt vs cotton"), so the title now leads with "Sublimation vs
+    // Cotton" (57 chars, no truncation). Description adds the wash-test and
+    // alternatives hooks that were missing.
     metaDescription:
-      "Polyester vs cotton for sublimation: polyester wins on color and durability, cotton on comfort. Compare cost, feel, wash-fastness and print quality.",
+      "Sublimation vs cotton, factory-tested: real wash results, cost and feel compared, plus the cotton-safe DTG/DTF routes for all-over prints.",
     intro: [
 "This is the most common question we get from new B2B clients: can we sublimate on cotton? The short answer is no. The longer answer is: here is what cotton does instead, here is what polyester does, and here is what to order when your design brief says 100% cotton but you really want an all-over print.",
 "We run both polyester and cotton apparel in our Yiwu factory every week. This comparison is from production data, not marketing copy — including the actual wash-test results from our QC lab.",

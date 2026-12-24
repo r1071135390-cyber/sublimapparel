@@ -7,11 +7,12 @@ import { buildUsWarehouseGraph } from "@/lib/breadcrumb";
 import { PageGeoAnswerBlock } from "@/components/geo-answer-block";
 
 export const metadata = buildPageMetadata({
-    // 2026-09-11 push (Round 5): expanded description from 64 → 152 chars so it
-    // fits Google's 160-char SERP cap and gives a more complete picture of the
-    // page (placeholder US warehouse, occasional overstock buffer, not standard).
-    title: "SublimApparel US Warehouse in Fontana, CA: What We Offer",
-    description: "An honest note about our US warehouse address in Fontana, CA. A placeholder service for occasional overstock buffer storage, not a standard feature.",
+    // 2026-12-24 (GSC export): the top display queries for this page are the
+    // verbatim street address ("13052 jurupa ave fontana ca", 103 imps at
+    // pos 9.6, plus "13052 jurupa ave", 42 imps) — the old title/description
+    // never contained the address, so CTR was 0%. Address now leads both.
+    title: "US Warehouse: 13052 Jurupa Ave, Fontana CA 92335",
+    description: "Our US buffer warehouse sits at 13052 Jurupa Ave, Fontana, CA 92335. Occasional overstock storage and 2–5 day domestic shipping for custom apparel.",
     keywords: [
     "US warehouse",
     "Fontana CA warehouse",
