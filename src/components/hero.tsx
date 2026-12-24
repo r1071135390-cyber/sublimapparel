@@ -70,7 +70,7 @@ export function Hero() {
               height={900}
               loading="eager"
               /* eslint-disable-next-line react/no-unknown-property */
-              fetchPriority="low"
+              fetchPriority="high"
               className="absolute inset-0 h-full w-full object-cover object-center brightness-105"
               decoding="async"
             />

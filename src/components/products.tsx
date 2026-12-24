@@ -122,7 +122,7 @@ export function Products() {
             >
               {/* Color label */}
               <div
-                className={`inline-block ${cat.color} mb-4 border-2 border-black px-3 py-1 text-xs font-black uppercase tracking-widest text-white`}
+                className={`inline-block ${cat.color} mb-4 border-2 border-black px-3 py-1 text-xs font-black uppercase tracking-widest text-black`}
               >
                 {cat.label}
               </div>

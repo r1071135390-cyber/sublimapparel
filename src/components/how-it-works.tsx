@@ -85,7 +85,7 @@ export function HowItWorks() {
                 </div>
 
                 {/* Step name */}
-                <div className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-white/80">
+                <div className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#d4d4d4]">
                   Step {s.num} · {s.title}
                 </div>
 
@@ -95,7 +95,7 @@ export function HowItWorks() {
                 </h3>
 
                 {/* Description */}
-                <p className="mb-5 text-sm leading-relaxed text-white/75">
+                <p className="mb-5 text-sm leading-relaxed text-[#cfcfcf]">
                   {s.desc}
                 </p>
 
@@ -104,7 +104,7 @@ export function HowItWorks() {
                   {s.bullets.map((b) => (
                     <li
                       key={b}
-                      className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-white/70"
+                      className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#c9c9c9]"
                     >
                       <span className="h-1 w-1 rounded-full bg-[#ff4d00]" />
                       {b}

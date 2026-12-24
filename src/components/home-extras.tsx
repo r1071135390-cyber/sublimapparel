@@ -345,7 +345,7 @@ function RecentCaseStudies() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 flex items-end justify-between gap-4 flex-wrap">
           <div>
-            <p className="text-[#cc3d00] text-xs font-bold tracking-[0.2em] uppercase mb-3">Recent work</p>
+            <p className="text-[#ff4d00] text-xs font-bold tracking-[0.2em] uppercase mb-3">Recent work</p>
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight">Case studies from the line</h2>
             <p className="mt-3 text-white/80 text-base max-w-2xl">Real production runs, real numbers, shipped to real customers across the US, EU, and the UK.</p>
           </div>
