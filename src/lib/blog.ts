@@ -4522,6 +4522,124 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "custom-sublimation-apparel-pricing-guide",
+    title: "Custom Sublimation Apparel Pricing: What Drives Your Cost Per Piece",
+    excerpt:
+      "Why two sublimation quotes for the same shirt can differ by a third: the five cost drivers a factory actually prices — fabric weight, design coverage, quantity, destination and freight term — and how to compare quotes so you are never comparing two different garments.",
+    category: "Product Guide",
+    date: "2026-12-24",
+    readTime: "7 min read",
+    author: "SublimApparel Team",
+    coverImage: "/blog/sublimation-printer-factory.jpeg",
+    coverAlt: "Industrial wide-format sublimation printer applying heat transfer to white polyester fabric on a Yiwu factory production line, CMYK ink cartridges visible",
+    tags: ["sublimation pricing", "custom apparel cost", "moq", "ddp shipping", "b2b apparel", "factory pricing"],
+    metaTitle: "Custom Sublimation Apparel Pricing: Cost Drivers Explained",
+    metaDescription:
+      "What drives custom sublimation pricing: fabric weight, design coverage, quantity, destination and freight terms. Factory-side breakdown, MOQ 50, quotes in 24h.",
+    intro: [
+"Ask three factories to price the same sublimated jersey and you will get three different numbers — none of them wrong, all of them priced on different assumptions. Sublimation quotes are built bottom-up from a handful of variables, and every conversation about price is really a conversation about one of them.",
+"This guide is the factory-side breakdown: what actually moves your cost per piece, which levers are worth pulling and which save pennies while costing weeks, and how to line two quotes up side by side so you are comparing the same garment. It applies across everything we print — <a href='/products/t-shirts/'>t-shirts</a>, <a href='/products/hoodies/'>hoodies</a>, <a href='/products/cycling/'>cycling kits</a> and full <a href='/teams-sports-apparel/'>team programmes</a> alike.",
+    ],
+    sections: [
+      {
+        heading: "The Five Drivers Behind Every Sublimation Quote",
+        paragraphs: [
+"Sublimation is unusual among printing methods in that the printing itself is essentially free: dye bonds into the fabric in one pass, so there is no per-colour charge, no screen fee and no setup cost per design. That is why a full-bleed photographic print costs the same to produce as a single-colour chest mark — the artwork is not the variable. What is left is everything around the printing:",
+        ],
+      },
+      {
+        heading: "1. Fabric Weight and Knit",
+        paragraphs: [
+"Fabric is the largest single line in the garment cost. A 160 GSM interlock prices visibly below a 280 GSM heavyweight knit, and specialty knits — pique, mesh, brushed-back fleece for <a href='/products/hoodies/'>hoodies</a> — each sit at their own level. Weight also changes the feel and the use case: 160-180 GSM for team wear, 200+ for retail-quality pieces. The lever worth knowing: moving down one weight class usually saves more than any negotiation will, and moving up one buys a garment your customers can resell at a higher price. Match the weight to the programme instead of defaulting to the heaviest.",
+        ],
+      },
+      {
+        heading: "2. Design Coverage Is (Almost) Free — Style Complexity Is Not",
+        paragraphs: [
+"Because dye bonds in a single pass, a jersey covered edge-to-edge in artwork costs nearly the same as a plain body with a small logo. What does add cost is construction complexity: contrast panels that need separate pattern pieces, raglan sleeves, zippered pockets, taped seams. Each adds cutting and sewing minutes, and those minutes are the second-largest line after fabric. If your budget is tight, simplifying the construction — not the artwork — is where the money is.",
+        ],
+      },
+      {
+        heading: "3. Quantity and the MOQ Curve",
+        paragraphs: [
+"The MOQ for sublimation on polyester is <a href='/how-to-order-custom-apparel-samples/'>50 pieces per design</a>, and the price curve is steep at the bottom and flat at the top. At 50-100 pieces you are paying for the fixed costs a run carries regardless of size: pattern making, sample approval, dye-lot minimums on the base fabric. By 500 pieces those are spread thin; past 1,000 the curve is nearly flat. Two practical consequences: consolidating styles into one larger order prices better than splitting into several small ones, and re-orders of an approved design skip the sample stage entirely, which pulls the effective cost down without touching the unit price.",
+        ],
+      },
+      {
+        heading: "4. Destination Market",
+        paragraphs: [
+"Where the goods land changes the landed cost more than most buyers expect. Freight class, duties, VAT handling and last-mile delivery all vary by market — which is why we quote DDP by destination. A door-to-door price to the <a href='/shipping/eu/'>EU runs 12-20 days with IOSS VAT pre-paid</a>, while US programmes can pre-stock in <a href='/shipping/us-warehouse/'>Fontana, CA</a> so re-orders ship domestically in 2-5 days. The same garment, three destination strategies, three different effective costs — the factory quote only ever shows you the piece you asked about, so always state the destination at the quote stage.",
+        ],
+      },
+      {
+        heading: "5. Freight Term: FOB, CIF or DDP",
+        paragraphs: [
+"The printed number on a quote is only comparable if every quote uses the same trade term. An FOB price looks lowest and is not — it stops at the Chinese port, leaving freight, customs, duties and inland delivery for you to arrange. <a href='/shipping/ddp/'>DDP</a> bundles all of it into the number you approve, which is why <a href='/compare/ddp-vs-fob/'>DDP vs FOB comparisons</a> almost always end with DDP as the cheaper landed cost for buyers without an import setup. When we quote DDP, production, international freight, clearance, duties and last-mile are all inside the price you sign.",
+        ],
+      },
+      {
+        heading: "How to Compare Two Quotes Honestly",
+        paragraphs: [
+"Send every supplier the same one-line spec — garment type, fabric weight, design description, quantity, destination, trade term — and the quotes become comparable. Then check the details that silently change the garment: GSM tolerance (a '180 GSM' knit can legally be 170), whether a pre-production sample is charged and credited, and whether the MOQ counts mixed sizes as one run (ours do — the <a href='/how-to-order-custom-team-jerseys/'>design defines the run</a>, not the size curve). If one quote is materially cheaper, the difference is hiding in one of these lines, not in the supplier's generosity.",
+        ],
+      },
+      {
+        heading: "What You Can Expect From Us",
+        paragraphs: [
+"We return <a href='/pricing/'>exact quotes within 24 hours</a> of receiving your design, quantity and destination, MOQ 50 pieces per design, bulk production 10-12 days for orders under 5,000 pieces. Digital mockups come back in 1-2 days so you can see the garment before you commit, and pre-production samples are optional for re-orders of approved designs. <a href='/get-a-quote/'>Send your spec</a> and we will price it — including the DDP door price, not just the factory gate.",
+        ],
+      },
+    ],
+    keyTakeaways: [
+      "Sublimation printing itself is free of per-colour and setup charges — fabric, construction, quantity, destination and freight term are what your price is actually made of.",
+      "Fabric weight is the largest lever: one weight class moves the price more than any negotiation, so match weight to programme instead of defaulting heavier.",
+      "MOQ 50 pieces per design, mixed sizes counted as one run; the price curve is steep under 100 pieces and nearly flat past 1,000.",
+      "Destination changes landed cost: EU DDP with IOSS arrives in 12-20 days; US re-orders from the Fontana CA warehouse ship domestically in 2-5 days.",
+      "Compare quotes only on the same trade term — FOB hides freight, duties and last-mile that DDP bundles into the signed price.",
+    ],
+    faqs: [
+      {
+        q: "Does a full-coverage print cost more than a small logo?",
+        a: "No. Sublimation bonds dye into the fabric in one pass regardless of artwork, so there is no per-colour charge and no setup fee. Construction complexity — panels, zips, seams — is what adds cost, not the size of the print.",
+      },
+      {
+        q: "Why did my second quote come back higher than the first?",
+        a: "The most common causes: a heavier fabric weight, a different trade term (FOB vs DDP), a specialty knit, or a lower quantity where fixed costs spread across fewer pieces. Ask the factory to itemise the fabric weight and term — the difference is always in a spec line.",
+      },
+      {
+        q: "What quantity gets the best price?",
+        a: "The price curve is steep from MOQ 50 up to about 500 pieces as fixed costs amortise, then nearly flat past 1,000. Consolidating styles into one order and combining re-orders of approved designs both price better than several small runs.",
+      },
+      {
+        q: "Is DDP really cheaper than FOB once everything is counted?",
+        a: "For most buyers without an import setup, yes — FOB leaves freight, customs, duties and inland delivery for you to arrange, and each stage adds margin and friction. DDP bundles them into one price, and our <a href='/compare/ddp-vs-fob/'>DDP vs FOB breakdown</a> shows where the savings come from.",
+      },
+    ],
+    isBasedOn: [
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/pricing/",
+        name: "Pricing & MOQ: How Quotes Are Built — SublimApparel",
+        url: "https://sublimapparel.com/pricing/",
+        sameAs: "https://sublimapparel.com/pricing/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/shipping/ddp/",
+        name: "DDP Shipping — Duties Paid, Delivered to Your Door — SublimApparel",
+        url: "https://sublimapparel.com/shipping/ddp/",
+        sameAs: "https://sublimapparel.com/shipping/ddp/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/production/",
+        name: "Production Process & Timeline — SublimApparel",
+        url: "https://sublimapparel.com/production/",
+        sameAs: "https://sublimapparel.com/production/",
+      },
+    ],
+  },
 ];
 
 export const getPostBySlug = (slug: string): BlogPost | undefined =>
