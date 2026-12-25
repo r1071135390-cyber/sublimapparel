@@ -146,7 +146,7 @@ const linkGroups = [
       // from the high-authority homepage + footer.
       { label: "Sublimation vs screen print vs DTG", href: "/compare/sublimation-vs-dtg" },
       { label: "Sublimation vs screen printing", href: "/compare/sublimation-vs-screen-print" },
-      { label: "Polyester vs cotton for sublimation", href: "/compare/polyester-vs-cotton-sublima" },
+      { label: "Polyester vs cotton for sublimation", href: "/blog/polyester-vs-cotton-sublima-fabric" },
       { label: "DDP vs FOB shipping from China", href: "/compare/ddp-vs-fob" },
       // 2026-09-11 (Round 13): /technique/ (priority 0.85, 20 sub-pages) was an
       // orphan page — no navbar or footer links. Adding it here so Google can

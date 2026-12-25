@@ -286,7 +286,7 @@ const related = [
     desc: "When to use DTG on cotton instead of sublimation on polyester.",
   },
   {
-    href: "/compare/polyester-vs-cotton-sublima/",
+    href: "/blog/polyester-vs-cotton-sublima-fabric/",
     title: "Polyester vs Cotton for Sublimation",
     desc: "Why polyester is the canonical sublimation substrate.",
   },

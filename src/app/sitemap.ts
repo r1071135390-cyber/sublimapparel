@@ -130,7 +130,8 @@ const ROUTES: SitemapRoute[] = [
   { path: "/tag", priority: 0.5, changeFrequency: "monthly" }, // tag archive hub
 
   // ── L3 Comparison pages (B2B decision-funnel SEO) ──────
-  { path: "/compare/polyester-vs-cotton-sublima", priority: 0.85, changeFrequency: "monthly" },
+  // 2026-12-25: /compare/polyester-vs-cotton-sublima removed — merged into
+  // /blog/polyester-vs-cotton-sublima-fabric (301 via public/_redirects).
   { path: "/compare/sublimation-vs-dtg", priority: 0.85, changeFrequency: "monthly" },
   // 2026-09-11 (Round 14): was 0.8 — bumping to 0.85 to match the other two
   // compare pages. DDP vs FOB is equally high-intent (B2B logistics decision).

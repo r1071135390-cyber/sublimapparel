@@ -55,3 +55,13 @@
 # ============================================================================
 /blog/feed.xml            /blog/feed.xml/index.xml       200
 /blog/feed.xml/*          /blog/feed.xml/index.xml       200
+
+# ============================================================================
+# 2026-12-25 (cannibalisation): /compare/polyester-vs-cotton-sublima merged
+# into /blog/polyester-vs-cotton-sublima-fabric. Both pages ranked pos 6-8
+# on the same query set and split signals; the blog version (pos 6.8,
+# ~1054 imps/28d) is the survivor, the compare page's side-by-side table
+# and FAQ set were merged into the post body. GSC data 2026-12-24.
+# ============================================================================
+/compare/polyester-vs-cotton-sublima        /blog/polyester-vs-cotton-sublima-fabric/      301
+/compare/polyester-vs-cotton-sublima/*      /blog/polyester-vs-cotton-sublima-fabric/      301

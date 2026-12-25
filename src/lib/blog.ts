@@ -1411,6 +1411,28 @@ export const blogPosts: BlogPost[] = [
 "That is the whole story. The rest of this post explains why polyester wins on print, why cotton wins on comfort, and what to actually do for common B2B use cases.",
         ],
       },
+      // 2026-12-25 (cannibalisation): the /compare/polyester-vs-cotton-sublima
+      // page was merged into this post (it now 301s here), so the side-by-side
+      // table from that page lives in this section. All numbers match the
+      // compare page exactly — no new claims introduced.
+      {
+        heading: "At a Glance: Side-by-Side Comparison",
+        paragraphs: [
+          "<table class='w-full text-sm my-6' itemScope itemType='https://schema.org/Table'><thead><tr><th class='px-3 py-3 text-left border-2 border-black bg-black text-white font-black uppercase tracking-widest'>Feature</th><th class='px-3 py-3 text-left border-2 border-black bg-black text-white font-black uppercase tracking-widest'>Polyester (sublimation)</th><th class='px-3 py-3 text-left border-2 border-black bg-black text-white font-black uppercase tracking-widest'>Cotton (DTG / DTF)</th></tr></thead><tbody>"
+          + "<tr><td class='px-3 py-2 border-2 border-black font-bold'>Print process</td><td class='px-3 py-2 border-2 border-black'>Heat-transfer sublimation (dye → fiber)</td><td class='px-3 py-2 border-2 border-black'>DTG / DTF all-over digital print</td></tr>"
+          + "<tr><td class='px-3 py-2 border-2 border-black font-bold'>Color vibrancy</td><td class='px-3 py-2 border-2 border-black'>★★★★★ Edge-to-edge, unlimited colors</td><td class='px-3 py-2 border-2 border-black'>★★★★☆ Full color, slight texture on heavy coverage</td></tr>"
+          + "<tr><td class='px-3 py-2 border-2 border-black font-bold'>Hand feel</td><td class='px-3 py-2 border-2 border-black'>Smooth, lightweight, slightly waxy when ink-heavy</td><td class='px-3 py-2 border-2 border-black'>Soft, natural, breathable — no plastic feel</td></tr>"
+          + "<tr><td class='px-3 py-2 border-2 border-black font-bold'>Durability</td><td class='px-3 py-2 border-2 border-black'>Lifetime — dye is part of the fiber</td><td class='px-3 py-2 border-2 border-black'>50+ wash cycles, gradually softens</td></tr>"
+          + "<tr><td class='px-3 py-2 border-2 border-black font-bold'>Moisture-wicking</td><td class='px-3 py-2 border-2 border-black'>Yes (especially brushed-poly, pbt-stretch)</td><td class='px-3 py-2 border-2 border-black'>No (absorbs sweat)</td></tr>"
+          + "<tr><td class='px-3 py-2 border-2 border-black font-bold'>Sample lead time</td><td class='px-3 py-2 border-2 border-black'>5–7 days</td><td class='px-3 py-2 border-2 border-black'>5–7 days</td></tr>"
+          + "<tr><td class='px-3 py-2 border-2 border-black font-bold'>Bulk lead time</td><td class='px-3 py-2 border-2 border-black'>7–15 days</td><td class='px-3 py-2 border-2 border-black'>10–18 days (DTG slower than sublimation)</td></tr>"
+          + "<tr><td class='px-3 py-2 border-2 border-black font-bold'>Wholesale price</td><td class='px-3 py-2 border-2 border-black'>$6.5–$14 per piece</td><td class='px-3 py-2 border-2 border-black'>$8.5–$18 per piece</td></tr>"
+          + "<tr><td class='px-3 py-2 border-2 border-black font-bold'>MOQ</td><td class='px-3 py-2 border-2 border-black'>50 pcs per design</td><td class='px-3 py-2 border-2 border-black'>50 pcs per design</td></tr>"
+          + "<tr><td class='px-3 py-2 border-2 border-black font-bold'>Best for</td><td class='px-3 py-2 border-2 border-black'>Race jerseys, team kits, esports, performance</td><td class='px-3 py-2 border-2 border-black'>Lifestyle merch, retail, casual events, fashion</td></tr>"
+          + "</tbody></table>",
+          "Pricing shown is factory-direct for MOQ 100+ designs; volume discounts apply above 500 pieces, and all quotes include DDP shipping to 100+ countries. Bulk lead time is the number buyers forget to ask about until it is too late: DTG decoration adds roughly 3–5 days over sublimation at the same quantity, so if your launch date is fixed, polyester usually ships first.",
+        ],
+      },
       {
         heading: "How Polyester and Cotton Behave Under Sublimation",
         paragraphs: [
@@ -1514,6 +1536,14 @@ export const blogPosts: BlogPost[] = [
       {
         q: "What is the best fabric blend for sublimation?",
         a: "The best blend for sublimation is 90/10 or 80/20 polyester-spandex. The polyester provides the surface for the dye to bond, and the spandex adds 4-way stretch for athletic fit. Cotton-poly blends (50/50, 65/35) can be sublimated but the colors will look muted or washed-out because cotton does not bond with the dye — we generally do not recommend them for vibrant full-color artwork.",
+      },
+      {
+        q: "Is polyester or cotton better for sports uniforms?",
+        a: "Polyester is the industry standard for performance uniforms — moisture-wicking, lightweight, edge-to-edge print, no print feel. Cotton is reserved for lifestyle merch, fashion retail, and casual event apparel where a natural hand feel is preferred over moisture management.",
+      },
+      {
+        q: "What is the MOQ and lead time for cotton orders?",
+        a: "Same MOQ as polyester at our factory: 50 pieces per design. Samples take 5–7 days for both routes; bulk runs 7–15 days on polyester sublimation versus 10–18 days on cotton DTG/DTF because digital decoration is slower than dye sublimation at the same quantity.",
       },
       {
         q: "Is polyester bad for your skin?",

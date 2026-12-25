@@ -675,7 +675,7 @@ export const PAGE_TLDR: Record<string, PageTldr> = {
     ],
     internalSources: [
       { label: "Sublimation vs DTG", href: "/compare/sublimation-vs-dtg/" },
-      { label: "Polyester vs cotton sublimation", href: "/compare/polyester-vs-cotton-sublima/" },
+      { label: "Polyester vs cotton sublimation", href: "/blog/polyester-vs-cotton-sublima-fabric/" },
       { label: "Cotton fabric", href: "/fabric/cotton/" },
     ],
     lastReviewed: LAST_REVIEWED,
@@ -721,26 +721,9 @@ export const PAGE_TLDR: Record<string, PageTldr> = {
     lastReviewed: LAST_REVIEWED,
   },
 
-  "/compare/polyester-vs-cotton-sublima/": {
-    question: "Polyester vs cotton for sublimation apparel — which is better?",
-    answer:
-      "Polyester is the native substrate for dye-sublimation — the ink bonds directly into the fibers, producing edge-to-edge all-over prints with zero hand feel. 100% cotton cannot accept disperse sublimation ink, but our proprietary allover digital print on cotton uses reactive dyes with cut-and-sew chemistry to deliver true full-body edge-to-edge prints on 100% cotton with a soft natural hand feel. Use polyester for sports, performance, esports, racing, cycling. Use cotton for fashion, lifestyle, premium feel, eco-conscious brands. Both are run in-house, MOQ 50 pcs.",
-    stats: [
-      { value: "Zero", label: "Poly hand feel", detail: "Print becomes the fabric" },
-      { value: "Soft", label: "Cotton hand feel", detail: "Reactive dye chemistry" },
-      { value: "50", label: "MOQ", detail: "Same for both" },
-      { value: "100+", label: "DDP countries" },
-    ],
-    citations: [
-      { label: "OEKO-TEX Standard 100", href: "https://www.oeko-tex.com/en/our-standards/standard-100-by-oeko-tex", date: "2024" },
-    ],
-    internalSources: [
-      { label: "Poly vs cotton sublimation", href: "/compare/polyester-vs-cotton-sublima/" },
-      { label: "Cotton fabric", href: "/fabric/cotton/" },
-      { label: "Polyester fabric", href: "/fabric/polyester/" },
-    ],
-    lastReviewed: LAST_REVIEWED,
-  },
+  // 2026-12-25: "/compare/polyester-vs-cotton-sublima/" GEO entry removed —
+  // that page was merged into /blog/polyester-vs-cotton-sublima-fabric (301
+  // via public/_redirects), so its answer block is no longer reachable.
 
   // =====================================================================
   // SHIPPING PAGES (8)
