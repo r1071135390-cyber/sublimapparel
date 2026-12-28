@@ -4670,6 +4670,142 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "custom-sublimated-basketball-jerseys-guide",
+    title: "Custom Sublimated Basketball Jerseys: Team Buyer's Guide",
+    excerpt:
+      "Why basketball is the easiest sport to outfit with sublimation: reversible options, mesh and birdseye knits, per-player rosters in one run, MOQ 50 pieces and 10-12 day production — the factory-side spec sheet for teams, leagues and streetwear brands.",
+    category: "Product Guide",
+    date: "2026-12-28",
+    readTime: "7 min read",
+    author: "SublimApparel Team",
+    coverImage: "/products/0025/1.webp",
+    coverAlt:
+      "Four-view product photo of custom basketball jerseys and matching shorts: a light blue and a white sleeveless jersey with navy and red THUNDER wordmark and number 33 on the chest and a large 33 on the back, each shown with matching drawstring shorts with navy trim",
+    tags: [
+      "custom basketball jerseys",
+      "sublimation printing",
+      "team jerseys",
+      "reversible jerseys",
+      "name and number",
+      "moq",
+      "b2b apparel",
+    ],
+    metaTitle: "Custom Sublimated Basketball Jerseys: Buyer's Guide | SublimApparel",
+    metaDescription:
+      "Factory guide to custom basketball jerseys: birdseye vs mesh knits, reversible options, sublimated name & number per player, MOQ 50 pcs, 10-12 day production, DDP shipping.",
+    intro: [
+      "Basketball is the most forgiving sport to outfit with custom kit — no collars to construct, no pockets to place, and a jersey that is essentially two decorated panels sewn together. That simplicity is why sublimation dominates the category: every stripe, gradient and player number is dyed into the fabric, and the jersey survives a full season of bodies on hardwood and 50-wash laundry cycles without a print crack.",
+      "This is the factory-side buying guide for <a href='/products/all/all-over-print-basketball-jersey-kit/'>custom basketball jerseys</a>: what to spec before you ask for a quote, how the knit choice changes the jersey, how per-player rosters work inside one run, and what MOQ, pricing and timelines look like. The short version lives on the product page; this guide is everything around it, drawn from league and club orders we run every week.",
+    ],
+    sections: [
+      {
+        heading: "The Spec Sheet: Fit, Neckline and Cut",
+        paragraphs: [
+          "Start with the cut. The classic basketball jersey is sleeveless with wide armholes and drops well below the hip — the on-court default that most leagues and clubs want. A slimmer athletic cut trims the body and armhole for streetwear and retail programmes, where the jersey is bought to be worn off the court rather than on it. Say which one you want in the spec, because 'basketball jersey' alone gets you the classic cut and streetwear brands are sometimes surprised by how loose it is.",
+          "Then the neckline. A round crew neck is the modern default; a V-neck carries the retro college look. Reversible construction is the option that makes basketball unique — two complete jerseys sewn back-to-back, one light and one dark, so a team can flip for home and away games without owning two sets. The <a href='/products/all/all-over-print-basketball-jersey-kit/'>basketball jersey kit</a> offers the reversible option on all three fabrics, and it is the single most requested feature from school programmes that buy one kit per player per season.",
+          "Match the shorts while you are at it. Coordinating shorts in the same fabric and colourway are produced in the same sublimation run, with the number printed on the leg and an elastic drawstring waist. Ordering jerseys and shorts as one kit line prices better than two separate runs, and the kit arrives looking like one programme instead of two.",
+        ],
+      },
+      {
+        heading: "Fabric: Birdseye, Mesh or Plain Weave",
+        paragraphs: [
+          "Basketball jerseys run on three knits, and the choice changes how the jersey feels and how the print reads. Birdseye — the small honeycomb-textured knit, most commonly at 210 GSM — is the classic on-court fabric: it drapes with body, holds a structured silhouette and prints cleanly. Mesh is the open-hole knit that maximises airflow; it is the lightest option on the shoulder and the traditional choice for hot gyms and summer leagues, though its open texture shows more of the fabric through the design. Plain weave is the smoothest surface and the best canvas for photographic and gradient artwork, which is why streetwear collaborations usually land on it.",
+          "All three take sublimation, and weight is adjustable across the 100-240 GSM range regardless of knit. A heavier knit (200-240 GSM) gives a retail-weight drape that streetwear buyers want; a lighter one (140-160 GSM) is what summer leagues and youth programmes order for the same reason runners do — less fabric to carry at minute 40. If you are unsure, ask for a fabric swatch before the sample; the weight difference is obvious in the hand.",
+        ],
+      },
+      {
+        heading: "Name & Number: One Run, Every Player Different",
+        paragraphs: [
+          "Basketball is a per-player sport — the number is the identity of the garment — and sublimation handles it better than any applied method because the numbers are dyed into the fabric and cannot crack off a rebound hit or a washing machine. There is no per-colour charge and no setup fee, so a two-colour front wordmark with a player number beneath costs the same as a plain single digit.",
+          "Rosters are handled per order, not per shirt. Send the roster spreadsheet — one line per player with name, number and size — and the factory lays out every individual jersey within the same design: player name on the upper back, number on chest and back, and the number repeated on the shorts leg if the kit includes them. Sizes mix freely within the run, which matters for a sport where rosters genuinely span youth smalls to 3XL bigs.",
+          "Re-orders for next season reuse the same template with a new roster and no setup fee — the design stays, the names change, and the order skips straight to bulk. For the artwork side, the <a href='/blog/how-to-prepare-artwork-files-for-sublimation/'>artwork preparation guide</a> covers file formats and full-bleed layout; if all you have is a photo of a jersey you want matched, say so and the factory drafts the mockup.",
+        ],
+      },
+      {
+        heading: "Design: What Sublimation Unlocks on a Basketball Jersey",
+        paragraphs: [
+          "Because every colour is free, the design stops being a compromise. League teams print their colours edge to edge, gradients run across the whole body, and sponsor logos land in their exact brand colours at no penalty — which is why club sponsors in basketball accept the jersey print where they balk at an embroidery invoice. Pinstripes, side-panel blocks, halftone textures and repeating motifs all print as part of the fabric.",
+          "Keep the hierarchy a jersey needs: a wordmark or team mark across the chest, the player number beneath it and repeated large on the back, the player name above the back number. That is the on-court read every league expects. Streetwear programmes invert it — an oversized graphic on the body, a small number as an accent — and plain weave carries that look best.",
+          "The four-view photo above shows the layout logic in practice: wordmark and number front, number back, matching shorts with the number on the leg. A team can run the same design in two colourways — light and dark — in one order, which is how the reversible option gets built.",
+        ],
+      },
+      {
+        heading: "MOQ, Pricing and Timeline",
+        paragraphs: [
+          "The MOQ is 50 pieces per design, with every size and every player's name-and-number variation counting inside the 50 — the design defines the run. A ten-player team ordering five jerseys each meets it; a league ordering 200 mixed across its clubs sails past it. The factory returns <a href='/pricing/'>exact quotes within 24 hours</a> of receiving the design, roster size and delivery address; digital mockups come back in 1-2 days so the design is settled before anything is cut.",
+          "Bulk production runs 10-12 days for orders under 5,000 pieces, and a complete order lands in 15-22 days without a pre-production sample or 20-28 days with one. For a new design the sample is the checkpoint where a colour or fit problem costs nothing; for a roster re-order of an approved design, skip it. Plan backwards from the first game, and see <a href='/production/'>how the production schedule runs day by day</a>.",
+          "Shipping is simplest as <a href='/shipping/ddp/'>DDP</a> — the approved quote covers production, freight, customs, duties and last-mile, and the <a href='/shipping/eu/'>EU lane arrives in 12-20 days with IOSS VAT pre-paid</a>. US programmes that re-order the same design every season can pre-stock in Fontana, California, and <a href='/shipping/us-warehouse/'>re-orders then ship domestically in 2-5 days</a>.",
+        ],
+      },
+    ],
+    keyTakeaways: [
+      "Basketball's simple construction makes sublimation the default decoration — every stripe, gradient and number is dyed into the knit and survives a season of hardwood and 50+ washes.",
+      "Three knits cover every brief: 210 GSM birdseye for the classic on-court drape, mesh for airflow, plain weave for photographic artwork — weights adjustable 100-240 GSM.",
+      "Reversible two-sided construction lets one kit serve home and away games — the most requested option from school programmes.",
+      "Rosters are laid out per order: send the spreadsheet and every player's name and number is produced within the same design, sizes mixed freely inside MOQ 50.",
+      "MOQ 50 per design, quotes within 24 hours, bulk production 10-12 days, full order 15-28 days depending on sampling, DDP door-to-door.",
+    ],
+    faqs: [
+      {
+        q: "What is the MOQ for custom basketball jerseys?",
+        a: "50 pieces per design. Every size and every player's name-and-number variation from your roster counts inside the 50 — a ten-player team ordering five jerseys each meets it, and the design defines the run, not the size curve.",
+      },
+      {
+        q: "Can we order reversible basketball jerseys?",
+        a: "Yes. The reversible option sews two complete sublimated jerseys back-to-back — typically one light and one dark colourway of the same design — so a team flips for home and away games. It is available on all three fabric options.",
+      },
+      {
+        q: "How do we order jerseys with different names and numbers for each player?",
+        a: "Send the roster spreadsheet — one line per player with name, number and size. The factory lays out every individual jersey within the same design, with the name on the upper back and the number on chest and back, and re-orders next season reuse the template with no setup fee.",
+      },
+      {
+        q: "Which fabric should we choose for a basketball jersey?",
+        a: "210 GSM birdseye is the classic on-court choice — structured drape, clean print surface. Mesh is the lightest and airiest for hot gyms but shows fabric texture through the design, and plain weave is the smoothest canvas for photographic artwork. Weights adjust across 100-240 GSM on all three.",
+      },
+      {
+        q: "How long does a custom basketball jersey order take?",
+        a: "Bulk production runs 10-12 days for orders under 5,000 pieces. A complete order takes 15-22 days without a pre-production sample and 20-28 days with one, then add DDP transit — 12-20 days door-to-door to the EU, or 2-5 days for US re-orders from the Fontana CA warehouse.",
+      },
+    ],
+    isBasedOn: [
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/products/all/all-over-print-basketball-jersey-kit/",
+        name: "Custom All-Over Print Basketball Jersey Kit — SublimApparel",
+        url: "https://sublimapparel.com/products/all/all-over-print-basketball-jersey-kit/",
+        sameAs: "https://sublimapparel.com/products/all/all-over-print-basketball-jersey-kit/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/blog/how-to-order-custom-team-jerseys/",
+        name: "How to Order Custom Team Jerseys — SublimApparel Blog",
+        url: "https://sublimapparel.com/blog/how-to-order-custom-team-jerseys/",
+        sameAs: "https://sublimapparel.com/blog/how-to-order-custom-team-jerseys/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/pricing/",
+        name: "Pricing & MOQ: How Quotes Are Built — SublimApparel",
+        url: "https://sublimapparel.com/pricing/",
+        sameAs: "https://sublimapparel.com/pricing/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/production/",
+        name: "Production Process & Timeline — SublimApparel",
+        url: "https://sublimapparel.com/production/",
+        sameAs: "https://sublimapparel.com/production/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/shipping/ddp/",
+        name: "DDP Shipping — Duties Paid, Delivered to Your Door — SublimApparel",
+        url: "https://sublimapparel.com/shipping/ddp/",
+        sameAs: "https://sublimapparel.com/shipping/ddp/",
+      },
+    ],
+  },
 ];
 
 export const getPostBySlug = (slug: string): BlogPost | undefined =>
