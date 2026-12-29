@@ -3,12 +3,7 @@
   "include": [
     "/api/*",
     "/administered",
-    "/administered/*",
-    "/admin*",
-    "/admin*/*",
-    "/%*",
-    "/%*/*",
-    "//*"
+    "/administered/*"
   ],
   "exclude": [
     "/_next/*",
