@@ -897,6 +897,44 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Sister brands — same Yiwu operation, dofollow cross-links */}
+      <section className="border-b-2 border-black bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-20">
+          <div className="mb-3 inline-block border-2 border-black bg-white px-3 py-1 text-xs font-black uppercase tracking-widest">
+            The group
+          </div>
+          <h2 className="mt-3 text-4xl font-black leading-tight text-black md:text-5xl">
+            Four sister brands, <span className="text-[#ff4d00]">one factory network</span>.
+          </h2>
+          <p className="mt-4 max-w-2xl text-base text-black/70">
+            The same Yiwu operation runs four sister brands across the apparel
+            and branding supply chain. If you need bags, blanks or heat
+            transfers alongside your sublimation order, start here.
+          </p>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {[
+              { href:"https://www.oemteamwears.com", name:"OEM Teamwears", blurb:"Custom team uniforms and sports teamwear — names, numbers, logos and team colors." },
+              { href:"https://oembagsfactory.com", name:"OEM Bags Factory", blurb:"Ready-made and custom-branded bags: canvas totes, shopping bags, backpacks, duffel and cooler bags." },
+              { href:"https://oemtshirts.com", name:"OMT-Shirts", blurb:"Blank and decorated apparel with screen printing, embroidery and DTF." },
+              { href:"https://chinarhinestone.com", name:"ChinaRhinestone", blurb:"Custom heat transfers and rhinestone transfers for garment manufacturers." },
+            ].map((b) => (
+              <a
+                key={b.href}
+                href={b.href}
+                className="group flex flex-col border-2 border-black bg-white p-6 transition-all hover:bg-[#0a0a0a] hover:text-white"
+              >
+                <h3 className="mb-2 text-2xl font-black leading-tight">
+                  {b.name} →
+                </h3>
+                <p className="text-sm leading-relaxed text-black/70 group-hover:text-white/80">
+                  {b.blurb}
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 2026-09-13 (R59): Unified contact CTA — three consistent entry
           points (modal quote / WhatsApp / contact form) shown on the
           same surface for buyers who have read the E-E-A-T bios
