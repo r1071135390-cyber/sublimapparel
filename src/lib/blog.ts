@@ -4946,6 +4946,140 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "sublimation-vs-screen-printing-vs-dtg",
+    title: "Sublimation vs Screen Printing vs DTG: Choosing the Right Decoration Method",
+    excerpt:
+      "The three decoration methods split the market by fabric and run size: sublimation dyes polyester from the inside out, screen printing coats the surface and wins bulk cotton, DTG sprays cotton directly for small runs. Factory-side comparison of process, cost, fabric fit and durability.",
+    category: "Industry Guide",
+    date: "2027-01-01",
+    readTime: "8 min read",
+    author: "SublimApparel Team",
+    coverImage: "/blog/polyester-vs-cotton-comparison.jpeg",
+    coverAlt:
+      "Folded sublimated polyester t-shirt with a vibrant all-over geometric print beside a plain grey cotton t-shirt, illustrating the fabric split between the three decoration methods",
+    tags: ["sublimation", "screen printing", "DTG", "printing techniques", "comparison", "custom apparel"],
+    metaTitle: "Sublimation vs Screen Printing vs DTG: Which Is Best?",
+    metaDescription:
+      "Sublimation for polyester all-over, screen printing for bulk cotton, DTG for small cotton runs. Factory-side cost, fabric and durability comparison.",
+    intro: [
+      "Every custom apparel project starts with the same fork in the road: sublimation, screen printing, or DTG. Pick the wrong one and you either overpay for a result the fabric cannot hold, or end up with a print that fails after a few washes. The short version: sublimation is the only method that dyes polyester from the inside out and the only one that prints edge to edge; screen printing lays ink on top of the fabric and wins on bulk cotton runs; DTG sprays water-based ink directly into cotton and wins on small runs.",
+      "This guide compares all three on how they work, which fabrics each accepts, how cost behaves as quantity grows, and how each survives the washing machine — using numbers from our own Yiwu production floor, where we run sublimation lines alongside screen printing and DTG every day. If you only need the method for one specific project, our <a href='/blog/what-is-sublimation-printing/'>sublimation printing guide</a> and <a href='/blog/dtg-vs-dtf-which-is-better/'>DTG vs DTF comparison</a> each go deeper on a single method.",
+    ],
+    sections: [
+      {
+        heading: "How Each Decoration Method Actually Works",
+        paragraphs: [
+          "Sublimation prints your artwork onto transfer paper with water-based dye ink, then heat-presses the paper against the fabric at around 200°C. At that temperature the dye turns directly into a gas and bonds with polyester fibers at the molecular level — the print is not a layer sitting on the garment, it is the fiber itself, dyed through. There is nothing on the surface to peel, crack or scrape off.",
+          "Screen printing pushes ink through a fine mesh screen, one screen per color. Plastisol ink sits on top of the fabric as a distinct layer — vibrant and durable, but a surface coating. Each additional color in the design needs its own screen, which is where the per-color setup cost comes from.",
+          "DTG (direct to garment) is a modified inkjet printer that sprays water-based ink straight into the fibers of a cotton garment. There are no screens and no color limit — a full-color photograph prints in a single pass, with a white underbase pre-treatment on dark garments. The ink soaks into the fiber, so the hand-feel is the softest of the three.",
+        ],
+      },
+      {
+        heading: "Fabric Compatibility: Polyester vs Cotton Decides First",
+        paragraphs: [
+          "This is the filter that eliminates one method before anything else. Sublimation dye only bonds with synthetic fiber: 100% polyester gives the brightest, most durable result, a 65/35 poly-cotton blend prints but the cotton fraction stays pale, and anything below 50% polyester is not worth attempting. Cotton rejects sublimation dye entirely — an attempt fades visibly within a handful of washes. Our <a href='/blog/what-is-sublimation-fabric/'>sublimation fabric guide</a> breaks down the knits and weights that work.",
+          "Screen printing and DTG are the cotton methods. DTG is the pickier of the two: it wants 100% cotton or a high-cotton blend (65%+ cotton) because the ink needs natural fiber to soak into. Screen printing is the most fabric-tolerant method of the three — it works on cotton, poly-cotton blends and most performance fabrics, though on stretchy performance knits a surface ink layer has to flex with the fabric, which is why sublimation remains the standard for jerseys.",
+          "Two fabric caveats worth knowing before you commit. Sublimation ink is transparent, so the garment must start white or pale — a sublimated design on a dark fabric is nearly invisible. And DTG on dark cotton needs the white underbase pre-treatment, which adds a stiffness layer the light-garment version does not have.",
+        ],
+      },
+      {
+        heading: "How Cost Changes With Quantity",
+        paragraphs: [
+          "Sublimation is the outlier: the printing itself carries no setup cost, no screen fee and no per-color charge. A jersey covered edge to edge in artwork costs nearly the same to print as a plain body with a small chest mark — fabric and construction are what you are paying for. MOQ is 50 pieces per design, the price curve is steep from 50 to about 500 pieces as fixed costs amortise, and nearly flat past 1,000. Our <a href='/blog/custom-sublimation-apparel-pricing-guide/'>sublimation pricing guide</a> itemises every driver.",
+          "Screen printing inverts that structure: the setup is real (roughly $30-50 per color for screens), but the per-piece price drops hard with volume. Under about 200 pieces the setup dominates; at 500+ pieces of a simple 1-3 color design on cotton it is the cheapest decoration method available — for a 5,000-piece run it typically lands 3-5x below digital methods.",
+          "DTG has near-zero setup, which makes it the natural choice for one-offs and tiny runs of 1-10 pieces — print-on-demand and made-to-order live here. Its per-piece price barely improves with volume, so the economics cross over: DTG wins below ~50 pieces, and DTF or screen printing wins above it. Quantity alone rarely decides it, though — fabric decides first.",
+        ],
+      },
+      {
+        heading: "Wash Durability Compared",
+        paragraphs: [
+          "Sublimation lasts the lifetime of the garment. Because the dye is inside the polyester fiber rather than on top of it, domestic washing has nothing to abrade — our standard wash test passes 50+ domestic cycles with no visible fade, and sublimated kits we produced years ago are still in weekly rotation past five years of wear. The full durability math is in our <a href='/blog/how-long-does-sublimation-printing-last/'>sublimation durability guide</a>.",
+          "DTG ink also soaks into the fiber — the cotton fiber — so it ages with the garment and holds up well past 50 washes on 100% cotton. Screen printing is the surface method: the ink layer is tough, but it is still a coating, and plastisol prints eventually show edge cracking or fading after 50-100+ washes, especially on garments washed hot and dried hot.",
+          "Care habits follow the same logic. Sublimation needs no inside-out routine — there is no surface layer to protect — while screen-printed garments keep their looks longest washed inside out and dried low. For all three, chlorine bleach is the common enemy: it attacks the fiber itself and lightens any print along with the fabric.",
+        ],
+      },
+      {
+        heading: "Side-by-Side: The Dimension Checklist",
+        paragraphs: [
+          "Process: sublimation dyes the fiber from the inside (polyester only, ~200°C press); screen printing lays an ink layer on the surface through one screen per color; DTG sprays water-based ink directly into cotton fibers with no screens at all.",
+          "Fabric: sublimation needs polyester — 100% for full vibrancy, blends print muted, cotton impossible; screen printing works on nearly everything; DTG wants 65%+ cotton.",
+          "Colors and coverage: sublimation has no color limit and no print-area limit — full edge-to-edge artwork is its native format; screen printing adds cost per color and is sized to a fixed frame; DTG has no color limit but a fixed print area.",
+          "Setup and quantity: sublimation and DTG carry no screen setup, so small runs are viable (DTG best at 1-10 pieces, sublimation from MOQ 50); screen printing pays $30-50 per color up front and only prices well at 200+ pieces.",
+          "Durability: sublimation outlasts the garment itself (50+ washes, no fade); DTG holds 50+ washes on cotton; screen print holds 50-100+ washes before the surface layer shows age.",
+        ],
+      },
+      {
+        heading: "The Decision Table: Which Method for Which Job",
+        paragraphs: [
+          "Polyester garments — jerseys, cycling kits, activewear — with full-color or all-over artwork: sublimation, and it is not close. It is the only method that prints edge to edge and the only one whose print cannot separate from the fabric.",
+          "Cotton t-shirts, simple 1-3 color design, 200+ pieces: screen printing. Below that quantity the per-color setup makes small cotton runs expensive — that is DTG territory: 100% cotton, photographic artwork, 1-50 pieces. And if the design outgrows a small logo but the run stays small, DTF is the crossover option our <a href='/blog/dtg-vs-dtf-which-is-better/'>DTG vs DTF comparison</a> covers in detail.",
+          "Mixed-fabric orders, dark garments without underbase stiffness, or items beyond flat apparel (caps, bags): DTF or screen print, not sublimation. And when a project mixes fabrics across one order — cotton tees plus polyester jerseys for one event — most buyers split methods: screen print or DTG for the cotton, sublimation for the poly. Send us the design, fabric and quantity together and we will quote the split honestly; every fabric and ink input we run is OEKO-TEX Standard 100 certified.",
+        ],
+      },
+    ],
+    keyTakeaways: [
+      "Sublimation dyes polyester from the inside out — the print is the fiber, it cannot peel or crack, and it is the only method that prints edge to edge",
+      "Screen printing lays ink on top of the fabric and charges setup per color — cheapest for bulk cotton runs of simple designs at 200+ pieces",
+      "DTG sprays water-based ink into cotton with zero setup — the natural pick for 1-50 piece runs and photographic artwork on 100% cotton",
+      "Fabric decides first: sublimation needs polyester (100% brightest, cotton impossible); screen printing and DTG are the cotton methods",
+      "Durability order: sublimation outlasts the garment (50+ washes, no fade), DTG holds 50+ washes, screen print holds 50-100+ before the surface layer ages",
+    ],
+    faqs: [
+      {
+        q: "Which method lasts the longest?",
+        a: "Sublimation. The dye bonds inside the polyester fiber, so there is no surface layer to crack or wash off — it passes 50+ domestic wash cycles with no visible fade and lasts the life of the garment. DTG on 100% cotton is the closest equivalent on natural fiber, while screen prints are a surface ink layer that eventually shows cracking or fading after 50-100+ washes.",
+      },
+      {
+        q: "Can you sublimate on cotton?",
+        a: "No. Sublimation dye only bonds with synthetic polymer fiber, and cotton has none — a cotton sublimation attempt fades visibly within a handful of washes. For cotton garments the realistic methods are DTG (65%+ cotton, small runs), screen printing (bulk runs) or DTF transfers (works on any fabric). Polyester — ideally 100% — is the only substrate where sublimation reaches full vibrancy and lifetime durability.",
+      },
+      {
+        q: "What is the cheapest method for 100 cotton t-shirts?",
+        a: "At 100 pieces the answer depends on the artwork. A simple one- or two-color design is approaching screen printing's cost-effective zone (it prices best at 200-500+ pieces as the per-color setup amortises). Photographic or multi-color artwork avoids screen setup entirely with DTG or DTF. Sublimation is not a candidate at any quantity — cotton cannot hold sublimation dye.",
+      },
+      {
+        q: "Does sublimation cost more than screen printing?",
+        a: "It depends on fabric and quantity, not the artwork. Sublimation carries no screen fee and no per-color charge, and edge-to-edge coverage adds almost nothing to the print cost. Screen printing becomes cheaper per piece on large cotton runs of simple designs. On polyester — especially full-coverage designs — sublimation is usually the more economical route because the alternatives cannot produce the result at all.",
+      },
+      {
+        q: "Which method should I use for team jerseys?",
+        a: "For polyester jerseys with numbers, names and full-color artwork, sublimation. It is the only method with no print-area limit, so panels print edge to edge and align when sewn, and the print survives 50+ washes through a full season programme. Screen printing works for small chest marks on cotton tees, but a performance jersey wants the dye-in-the-fiber durability of sublimation.",
+      },
+    ],
+    isBasedOn: [
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/technique/sublimation/",
+        name: "Sublimation Printing — SublimApparel Technique Hub",
+        url: "https://sublimapparel.com/technique/sublimation/",
+        sameAs: "https://sublimapparel.com/technique/sublimation/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/technique/screen-printing/",
+        name: "Screen Printing — SublimApparel Technique Hub",
+        url: "https://sublimapparel.com/technique/screen-printing/",
+        sameAs: "https://sublimapparel.com/technique/screen-printing/",
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sublimapparel.com/technique/dtg/",
+        name: "DTG (Direct-to-Garment) Printing — SublimApparel Technique Hub",
+        url: "https://sublimapparel.com/technique/dtg/",
+        sameAs: "https://sublimapparel.com/technique/dtg/",
+      },
+    ],
+    citations: [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.oeko-tex.com/en/our-standards/standard-100-by-oeko-tex",
+        name: "OEKO-TEX Standard 100 — Textile Safety Certification",
+        url: "https://www.oeko-tex.com/en/our-standards/standard-100-by-oeko-tex",
+        sameAs: "https://www.oeko-tex.com/en/our-standards/standard-100-by-oeko-tex",
+      },
+    ],
+  },
 ];
 
 export const getPostBySlug = (slug: string): BlogPost | undefined =>
